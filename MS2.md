@@ -2,7 +2,7 @@
 ## 1. Selected problems
 1. **Campus Interactive App**
 2. **Registered Student Organizations**
-3. TODO:
+3. **Parking Lots**:
 4. TODO:
 
 ## 2. Interview structure for each interview
@@ -48,3 +48,6 @@ lorem
     * **Purpose:** Capture any missed edge cases, unexpected user insights, or final thoughts before concluding.
 
 ---
+
+### Daniel Vergara: Parking Lots
+tidididiid
