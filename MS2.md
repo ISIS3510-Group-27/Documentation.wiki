@@ -1,1 +1,1 @@
-# Activity Descriptions
+# Design thinking process practice
