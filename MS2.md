@@ -9,7 +9,7 @@
 ### Camilo Castilla: Campus Interactive App
 lorem
 
---- 
+---
 
 ### Nicolas Salazar: Registered Student Organizations
 
