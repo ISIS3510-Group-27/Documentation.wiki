@@ -9,6 +9,7 @@
 ### Camilo Castilla: Campus Interactive App
 lorem
 
+--- 
 
 ### Nicolas Salazar: Registered Student Organizations
 
@@ -45,3 +46,5 @@ lorem
 #### Closing
 - **Final Reflection (Open):** "Is there anything else about your experience with student groups at Uniandes that we haven't touched on?"
     * **Purpose:** Capture any missed edge cases, unexpected user insights, or final thoughts before concluding.
+
+---
