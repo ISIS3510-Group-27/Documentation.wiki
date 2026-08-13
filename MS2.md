@@ -4,3 +4,11 @@
 2. **Registered Student Organizations**
 3. TODO:
 4. TODO:
+
+## 2. Interview structure used
+### Camilo Castilla: Campus Interactive App
+lorem
+
+
+### Nicolas Salazar: Registered Student Organizations
+lorem
