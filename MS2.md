@@ -50,7 +50,6 @@ lorem
 ---
 
 ### Daniel Vergara: Parking Lots
-```md
 
 #### General Curiosity
 
@@ -108,4 +107,3 @@ lorem
 
 - **Final Reflection (Open):** "Is there anything else about your experience driving to the university, waiting for parking, or finding a parking space that we haven't talked about and you think is important?"
   - **Purpose:** Capture unexpected insights, edge cases, additional pain points, or relevant experiences that were not covered by the previous questions.
-```
