@@ -49,9 +49,9 @@
 
 ### Interview 6
 
-| Situation | What? | How? | Why? |
-| :---: | :--- | :--- | :--- |
-| **1** |  |  |  |
-| **2** |  |  |  |
-| **3** |  |  |  |
-| **4** |  |  |  |
+| Situation | What? | How? | Why? | Who? |
+| :---: | :--- | :--- | :--- | :--- |
+| **1** | Pablo struggled to find buildings and classrooms during his first week at Universidad de los Andes. | He felt confused and disoriented because he did not know where the classrooms or campus spaces were located. | The university is large and unfamiliar for first-semester students, making the transition difficult without clear navigation support. | Pablo, a first-semester Business Administration student at Universidad de los Andes. |
+| **2** | Pablo needed help getting to his classes because he did not know how to move around campus. | He asked friends and other people he knew at the university to guide him. | There was no easy or centralized way for him to independently locate buildings or classrooms, so he depended on people around him. | Pablo during his first week at university, trying to adapt to a new campus environment. |
+| **3** | Pablo wanted to find places to study, read, eat, or have coffee. | He followed friends or walked around campus looking for places that seemed good. | Information about study spaces, food options, and coffee spots was not immediately accessible, so discovery happened through exploration and social guidance. | Pablo as a new student trying to discover useful campus spaces beyond classrooms. |
+| **4** | Pablo identified the need for a better way to search for classrooms and locations on campus. | He suggested having maps where students could search for a specific classroom and see where it is located. | A searchable campus map would reduce confusion, help students move independently, and make the first-semester experience easier. | Pablo reflecting on what would improve navigation for new Uniandes students. |
