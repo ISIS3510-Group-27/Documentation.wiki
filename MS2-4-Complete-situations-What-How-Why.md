@@ -95,3 +95,47 @@
 - **What:**
 - **How:**
 - **Why:**
+
+### Interview 5
+
+#### Situation 1
+- **What:**
+- **How:**
+- **Why:**
+
+#### Situation 2
+- **What:**
+- **How:**
+- **Why:**
+
+#### Situation 3
+- **What:**
+- **How:**
+- **Why:**
+
+#### Situation 4
+- **What:**
+- **How:**
+- **Why:**
+
+### Interview 6
+
+#### Situation 1
+- **What:**
+- **How:**
+- **Why:**
+
+#### Situation 2
+- **What:**
+- **How:**
+- **Why:**
+
+#### Situation 3
+- **What:**
+- **How:**
+- **Why:**
+
+#### Situation 4
+- **What:**
+- **How:**
+- **Why:**
