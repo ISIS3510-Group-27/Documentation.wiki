@@ -221,3 +221,8 @@
 
 - **Final Reflection (Open):** "Is there anything else about finding food or drinks near the university that we haven't talked about and you think is important?"
   - **Purpose:** Capture unexpected insights, edge cases, additional pain points, or relevant experiences that were not covered by the previous questions.
+
+---
+
+### Luciana Bacci T: University Gastronomic Offer
+
