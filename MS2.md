@@ -2,8 +2,8 @@
 ## 1. Selected problems
 1. **Campus Interactive App**
 2. **Registered Student Organizations**
-3. **Parking Lots**:
-4. TODO:
+3. **Parking Lots**
+4. **University Gastronomic Offer**
 
 ## 2. Interview structure for each interview
 ### Camilo Castilla: Campus Interactive App
@@ -106,4 +106,62 @@ lorem
 #### Closing
 
 - **Final Reflection (Open):** "Is there anything else about your experience driving to the university, waiting for parking, or finding a parking space that we haven't talked about and you think is important?"
+  - **Purpose:** Capture unexpected insights, edge cases, additional pain points, or relevant experiences that were not covered by the previous questions.
+
+---
+
+### Daniel Vargas: University Gastronomic Offer
+
+#### General Curiosity
+
+- **Welcome & Consent:** "Hi [interviewed name]! Thanks for meeting with me. I'm [your name], and I would like to learn about your experience finding places to eat, drink, or grab a snack around Universidad de los Andes. Do I have your permission to record this interview?"
+  - **Purpose:** Introduce the interviewer, explain the general objective of the interview without suggesting a specific solution, build rapport, and obtain verbal consent for recording and documentation.
+
+- **Profile (Closed):** "What program are you in, what semester are you currently studying, and do you usually eat around campus or bring your own food?"
+  - **Purpose:** Build a basic profile of the interviewee and understand the context in which they access food near the university.
+
+- **General Context (Open):** "How would you describe your overall experience finding places to eat or drink around the university?"
+  - **Purpose:** Establish baseline rapport and gather unbiased, unprompted background context on the user's relationship with the gastronomic offer near campus.
+
+#### Focused Curiosity
+
+- **Recent Experience (Open):** "Can you walk me through the last time you decided where to eat or grab a coffee near the university?"
+  - **Purpose:** Obtain a specific and recent real-life experience rather than hypothetical opinions, making it possible to understand the user's actual decision-making behavior.
+
+- **Discovery Process (Probing):** "How did you originally find out about the place(s) you usually go to?"
+  - **Purpose:** Understand current discovery channels (word of mouth, social media, chance, ads, etc.) and identify how much they rely on informal sources.
+
+- **Decision Process (Probing):** "When you're deciding where to eat, what factors do you consider, and how long does that decision usually take you?"
+  - **Purpose:** Explore the decision-making process in detail, including hesitation, repeated choices, and possible friction points.
+
+- **Novelty Experience (Probing):** "Can you think of a time you wanted to try something new to eat near campus but ended up not doing it? What happened?"
+  - **Purpose:** Identify concrete instances where lack of information prevented exploration, rather than assuming this happens hypothetically.
+
+- **Current Workarounds (Open):** "When you want to find a new place to eat, what do you usually do?"
+  - **Purpose:** Discover existing alternatives and workarounds used by the interviewee, such as asking friends, walking around, or checking social media.
+
+- **Information Sources (Probing):** "How do you currently find out about new places, promotions, or menu changes near the university, if at all?"
+  - **Purpose:** Understand whether users actively seek this information, what sources they rely on, and what limitations those sources have.
+
+- **Important Information (Open):** "If you were choosing a new place to eat near campus, what information would be useful for you to know beforehand, if any?"
+  - **Purpose:** Explore what users naturally consider valuable without directly suggesting specific features such as a map, reviews, or menus.
+
+**Verification (Checking):** "So, if I understood correctly, you usually find out about places to eat through [summarize what the interviewee explained], and the main difficulty is [summarize the difficulty]. Is that correct?"
+
+- **Purpose:** Confirm that the interviewer's interpretation is accurate, clarify possible misunderstandings, and validate the information collected before moving forward.
+
+#### Confrontational Curiosity
+
+- **Discovery Hypothesis (Open/Probing):** "You mentioned that [refer to something the interviewee said about relying on word of mouth or not knowing about places]. How much does not having a clear way to see all the options influence where you end up eating?"
+  - **Purpose:** Validate or refute the hypothesis that lack of a centralized way to discover food options meaningfully affects user behavior, while connecting the question to evidence already provided by the interviewee.
+
+- **Gastronomic Experience Improvement (Open):** "If you could change one thing about how you find places to eat or drink near Universidad de los Andes, what would you change and why?"
+  - **Purpose:** Identify the user's highest-priority need or pain point without imposing a predefined solution.
+
+- **Establishment Growth Perspective (Probing):** "Do you think smaller or newer places near campus get a fair chance to be discovered? Why or why not?"
+  - **Purpose:** Explore the user's perception of how the current lack of visibility affects local businesses, connecting to the hypothesis that this hinders establishment growth and offer diversification.
+
+#### Closing
+
+- **Final Reflection (Open):** "Is there anything else about finding food or drinks near the university that we haven't talked about and you think is important?"
   - **Purpose:** Capture unexpected insights, edge cases, additional pain points, or relevant experiences that were not covered by the previous questions.
