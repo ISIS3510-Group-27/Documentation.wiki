@@ -286,13 +286,13 @@
 
 **Key Findings:**
 - First-semester students find campus navigation difficult because Universidad de los Andes is large and unfamiliar.
--Finding specific buildings and classrooms, especially during the first week, is a major challenge.
--New students often depend on friends or people they know to guide them around campus.
--Asking multiple people can help, but it is inefficient and can make navigation stressful.
--Students do not always know where to study, eat, or get coffee, so they often follow friends or explore until they find a suitable place.
--Information about buildings, study spaces, food, and coffee options is not easily accessible for new students.
--Campus knowledge is built gradually through experience rather than through a clear centralized source.
--A searchable map or digital tool showing classrooms, buildings, and campus spaces would make it easier for students to move around Uniandes.
--The main opportunity is to support new students with a simple navigation platform that reduces dependence on asking others.
+- Finding specific buildings and classrooms, especially during the first week, is a major challenge.
+- New students often depend on friends or people they know to guide them around campus.
+- Asking multiple people can help, but it is inefficient and can make navigation stressful.
+- Students do not always know where to study, eat, or get coffee, so they often follow friends or explore until they find a suitable place.
+- Information about buildings, study spaces, food, and coffee options is not easily accessible for new students.
+- Campus knowledge is built gradually through experience rather than through a clear centralized source.
+- A searchable map or digital tool showing classrooms, buildings, and campus spaces would make it easier for students to move around Uniandes.
+- The main opportunity is to support new students with a simple navigation platform that reduces dependence on asking others.
 ---
 
