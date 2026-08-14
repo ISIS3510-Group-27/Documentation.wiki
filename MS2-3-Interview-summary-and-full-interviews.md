@@ -14,7 +14,8 @@ Add the link to the single podcast-style audio recording here.
 | Camilo Castilla | Campus Interactive App | [Second Full Interview](https://uniandes-my.sharepoint.com/:v:/g/personal/c_castilla_uniandes_edu_co/IQAIUGDS19VSQaRrZKID20k6AUtxVmcxpvsTifrjj57puv8?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=v6FqEH) |
 | Nicolas Salazar | Registered Student Organizations | [Full interview](https://uniandes-my.sharepoint.com/:u:/g/personal/n_salazars_uniandes_edu_co/IQDB3rroaalpT5SBSode2p1BAWVjIjeejFKZmHiaqxp7Hx4?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=PBv7Hb) |
 | Daniel Vergara | Parking Lots | [Full Interview](https://uniandes-my.sharepoint.com/:u:/g/personal/d_vergara112_uniandes_edu_co/IQBNW1Z-rfMVRL7ed7DXFNHqAWdLng7grjX3wIeyQexf2CY?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=L4XLD8) |
-| Jose Fomseca | Campus Interactive App | [First Full Interview](https://drive.google.com/file/d/1AHzZoDQwTZrLcdiaHhHEbDIXWRCvNUDa/view?usp=sharing) |
+| Jose Fonseca | Campus Interactive App | [First Full Interview](https://drive.google.com/file/d/1AHzZoDQwTZrLcdiaHhHEbDIXWRCvNUDa/view?usp=sharing) |
+| Daniel Vargas | University Gastronomic Offer | [Interview](https://github.com/user-attachments/files/31089941/New_Project.mp3)
 
 ### Participation evidence
 
