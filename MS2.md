@@ -56,8 +56,7 @@
   * **Purpose:** Capture any additional problems, experiences, or insights that were not covered.
 
 
-**Full Interview: ** 
-[CamiloCastillaInterview.mp3](https://github.com/user-attachments/files/31053805/CamiloCastillaInterview.mp3)
+**Full Interview:** [CamiloCastillaInterview.mp3](https://github.com/user-attachments/files/31053805/CamiloCastillaInterview.mp3)
 
 
 ---
