@@ -4,25 +4,12 @@
 
 ### Interview 1
 
-#### Situation 1
-- **What:**
-- **How:**
-- **Why:**
-
-#### Situation 2
-- **What:**
-- **How:**
-- **Why:**
-
-#### Situation 3
-- **What:**
-- **How:**
-- **Why:**
-
-#### Situation 4
-- **What:**
-- **How:**
-- **Why:**
+| Situation | What? | How? | Why? |
+| :---: | :--- | :--- | :--- |
+| **1** |  |  |  |
+| **2** |  |  |  |
+| **3** |  |  |  |
+| **4** |  |  |  |
 
 ### Interview 2
 
@@ -44,66 +31,27 @@
 
 ### Interview 4
 
-#### Situation 1
-- **What:**
-- **How:**
-- **Why:**
-
-#### Situation 2
-- **What:**
-- **How:**
-- **Why:**
-
-#### Situation 3
-- **What:**
-- **How:**
-- **Why:**
-
-#### Situation 4
-- **What:**
-- **How:**
-- **Why:**
+| Situation | What? | How? | Why? |
+| :---: | :--- | :--- | :--- |
+| **1** |  |  |  |
+| **2** |  |  |  |
+| **3** |  |  |  |
+| **4** |  |  |  |
 
 ### Interview 5
 
-#### Situation 1
-- **What:**
-- **How:**
-- **Why:**
-
-#### Situation 2
-- **What:**
-- **How:**
-- **Why:**
-
-#### Situation 3
-- **What:**
-- **How:**
-- **Why:**
-
-#### Situation 4
-- **What:**
-- **How:**
-- **Why:**
+| Situation | What? | How? | Why? |
+| :---: | :--- | :--- | :--- |
+| **1** |  |  |  |
+| **2** |  |  |  |
+| **3** |  |  |  |
+| **4** |  |  |  |
 
 ### Interview 6
 
-#### Situation 1
-- **What:**
-- **How:**
-- **Why:**
-
-#### Situation 2
-- **What:**
-- **How:**
-- **Why:**
-
-#### Situation 3
-- **What:**
-- **How:**
-- **Why:**
-
-#### Situation 4
-- **What:**
-- **How:**
-- **Why:**
+| Situation | What? | How? | Why? |
+| :---: | :--- | :--- | :--- |
+| **1** |  |  |  |
+| **2** |  |  |  |
+| **3** |  |  |  |
+| **4** |  |  |  |
