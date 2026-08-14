@@ -58,6 +58,15 @@
 
 **Full Interview:** [CamiloCastillaInterview.mp3](https://github.com/user-attachments/files/31053805/CamiloCastillaInterview.mp3)
 
+**Key Findings: **
+- Campus navigation is especially difficult for new students.
+- Experience reduces navigation difficulties, but does not eliminate them.
+- Students often rely on faculty members or security guards instead of digital navigation tools.
+- Students tend to return to familiar places for studying, eating, or having coffee.
+- Knowledge about campus spaces is acquired gradually through experience.
+- Travel time between buildings is an important pain point and can cause students to arrive late.
+- A centralized platform, app, or interactive map could make campus navigation easier, especially for new students.
+
 
 ---
 
