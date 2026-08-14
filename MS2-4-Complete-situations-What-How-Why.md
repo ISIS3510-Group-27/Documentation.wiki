@@ -40,12 +40,13 @@
 
 ### Interview 5
 
-| Situation | What? | How? | Why? |
-| :---: | :--- | :--- | :--- |
-| **1** |  |  |  |
-| **2** |  |  |  |
-| **3** |  |  |  |
-| **4** |  |  |  |
+| Situation | What? | How? | Why? | Who? |
+| :---: | :--- | :--- | :--- | :--- |
+| **1** | Alex decides where to eat for lunch or coffee between classes | Quickly picks a familiar, nearby spot (Subway, then Dunkin') with little deliberation | He's optimizing for low cost and minimal time spent deciding, given a tight class schedule | Alex, 6th-semester music student, budget- and time-conscious |
+| **2** | Alex and a friend go to La Rosconería wanting to try something new | They arrive and find it closed, so they can't eat there | No way to check hours or availability beforehand; the info gap turned an exploratory trip into a wasted one | Alex and a friend, both open to trying new places |
+| **3** | Alex looks for a new place to eat | Walks around campus physically scanning for restaurants that look appealing | No centralized or passive source of restaurant info exists, so physical exploration is his only discovery method | Alex, acting alone, willing to spend physical effort over digital search |
+| **4** | Alex hears about new restaurants, promos, or menu changes | Relies on word of mouth from friends or informal social media accounts like "Henney Uniandes" | There's no dedicated, reliable channel for this information, so it reaches him inconsistently and incompletely | Alex and his friend group, plus informal social media accounts as an indirect source |
+
 
 ### Interview 6
 
