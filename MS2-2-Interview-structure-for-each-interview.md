@@ -173,7 +173,7 @@
 
 #### General Curiosity
 
-- **Welcome & Consent:** "Hi [interviewed name]! Thanks for meeting with me. I'm [your name], and I would like to learn about your experience finding places to eat, drink, or grab a snack around Universidad de los Andes. Do I have your permission to record this interview?"
+- **Welcome & Consent:** "Hi Alex! Thanks for meeting with me. I'm Daniel, and I would like to learn about your experience finding places to eat, drink, or grab a snack around Universidad de los Andes. Do I have your permission to record this interview?"
   - **Purpose:** Introduce the interviewer, explain the general objective of the interview without suggesting a specific solution, build rapport, and obtain verbal consent for recording and documentation.
 
 - **Profile (Closed):** "What program are you in, what semester are you currently studying, and do you usually eat around campus or bring your own food?"
@@ -205,13 +205,13 @@
 - **Important Information (Open):** "If you were choosing a new place to eat near campus, what information would be useful for you to know beforehand, if any?"
   - **Purpose:** Explore what users naturally consider valuable without directly suggesting specific features such as a map, reviews, or menus.
 
-**Verification (Checking):** "So, if I understood correctly, you usually find out about places to eat through [summarize what the interviewee explained], and the main difficulty is [summarize the difficulty]. Is that correct?"
+**Verification (Checking):** "So, if I understood correctly, you usually find out about places to eat through your friends and social media, and the main difficulty is to find vegan options. Is that correct?"
 
 - **Purpose:** Confirm that the interviewer's interpretation is accurate, clarify possible misunderstandings, and validate the information collected before moving forward.
 
 #### Confrontational Curiosity
 
-- **Discovery Hypothesis (Open/Probing):** "You mentioned that [refer to something the interviewee said about relying on word of mouth or not knowing about places]. How much does not having a clear way to see all the options influence where you end up eating?"
+- **Discovery Hypothesis (Open/Probing):** "You mentioned that you mostly rely on word of mouth to discover new restaurants. How much does not having a clear way to see all the options influence where you end up eating?"
   - **Purpose:** Validate or refute the hypothesis that lack of a centralized way to discover food options meaningfully affects user behavior, while connecting the question to evidence already provided by the interviewee.
 
 - **Gastronomic Experience Improvement (Open):** "If you could change one thing about how you find places to eat or drink near Universidad de los Andes, what would you change and why?"
@@ -224,6 +224,10 @@
 
 - **Final Reflection (Open):** "Is there anything else about finding food or drinks near the university that we haven't talked about and you think is important?"
   - **Purpose:** Capture unexpected insights, edge cases, additional pain points, or relevant experiences that were not covered by the previous questions.
+
+
+**Interview:** 
+
 
 ---
 
