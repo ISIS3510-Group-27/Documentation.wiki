@@ -110,7 +110,7 @@
 
 #### General Curiosity
 
-- **Welcome & Consent:** "Hi [interviewed name]! Thanks for meeting with me. I’m [your name], and I would like to learn about your experience commuting to Universidad de los Andes and, particularly, your experience when you decide to arrive by car. Do I have your permission to record this interview?"
+- **Welcome & Consent:** "Hi Lucia! Thanks for meeting with me. I’m Daniel, and I would like to learn about your experience commuting to Universidad de los Andes and, particularly, your experience when you decide to arrive by car. Do I have your permission to record this interview?"
   - **Purpose:** Introduce the interviewer, explain the general objective of the interview without suggesting a specific solution, build rapport, and obtain verbal consent for recording and documentation.
 
 - **Profile (Closed):** "What program are you in, what semester are you currently studying, and how often do you usually go to campus?"
