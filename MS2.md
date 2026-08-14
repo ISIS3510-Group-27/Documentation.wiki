@@ -7,7 +7,54 @@
 
 ## 2. Interview structure for each interview
 ### Camilo Castilla: Campus Interactive App
-lorem
+#### General Curiosity
+
+* **Welcome & Consent:** "Hi [interviewed name]! Thanks for meeting with me. I’m [name], and I wanted to interview you to learn about how Universidad de los Andes students navigate campus and find places to study, eat, or have coffee. Do I have your permission to record this interview?"
+
+  * **Purpose:** Introduce the interviewer, state the objective, and secure verbal consent for recording.
+
+* **Profile (Closed):** "What program are you in, and what semester are you currently studying?"
+
+  * **Purpose:** Understand the interviewee’s background and level of familiarity with campus.
+
+* **General Context (Open):** "How would you describe your experience getting around Uniandes and finding the places you need on campus?"
+
+  * **Purpose:** Gather unbiased context about the student’s overall navigation experience.
+
+#### Focused Curiosity
+
+* **Navigation Experience (Open):** "Can you walk me through the last time you had to find a building, classroom, or place on campus that you weren’t familiar with?"
+
+  * **Purpose:** Understand a specific real experience instead of relying on hypothetical opinions.
+
+* **Process & Frustrations (Probing):** "What did you do to find it, and did you encounter any difficulties during the process?"
+
+  * **Purpose:** Identify current methods, workarounds, and pain points related to campus navigation.
+
+* **Place Discovery (Open):** "When you want to find somewhere to study, eat, or have coffee, how do you usually decide where to go?"
+
+  * **Purpose:** Explore how students currently discover useful places and what information they rely on.
+
+**Verification (Checking):** "So, if I understood correctly, you usually rely on [method] when you don't know where something is, and the main difficulty is [problem]. Is that right?"
+
+* **Purpose:** Confirm the interviewer’s interpretation and avoid misunderstandings.
+
+#### Confrontational Curiosity
+
+* **Information Availability (Probing):** "Do you feel that information about buildings, study spaces, food, and coffee options is easy to find, or do you usually have to look in different places?"
+
+  * **Purpose:** Test the hypothesis that campus information may be fragmented or difficult to access.
+
+* **Improvement (Open):** "If you could change one thing about how students find places and move around Uniandes, what would it be and why?"
+
+  * **Purpose:** Identify the user’s main need without directly suggesting a specific solution.
+
+#### Closing
+
+* **Final Reflection (Open):** "Is there anything else about getting around campus or finding places at Uniandes that we haven't talked about?"
+
+  * **Purpose:** Capture any additional problems, experiences, or insights that were not covered.
+
 
 ---
 
