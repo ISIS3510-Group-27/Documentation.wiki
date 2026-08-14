@@ -101,7 +101,7 @@
 - **Final Reflection (Open):** "Is there anything else about your experience with student groups at Uniandes that we haven't touched on?"
     * **Purpose:** Capture any missed edge cases, unexpected user insights, or final thoughts before concluding.
 
-**Full interview**(requires Uniandes email address):https://uniandes-my.sharepoint.com/:u:/g/personal/n_salazars_uniandes_edu_co/IQDB3rroaalpT5SBSode2p1BAWVjIjeejFKZmHiaqxp7Hx4?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=PBv7Hb
+**Full interview** (requires Uniandes email address): https://uniandes-my.sharepoint.com/:u:/g/personal/n_salazars_uniandes_edu_co/IQDB3rroaalpT5SBSode2p1BAWVjIjeejFKZmHiaqxp7Hx4?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=PBv7Hb
 
 
 ---
