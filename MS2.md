@@ -167,6 +167,8 @@
 - **Final Reflection (Open):** "Is there anything else about your experience driving to the university, waiting for parking, or finding a parking space that we haven't talked about and you think is important?"
   - **Purpose:** Capture unexpected insights, edge cases, additional pain points, or relevant experiences that were not covered by the previous questions.
 
+**Full Interview:** https://uniandes-my.sharepoint.com/:u:/g/personal/d_vergara112_uniandes_edu_co/IQBNW1Z-rfMVRL7ed7DXFNHqAWdLng7grjX3wIeyQexf2CY?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=L4XLD8
+
 ---
 
 ### Daniel Vargas: University Gastronomic Offer
