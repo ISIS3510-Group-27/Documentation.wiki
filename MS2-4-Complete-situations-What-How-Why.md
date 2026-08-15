@@ -31,14 +31,12 @@
 
 ### Interview 4
 
-## Interview 4
-
 | Situation | What? | How? | Why? |
 | :--- | :--- | :--- | :--- |
 | **1. Grabbing a quick snack between classes** | Grabbing a quick coffee or snack during or between classes. | She quickly steps out of the classroom to the nearest possible spot to buy something small and easily portable (e.g., coffee, croissant). | To minimize travel time, avoid missing class material, and comply with classroom constraints while satisfying hunger or fatigue. |
 | **2. Deciding lunch options with friends** | Choosing where to eat lunch with peers. | She discusses and negotiates options collectively with her friend group, prioritizing shared spaces (like Plazoleta CityU or Box Plaza) and budget-friendly spots. | Lunch is viewed as a social activity rather than an individual decision, where group consensus, social seating availability, and student budgets drive the choice. |
 | **3. Exploring and vetting new food spots** | Discovering and evaluating new food spots around campus. | She discovers places accidentally while walking during breaks ("huecos") or through fragmented Instagram student/official accounts, actively verifying prices and ingredients before visiting. | She suffers from frequent food poisoning/stomach sensitivities and manages a tight student budget, requiring prior knowledge to avoid health risks and unexpected expenses. |
-| **4. Sacrificing preferences due to campus distance and seating rules** | Forgoing desired food/coffee choices due to campus layout and policy restrictions. | She settles for closer, less desired alternatives because preferred spots (e.g., Juan Valdez) are at the extreme ends of campus (O or CTU), or avoids places (e.g., Vox Plaza) when friends bring outside food. | Large campus distances and steep terrain make crossing campus between classes impractical, while restrictive commercial seating policies prevent inclusive group dining. |
+| **4. Sacrificing preferences due to campus distance and seating rules** | Forgoing desired food/coffee choices due to campus layout and policy restrictions. | She settles for closer, less desired alternatives because preferred spots (e.g., Juan Valdez) are at the extreme ends of campus (O or CityU), or avoids places (e.g., Box Plaza) when friends bring outside food. | Large campus distances and steep terrain make crossing campus between classes impractical, while restrictive commercial seating policies prevent inclusive group dining. |
 ### Interview 5
 
 | Situation | What? | How? | Why? | Who? |
