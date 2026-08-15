@@ -4,8 +4,7 @@
 Registered Student Organizations
 
 ### Low fidelity prototype
-
-Prototype Link: 
+Prototype Link: https://www.figma.com/make/0HCz8qUyU71wrOXEXVdboM/Student-Organization-Discovery-App?t=HxKVp5IgB5rdKiih-1
 
 ### Video Going Over the Prototype
 
