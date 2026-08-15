@@ -44,3 +44,9 @@ The most important issue identified in this journey is not only the limited avai
 The student makes several important decisions — whether to drive, when to leave, and how much additional time to reserve — **before knowing the actual parking conditions**. By the time the user can directly observe the parking situation, they have already committed to traveling by car and have fewer convenient alternatives available.
 
 Therefore, an important design opportunity is to reduce uncertainty **earlier in the journey**, before the student reaches the parking area.
+---
+### Journey map 6
+
+The journey map regarding the problem of student finding places can be found here:
+[FirstJourneyMap.pdf](https://github.com/user-attachments/files/31090822/FirstJourneyMap.pdf)
+
