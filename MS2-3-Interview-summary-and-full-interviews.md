@@ -14,5 +14,5 @@ Add the link to the single podcast-style audio recording here.
 | Daniel Vergara | Parking Lots | [Full Interview](https://uniandes-my.sharepoint.com/:u:/g/personal/d_vergara112_uniandes_edu_co/IQBNW1Z-rfMVRL7ed7DXFNHqAWdLng7grjX3wIeyQexf2CY?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=L4XLD8) |
 | Jose Fonseca | Campus Interactive App | [First Full Interview](https://drive.google.com/file/d/1AHzZoDQwTZrLcdiaHhHEbDIXWRCvNUDa/view?usp=sharing) |
 | Daniel Vargas | University Gastronomic Offer | [Interview](https://github.com/user-attachments/files/31089941/New_Project.mp3)|
-|Luciana Bacci | University Gastronomic Offer | [Interview] (University Gastronomic Offer)|
+|Luciana Bacci | University Gastronomic Offer | [Interview](https://uniandes-my.sharepoint.com/:v:/g/personal/l_bacci_uniandes_edu_co/IQCKZWjoE4-YR5Rm-NPka9V6AcIH0bptrR7_CClPNJ_Hw_I?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=TiAKPf)|
 
