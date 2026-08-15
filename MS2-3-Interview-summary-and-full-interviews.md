@@ -2,7 +2,7 @@
 
 ### Podcast-style interview summary
 
-Add the link to the single podcast-style audio recording here.
+[Link to podcast](https://uniandes-my.sharepoint.com/:v:/g/personal/l_bacci_uniandes_edu_co/IQBgmro9L4NETqsfs4ifLScUATn6ssbbUFpTm-XCd14_RdI?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=YnvCHE)
 
 ### Full interview evidence
 
