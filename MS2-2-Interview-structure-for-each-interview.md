@@ -2,7 +2,7 @@
 ### Camilo Castilla: Campus Interactive App
 #### General Curiosity
 
-* **Welcome & Consent:** "Hi [interviewed name]! Thanks for meeting with me. I’m [name], and I wanted to interview you to learn about how Universidad de los Andes students navigate campus and find places to study, eat, or have coffee. Do I have your permission to record this interview?"
+* **Welcome & Consent:** "Hi.  Thanks for meeting with me. I wanted to interview you to learn about how Universidad de los Andes students navigate campus and find places to study, eat, or have coffee. Do I have your permission to record this interview?"
 
   * **Purpose:** Introduce the interviewer, state the objective, and secure verbal consent for recording.
 
@@ -28,7 +28,7 @@
 
   * **Purpose:** Explore how students currently discover useful places and what information they rely on.
 
-**Verification (Checking):** "So, if I understood correctly, you usually rely on [method] when you don't know where something is, and the main difficulty is [problem]. Is that right?"
+**Verification (Checking):** "So, if I understood correctly, you usually rely on xxxxx when you don't know where something is, and the main difficulty is xxxx.  Is that right?"
 
 * **Purpose:** Confirm the interviewer’s interpretation and avoid misunderstandings.
 
