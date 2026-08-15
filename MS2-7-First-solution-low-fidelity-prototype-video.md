@@ -1,7 +1,7 @@
 ## 7. First solution low fidelity prototype video
 
 ### Selected solution
-
+Registered Student Organizations
 
 ### Low fidelity prototype
 
