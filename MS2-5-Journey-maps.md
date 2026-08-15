@@ -2,7 +2,7 @@
 
 ### Journey map 1
 
-The first journey map regarding the problem of can be found here: [FirstJourneyMap.pdf](https://github.com/user-attachments/files/31090635/FirstJourneyMap.pdf)
+The first journey map regarding the problem of Registered Student Organizations can be found here: [FirstJourneyMap.pdf](https://github.com/user-attachments/files/31090635/FirstJourneyMap.pdf)
 
 
 ### Journey map 2: Parking Lots — User Journey Map
