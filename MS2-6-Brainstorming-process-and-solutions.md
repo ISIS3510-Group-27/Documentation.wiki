@@ -1,7 +1,5 @@
 ## 6. Brainstorming process and solutions
 
-> Template pending completion by the team.
-
 ### Brainstorming process
 
 Describe the procedure followed by the team.
