@@ -1,7 +1,5 @@
 ## 3. Interview summary and full interviews
 
-> Template pending completion by the team.
-
 ### Podcast-style interview summary
 
 Add the link to the single podcast-style audio recording here.
