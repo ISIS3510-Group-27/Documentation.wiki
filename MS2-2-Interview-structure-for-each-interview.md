@@ -233,6 +233,68 @@
 
 ### Luciana Bacci T: University Gastronomic Offer
 
+#### General Curiosity
+
+- **Welcome & Consent:** "Hi Natalia! Thanks for meeting with me. I'm Luciana, and I would like to learn about your experience finding places to eat, drink coffee, or grab a snack around Universidad de los Andes. We just want to understand your real day-to-day routine. Do I have your permission to record this interview?"
+  - **Purpose:** Introduce the interviewer, clarify the study objective without revealing a specific solution, establish initial trust and rapport.
+
+- **Profile (Closed):** "What program are you in, what semester are you currently studying, and on average, how many days a week do you spend on campus?"
+  - **Purpose:** Build the basic profile of the interviewee and contextualize their campus presence.
+
+- **Campus Routine Context (Open):** "How do you usually organize your meals throughout a day on campus (e.g., do you bring food from home, eat out near campus, or combine both)?"
+  - **Purpose:** Understand the interviewee frequency of using food services near the university.
+
+- **General Context (Open):** "How would you describe your overall experience finding places to eat, drink coffee, or grab snacks around the university?"
+  - **Purpose:** Gather context about their experience in the restaurants around the university.
+
+---
+
+#### Focused Curiosity
+
+- **Recent Experience (Open):** "Can you walk me through the last time you decided where to eat, drink coffee, or buy a snack near campus? From the moment you had a break or felt hungry, what were the exact steps you took?"
+  - **Purpose:** Identify the key steps to enter and have a good experience of a restaurant.
+
+- **Discovery Channels (Probing):** "Think about the places you visit most often near campus. How did you originally find out about them?"
+  - **Purpose:** Identify current discovery mechanisms (word-of-mouth, social media, walking by, peers) and evaluate dependence on informal channels.
+
+- **Decision-Making Factors (Probing):** "When you are choosing where to go—especially when you are in a rush or with friends—what factors do you consider, and what usually causes hesitation or delay?"
+  - **Purpose:** Explore the decision-making variables (pricing, queues, menu variety, dietary restrictions) and pinpoint critical bottlenecks.
+
+- **Attempted Exploration Incident (Probing):** "Can you think of a specific time you wanted to try a new place near campus, but ended up going back to your usual spot or skipping it? What happened?"
+  - **Purpose:** Capture concrete moments where lack of information, uncertainty, or hesitation prevented exploration.
+
+- **Current Workarounds (Open):** "When you actively want to find somewhere new or different to eat near the university, what tools or strategies do you use?"
+  - **Purpose:** Discover other alternatives and makeshift workarounds used by students (e.g., Google Maps, Instagram, etc.).
+
+- **Information Gaps (Open):** "If you were considering trying a new food spot near campus, what specific information would you find essential to know beforehand?"
+  - **Purpose:** Identify what users consider valuable information (menus, prices, schedules, wait times) without mentioning specific product features.
+
+- **Verification (Checking):** "So, if I understood correctly, you usually discover places through friends or location, and the main barrier to trying new spots is quality of the food, that it doesn't give you food poisoning and that it is expensive. Is that accurate?"
+  - **Purpose:** Confirm that the interviewer's understanding is accurate, eliminate personal assumptions, and allow the user to clarify their statements.
+
+---
+
+#### Confrontational Curiosity
+
+- **Discovery Centralization Hypothesis (Probing/Confrontational):** "You mentioned that you visited new places when you saw their instagram post talking about their food, or their recommendation or their prices. How much does not having a single place or channel to see all nearby options influence your choice of where to go?"
+  - **Purpose:** Identify if having everything in a place is something people would be interested in.
+
+- **Establishment Visibility Perspective (Probing):** "Do you feel smaller, newer, or less visible food spots near campus get a fair opportunity to be discovered compared to established or well-located places? Why or why not?"
+  - **Purpose:** Test whether the interviewee consideres visibility a challenge or a advantage for smaller buisnesses.
+
+- **Priority Pain Point Reflection (Open):** "If you could change or improve one single aspect of how you discover and choose food or drinks near Universidad de los Andes, what would it be and why?"
+  - **Purpose:** Identify another issue that users may have that we haven't identified.
+
+---
+
+#### Closing
+
+- **Final Reflection (Open):** "Is there anything else about your experience finding or choosing food near campus that we haven't talked about and you think is important to mention?"
+  - **Purpose:** Capture unexpected insights or funcionalities that may work in the app.
+
+- **Wrap-up & Thanks:** "Thank you very much for your time and insights! This will be extremely helpful for our project research."
+**Full Interview:**
+
 ---
 
 ### Jose Fomseca: Campus Interactive App
