@@ -294,13 +294,13 @@
 
 ### Key Findings:
 
-* **Geographic fragmentation and campus distance dictate food choices:** Long distances between extreme ends of campus (e.g., Building O vs. CityU) force students to compromise quality/preference for immediate physical proximity.
-* **Discovery channels are highly fragmented across social media:** Students must consult multiple unofficial student accounts alongside official university channels to find comprehensive information on prices, menus, and new openings.
-* **Health and dietary safety are critical decision gatekeepers:** For students with stomach sensitivities or dietary restrictions, lack of transparent ingredient/quality information creates significant hesitation when exploring new spots.
-* **Lunch selection is fundamentally a social negotiation:** Group consensus, shared space comfort, and price alignment matter significantly more than individual preference during lunch hours.
-* **Commercial seating rules restrict group inclusivity:** Strict table policies in commercial areas (such as prohibiting outside food) create friction for groups where some members bring food from home while others buy.
-* **Physical location outweighs brand size for visibility:** Smaller, independent establishments thrive if positioned in high-traffic corridors (e.g., Eje Ambiental, Edificio Sd), whereas hidden or downhill spots remain undiscovered regardless of quality.
-* **A unified, centralized platform is actively desired:** A single source aggregating both on-campus and off-campus options—with menus, price ranges, exact locations, and seating policies—would streamline student decision-making and encourage exploration.
+* Long distances between extreme ends of campus (e.g., Building O vs. CityU) force students to compromise quality/preference for immediate physical proximity.
+* Students must consult multiple unofficial student accounts alongside official university channels to find comprehensive information on prices, menus, and new openings.
+* For students with stomach sensitivities or dietary restrictions, lack of transparent ingredient/quality information creates significant hesitation when exploring new spots.
+* Group consensus, shared space comfort, and price alignment matter significantly more than individual preference during lunch hours.
+* Strict table policies in commercial areas (such as prohibiting outside food) create friction for groups where some members bring food from home while others buy.
+* Smaller, independent establishments thrive if positioned in high-traffic corridors (e.g., Eje Ambiental, Edificio Sd), whereas hidden or downhill spots remain undiscovered regardless of quality.
+* A single source aggregating both on-campus and off-campus options—with menus, price ranges, exact locations, and seating policies—would streamline student decision-making and encourage exploration.
 ---
 
 ### Jose Fomseca: Campus Interactive App
