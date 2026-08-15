@@ -48,5 +48,6 @@ Therefore, an important design opportunity is to reduce uncertainty **earlier in
 ### Journey map 6
 
 The journey map regarding the problem of student finding places can be found here:
-[FirstJourneyMap.pdf](https://github.com/user-attachments/files/31090822/FirstJourneyMap.pdf)
+[Customer_Journey_Map.pdf](https://github.com/user-attachments/files/31090835/Customer_Journey_Map_Template_Qualaroo_filled_campus_navigation.pdf)
+
 
