@@ -247,8 +247,6 @@
 - **General Context (Open):** "How would you describe your overall experience finding places to eat, drink coffee, or grab snacks around the university?"
   - **Purpose:** Gather context about their experience in the restaurants around the university.
 
----
-
 #### Focused Curiosity
 
 - **Recent Experience (Open):** "Can you walk me through the last time you decided where to eat, drink coffee, or buy a snack near campus? From the moment you had a break or felt hungry, what were the exact steps you took?"
@@ -272,7 +270,6 @@
 - **Verification (Checking):** "So, if I understood correctly, you usually discover places through friends or location, and the main barrier to trying new spots is quality of the food, that it doesn't give you food poisoning and that it is expensive. Is that accurate?"
   - **Purpose:** Confirm that the interviewer's understanding is accurate, eliminate personal assumptions, and allow the user to clarify their statements.
 
----
 
 #### Confrontational Curiosity
 
@@ -285,7 +282,6 @@
 - **Priority Pain Point Reflection (Open):** "If you could change or improve one single aspect of how you discover and choose food or drinks near Universidad de los Andes, what would it be and why?"
   - **Purpose:** Identify another issue that users may have that we haven't identified.
 
----
 
 #### Closing
 
