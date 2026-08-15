@@ -2,23 +2,8 @@
 
 ### Journey map 1
 
-#### User / problem
+The first journey map regarding the problem of can be found here: [FirstJourneyMap.pdf](https://github.com/user-attachments/files/31090635/FirstJourneyMap.pdf)
 
-#### Visual
-
-#### Stages
-
-#### Actions
-
-#### Thoughts
-
-#### Emotions
-
-#### Pain points
-
-#### Opportunities
-
-#### Interview evidence
 
 ### Journey map 2: Parking Lots — User Journey Map
 
