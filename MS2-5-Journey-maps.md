@@ -45,7 +45,7 @@ The student makes several important decisions — whether to drive, when to leav
 
 Therefore, an important design opportunity is to reduce uncertainty **earlier in the journey**, before the student reaches the parking area.
 ---
-### Journey map 6
+### Journey map 3
 
 The journey map regarding the problem of student finding places can be found here:
 [Customer_Journey_Map.pdf](https://github.com/user-attachments/files/31090835/Customer_Journey_Map_Template_Qualaroo_filled_campus_navigation.pdf)
