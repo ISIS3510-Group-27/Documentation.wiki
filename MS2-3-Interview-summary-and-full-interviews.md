@@ -15,6 +15,4 @@ Add the link to the single podcast-style audio recording here.
 | Jose Fonseca | Campus Interactive App | [First Full Interview](https://drive.google.com/file/d/1AHzZoDQwTZrLcdiaHhHEbDIXWRCvNUDa/view?usp=sharing) |
 | Daniel Vargas | University Gastronomic Offer | [Interview](https://github.com/user-attachments/files/31089941/New_Project.mp3)
 
-### Participation evidence
 
-Add evidence that allows verification of each team member's participation here.
