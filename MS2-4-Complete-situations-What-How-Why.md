@@ -1,15 +1,15 @@
 ## 4. Complete situations: What-How-Why
 
-> Template pending completion by the team.
+
 
 ### Interview 1
 
-| Situation | What? | How? | Why? |
-| :---: | :--- | :--- | :--- |
-| **1** |  |  |  |
-| **2** |  |  |  |
-| **3** |  |  |  |
-| **4** |  |  |  |
+| Situation | What? | How? | Why? | Who? |
+|---|---|---|---|---|
+| **1. Finding places as a new student** | The student needs to locate classrooms, buildings, cafeterias, and other campus spaces. | By exploring the campus, asking other people, and gradually learning where places are through experience. | The campus is unfamiliar and the transition from school to university makes navigation confusing. | Mainly first-semester and new students. |
+| **2. Finding an unfamiliar classroom or building** | The student needs to reach a room or building they have never visited before. | By asking faculty members and security guards for directions when they cannot find the location themselves. | Some rooms are difficult to locate, and even experienced students may not know every part of campus. | Any student, including students who have been at the university for several years. |
+| **3. Choosing where to study, eat, or have coffee** | The student needs to decide where to spend time between classes. | By returning to familiar places and choosing locations where friends or classmates usually meet. | Students already know these places and often prioritize being with friends, studying, or relaxing. | Students spending free time between classes. |
+| **4. Moving between classes** | The student needs to travel from one building to another and arrive on time. | By relying on previous experience to estimate the route and travel time. | Students may not know how long it takes to move between unfamiliar buildings, which can cause them to arrive late to a class or exam. | Students with consecutive classes in different campus buildings. |
 
 ### Interview 2
 
