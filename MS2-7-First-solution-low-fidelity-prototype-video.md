@@ -1,7 +1,5 @@
 ## 7. First solution low fidelity prototype video
 
-> Template pending completion by the team.
-
 ### Selected solution
 
 Describe the first solution.
