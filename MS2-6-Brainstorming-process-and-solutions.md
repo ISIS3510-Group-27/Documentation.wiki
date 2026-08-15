@@ -1,7 +1,7 @@
 ## 6. Brainstorming process
 
 As a team, we developed a brainstorming session using a collaborative Miro whiteboard. This whiteboard became our main space to explore possible solutions for the problems identified during the research phase.
-<img width="1231" height="499" alt="Screenshot 2026-08-14 at 8 29 27 PM" src="https://github.com/user-attachments/assets/1283debc-0d9d-4558-a1be-2ea7727f4b8c" />
+<img width="1265" height="582" alt="Screenshot 2026-08-14 at 8 36 13 PM" src="https://github.com/user-attachments/assets/eaee5684-07b4-438b-a7f6-cec7ff0cc4e2" />
 
 
 The process was divided into two main stages: **diverge** and **converge**.
