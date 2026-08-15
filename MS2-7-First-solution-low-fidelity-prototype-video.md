@@ -2,20 +2,12 @@
 
 ### Selected solution
 
-Describe the first solution.
 
 ### Low fidelity prototype
 
-Add the blueprint or prototype evidence here.
+Prototype Link: 
 
-### Video
+### Video Going Over the Prototype
 
-Add the video link here.
 
-### Connection to brainstorming
 
-Explain how the solution emerged from the team's brainstorming process.
-
-### Participation evidence
-
-Add evidence of each team member's contribution here.
