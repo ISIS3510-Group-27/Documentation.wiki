@@ -1,7 +1,5 @@
 ## 5. Journey maps
 
-> Template pending completion by the team.
-
 ### Journey map 1
 
 #### User / problem
