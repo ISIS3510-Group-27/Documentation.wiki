@@ -14,7 +14,9 @@
 
 Contributors: Camilo Castilla and Daniel Vergara
 
-## Persona Map 3
+## Persona Map 3: Group Leader
+
+<img width="1522" height="1636" alt="Copy of Persona Template drawio-2" src="https://github.com/user-attachments/assets/0c79562d-73a7-465d-b52a-7ef9f5486493" />
 
 
-
+Contributors: Jose Fonseca and Daniel Vargas
