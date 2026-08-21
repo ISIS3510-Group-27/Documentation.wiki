@@ -5,7 +5,7 @@
 
 EM1, Contributor:  Nicolas Salazar
 
-<img width="331" height="434" alt="EM1 - Juan Camilo" src="https://github.com/user-attachments/assets/f325c389-027a-4295-b706-a620bbc080b4" />
+<img width="508" height="649" alt="EM1 - Juan Camilo" src="https://github.com/user-attachments/assets/f325c389-027a-4295-b706-a620bbc080b4" />
 
 
 
