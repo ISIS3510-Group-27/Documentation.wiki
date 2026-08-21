@@ -22,6 +22,10 @@ EM3, Contributor:  Daniel Vergara
 
 
 
+## Empathy Map 4: First-semester undergraduate student 
+EM4, Contributor:  Jose Fonseca
+
+<img width="598" height="614" alt="Screenshot 2026-08-21 at 4 22 11 PM" src="https://github.com/user-attachments/assets/1eb1f476-614a-4b47-a51f-b8d52250d18b" />
 
 
 
