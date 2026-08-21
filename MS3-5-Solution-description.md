@@ -2,7 +2,7 @@
 
 **SENECApp** 
 
-<img width="1408" height="768" alt="SENECApp_Logo" src="https://github.com/user-attachments/assets/b8d19b11-2ebc-42ac-a74b-6c8bf540a6cf" />
+<img width="140" height="76" alt="SENECApp_Logo" src="https://github.com/user-attachments/assets/b8d19b11-2ebc-42ac-a74b-6c8bf540a6cf" />
 <sub> Logo generated with Gemini AI </sub>
 
 ... is a mobile application that acts as the single, go to space where student
