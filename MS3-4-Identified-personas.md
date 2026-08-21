@@ -3,7 +3,7 @@
 ## Persona Map 1: Group seeker
 
 <img width="1522" height="1637" alt="persona_group_seeker" src="https://github.com/user-attachments/assets/688ec2a5-8ad6-4b95-815b-49c73acaef77" />
-
+<small> Persona picture generated with Gemini AI </small>
 Contributor: Nicolas Salazar Sanchez
 
 ## Persona Map 2: Students Looking to Create Their Own Club
