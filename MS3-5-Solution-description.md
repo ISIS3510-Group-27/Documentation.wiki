@@ -1,6 +1,6 @@
 # 5. Solution Description
 
-**SENECApp** 
+**SENECApp** ...  
 
 <img width="420" height="240" alt="SENECApp_Logo" src="https://github.com/user-attachments/assets/b8d19b11-2ebc-42ac-a74b-6c8bf540a6cf" />  
 
