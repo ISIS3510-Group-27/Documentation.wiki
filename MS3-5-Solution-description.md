@@ -70,3 +70,5 @@ Discovery happens *on campus, in motion*. It happens between classes, in free bl
 past a poster. The solution depends on capabilities that only a mobile device provides:
 location for proximity based suggestions, push notifications for time sensitive events,
 and offline access to group information in buildings with poor connectivity.
+
+Contributor: Nicolas Salazar Sanchez
