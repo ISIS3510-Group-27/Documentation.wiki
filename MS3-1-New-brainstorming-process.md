@@ -12,3 +12,43 @@ After the empathize, where we reviewed the interviews and journey maps, we conti
 
 Afterwards, we passed from the research to ideation using the How Might We questions. 
 <img width="1217" height="521" alt="image" src="https://github.com/user-attachments/assets/f6404e2a-ba47-451b-84d7-e51763ee6ad3" />
+
+Then we decided to list different solutions, and we divided it by their mechanism 
+
+Discovery
+* List of every group, formal or informal
+* Search by keyword or tags
+* Recommendation: Groups for you
+* Group profile detailing its activity, frequency and level 
+* Trial visit before joining formally 
+* Location where each group meets
+
+Creation
+* Publish an interest without having to register in a group
+* Suscriber list to show how many people like the same interest 
+* Template available to propose an activity
+
+
+Organization management
+* Event publishing
+* Reach and engagement metrics per group
+* Attendance registration
+* Membership and roles 
+
+Cross-cutting
+* Notifications for events 
+* Events with no membership required
+
+There are several features to help create the app that many students need but it is also better to have smart features and context features so that the user experience is better and to help become a real and working app. 
+
+Interest-based recommendations
+* The app shows the complete directory and includes a space to recommend groups that the user may like. The attribute that this covers is Perfomance, where the raking is computed locally. 
+
+Event surfacing 
+* Uses the campus event feed and the phone's sensors to offer a better offer of the live events and where they are happening. The attribute that it covers is Performance or Energy, where the locations is used on demand and not all the time. 
+
+Consent-based broadcast
+* We create a suscriber list based on the interests and also a broadcast ready that targets other users rather than the current followers
+
+
+
