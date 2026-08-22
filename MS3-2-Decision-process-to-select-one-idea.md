@@ -13,17 +13,12 @@ We decided to continue with the divergence - convergence model that we used in M
 Afterwards, we divided the ideas into the 4 categories of the convergence (rationale choice, delight, darling and long shot)
 
 
-<img width="800" height="567" alt="image" src="https://github.com/user-attachments/assets/b051cd37-93cb-46cf-b422-cbb3e7356af7" />
+<img width="1627" height="568" alt="image" src="https://github.com/user-attachments/assets/577609ae-9ba4-4621-bf4d-6b049f8d6c64" />
 
-<img width="423" height="578" alt="image" src="https://github.com/user-attachments/assets/99fc10de-0d27-4012-b2a0-53838e9730be" />
 
 The ideas that classified in the rational choice and delight are going to be used in the solution, while the darling and long-shot can be use for more advanced versions so that the ideas are not discarted. 
 
-
-<img width="160" height="621" alt="image" src="https://github.com/user-attachments/assets/d44d0214-3b68-4518-9dbf-d5714878a26a" />
-
-
-<img width="455" height="206" alt="image" src="https://github.com/user-attachments/assets/1692c77b-500f-49a2-ad4f-580758be3611" />
+<img width="1363" height="685" alt="image" src="https://github.com/user-attachments/assets/538890a6-7220-4bd7-8a4d-ca4e91236169" />
 
 
 Having this information organized this way made the final decision easier. We wanted to build a community so that a student can discover a group based on their interests, know how and have the space to create one and how they can keep their group with active members. 
