@@ -29,6 +29,16 @@ EM4, Contributor:  Jose Fonseca
 
 
 
+## Empathy Map 5: Student trying to start an informal group
+
+EM5, Contributor:  Daniel Vargas
+
+<img width="581" height="799" alt="Captura de pantalla 2026-08-21 232604" src="https://github.com/user-attachments/assets/4d737abe-ade9-4f9c-a0f1-b21ecec927c0" />
+
+
+
+
+
 
 
 
