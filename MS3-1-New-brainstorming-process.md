@@ -42,13 +42,12 @@ Cross-cutting
 There are several features to help create the app that many students need but it is also better to have smart features and context features so that the user experience is better and to help become a real and working app. 
 
 Interest-based recommendations
-* The app shows the complete directory and includes a space to recommend groups that the user may like. The attribute that this covers is Perfomance, where the raking is computed locally. 
+* The app shows the complete directory and includes a space to recommend groups that the user may like. We have to use information like interest, program, semester. This helps that all interest have a chance, and that the rank is not based only on member count.
 
 Event surfacing 
-* Uses the campus event feed and the phone's sensors to offer a better offer of the live events and where they are happening. The attribute that it covers is Performance or Energy, where the locations is used on demand and not all the time. 
+* Uses the campus event feed and the phone's sensors to offer a better offer of the live events and where they are happening. It helps since it uses the user location to recommend an event, it would not work if it recommends all at the same time and even some that are not nearby. 
 
 Consent-based broadcast
-* We create a suscriber list based on the interests and also a broadcast ready that targets other users rather than the current followers
-
+* We create a suscriber list based on the interests and also a broadcast ready that targets other users rather than the current followers. This way people can avoid sending formal emails or even spamming people on whatsapp groups. 
 
 
