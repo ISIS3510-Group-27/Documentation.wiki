@@ -4,4 +4,6 @@
 We reviewed the feedback given to the group in the MS2. In the previous deliverable we chose 4 problems: campus navigation, parking, food discovery and student organizations, and as a group we decided to focus on the visibility of student organizations and informal communities. 
 
 In this brainstorming process we decided to identify solutions based on the evidence we recollected. 
-<img width="1077" height="705" alt="image" src="https://github.com/user-attachments/assets/393a833a-db4e-4dcc-b48c-dec8e017dc0c" />
+<img width="1040" height="701" alt="image" src="https://github.com/user-attachments/assets/682fbc97-bc29-4a95-bb80-4cff70c8fb5b" />
+
+After the empathize, where we reviewed the interviews and journey maps, we continued with the pattern recognition. Meaning that we needed to see if there was anything in common through all the problem areas. We identified 3 patterns.
