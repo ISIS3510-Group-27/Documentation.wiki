@@ -18,7 +18,11 @@ Afterwards, we divided the ideas into the 4 categories of the convergence (ratio
 <img width="423" height="578" alt="image" src="https://github.com/user-attachments/assets/99fc10de-0d27-4012-b2a0-53838e9730be" />
 
 The ideas that classified in the rational choice and delight are going to be used in the solution, while the darling and long-shot can be use for more advanced versions so that the ideas are not discarted. 
+
+
 <img width="160" height="621" alt="image" src="https://github.com/user-attachments/assets/d44d0214-3b68-4518-9dbf-d5714878a26a" />
+
+
 <img width="455" height="206" alt="image" src="https://github.com/user-attachments/assets/1692c77b-500f-49a2-ad4f-580758be3611" />
 
 
