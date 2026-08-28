@@ -13,6 +13,8 @@
 | **BQ9** | **Type 4** | Which student interests have many interested students but few or no active groups? |
 | **BQ10** | **Type \*** | Which active student groups are losing member participation, and what types of events or messages help increase participation again? |
 
+contributors: Daniel Vergara and Camilo Castilla
+
 ### Question Distribution
 
 - **Type 1:** 1 question
