@@ -1,18 +1,17 @@
 ## 5. Business Questions
 
-
 | ID | Type | Business Question |
 |---|---|---|
-| **BQ1** | **Type 1** | In which SENECApp features or screens do crashes and errors occur most frequently? |
-| **BQ2** | **Type 2** | Which recommended student groups generate the highest profile-view-to-join conversion for each interest category? |
-| **BQ3** | **Type 2** | During which free-time blocks and campus locations do students interact the most with nearby event recommendations? |
-| **BQ4** | **Type 2** | Which information on a group profile — activity, frequency, level, location, or expected commitment — is most associated with students joining or saving the group? |
-| **BQ5** | **Type 2** | Which student interests have the highest number of searches or interactions without resulting in a group join? |
-| **BQ6** | **Type 3** | Do students discover and join more groups through personalized recommendations or through manual search and filters? |
-| **BQ7** | **Type 3** | How often does reaching the critical-mass threshold for an interest result in the creation of an active student group? |
-| **BQ8** | **Type 3** | Which notification types — nearby events, new interest matches, or critical-mass alerts — generate the highest and lowest user interaction rates? |
-| **BQ9** | **Type 4** | Which student interests show high unmet demand, with many interested students but few or no active groups available? |
-| **BQ10** | **Type \*** | Which active student groups show decreasing member engagement, and which types of events or communications are most effective at recovering participation? |
+| **BQ1** | **Type 1** | In which SENECApp features or screens do crashes and errors happen most often? |
+| **BQ2** | **Type 2** | Which recommended student groups are most likely to make students view the group and then join it? |
+| **BQ3** | **Type 2** | At what free times and campus locations do students interact the most with nearby event recommendations? |
+| **BQ4** | **Type 2** | Which information in a group profile, such as activity, frequency, level, location, or commitment, is most important when students decide to save or join a group? |
+| **BQ5** | **Type 2** | Which student interests get many searches or interactions but still do not lead to students joining a group? |
+| **BQ6** | **Type 3** | Do students join more groups using personalized recommendations or using search and filters? |
+| **BQ7** | **Type 3** | How often does an interest with enough interested students end up becoming an active student group? |
+| **BQ8** | **Type 3** | Which type of notification gets the most and the least interaction from users: nearby events, new interest matches or critical mass alerts? |
+| **BQ9** | **Type 4** | Which student interests have many interested students but few or no active groups? |
+| **BQ10** | **Type \*** | Which active student groups are losing member participation, and what types of events or messages help increase participation again? |
 
 ### Question Distribution
 
