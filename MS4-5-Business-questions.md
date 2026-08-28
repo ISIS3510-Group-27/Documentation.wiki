@@ -1,6 +1,5 @@
 ## 5. Business Questions
 
-The following business questions were defined for SENECApp. They are intended to be answered through the analytics engine and support decisions related to app stability, user experience, feature evolution, and the use of generated data.
 
 | ID | Type | Business Question |
 |---|---|---|
