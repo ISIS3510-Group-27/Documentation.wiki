@@ -11,3 +11,5 @@ SENECApp is a mobile application that is a centralized platform where the studen
 * Discover: Students write what are their interests and the app proposes groups, where they can see the group's activity, frequency of meetings and if there is a level of expertise required. 
 * Create: Students can publish an interest and do polls to see how many people would be interested in joining. 
 * Sustain: Group leaders can have metrics, can publish events and have backup leaders so that the consistency of the group maintains even if there are changes. 
+The recommendations of the groups and events feeds vary between the student's interest, program and schedule, so that not everyone have the same lists. We can use the location so show nearby events and have notifications for events. 
+
