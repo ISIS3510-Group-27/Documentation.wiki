@@ -12,4 +12,5 @@
 8. [Functional scenarios](Sprint1-8-Functional-scenarios)
 9. [Quality scenarios](Sprint1-9-Quality-scenarios)
 14. [Ethics video](Sprint1-14-Ethics-video)
+17. [Use of repository tools](Sprint1-17-Repository-tools-and-process)
 
