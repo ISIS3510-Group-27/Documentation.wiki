@@ -1,4 +1,4 @@
-# MS4 - Integrating Analytics
+# Integrating Analytics
 
 ## Index
 
