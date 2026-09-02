@@ -1,4 +1,4 @@
-# MS3 - Defining a solution
+# Defining a solution
 
 ## Index
 
