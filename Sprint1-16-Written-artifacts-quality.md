@@ -1,0 +1,1 @@
+# Written artifacts quality
