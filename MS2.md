@@ -1,6 +1,6 @@
 # Design thinking process practice
 
-## MS2 index
+## Index
 
 1. [Selected problems](MS2-1-Selected-problems)
 2. [Interview structure for each interview](MS2-2-Interview-structure-for-each-interview)
