@@ -1,4 +1,4 @@
-# Sprint 1 - Solution context and design
+# Solution context and design
 
 ## Index
 
