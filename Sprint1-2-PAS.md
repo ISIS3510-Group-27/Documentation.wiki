@@ -1,6 +1,6 @@
 # Problems, alternatives and solutions (PAS)
 
-### Contributors: Daniel Vergara, Camilo Castilla, Nicolas Salazar, Jose Manuel Fonseca, Daniel Vargas, Luciana Bacci
+> **Note:** The PAS where reused from MS4, since feedback stated they were correct. 
 
 The PAS hypotheses were built from the evidence collected in MS2 and MS3. In MS2, the team analyzed four initial problem areas: campus navigation, parking, food discovery, and student organizations. After reviewing the evidence, interviews, and journey maps, the team decided to focus on the visibility of student organizations and informal communities at Universidad de los Andes.
 
@@ -24,3 +24,5 @@ According to the PAS framework, each hypothesis connects a Problem, the current 
 | PAS-10 | Leaders spend too much time duplicating communication across platforms. | They post on Instagram, send WhatsApp messages, use spreadsheets, forms, or email at the same time. | The App centralizes event publishing, membership, attendance, and communication. |
 | PAS-11 | Leaders have difficulty reaching students outside their personal network or current followers. | They depend on Instagram reach, friends sharing posts, or word of mouth. | The App recommends groups and events to students based on interests, not only on existing social connections. |
 | PAS-12 | The team needs to understand which features create real value and which ones need improvement. | Without analytics, decisions depend mostly on assumptions, interviews, or informal feedback. | The App collects searches, profile views, opt-ins, event interactions, attendance, and feature usage. |
+
+**Contributors:** Daniel Vergara, Camilo Castilla, Nicolas Salazar, Jose Manuel Fonseca, Daniel Vargas, Luciana Bacci
