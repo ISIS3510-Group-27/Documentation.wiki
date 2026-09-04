@@ -1,5 +1,7 @@
 # Business Questions
 
+### Contributors: Daniel Vergara, Camilo Castilla, Nicolas Salazar, Jose Manuel Fonseca, Daniel Vargas, Luciana Bacci
+
 ## Type 1: App Telemetry
 
 ### BQ1
