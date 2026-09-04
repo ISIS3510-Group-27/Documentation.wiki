@@ -25,4 +25,4 @@ According to the PAS framework, each hypothesis connects a Problem, the current 
 | PAS-11 | Leaders have difficulty reaching students outside their personal network or current followers. | They depend on Instagram reach, friends sharing posts, or word of mouth. | The App recommends groups and events to students based on interests, not only on existing social connections. |
 | PAS-12 | The team needs to understand which features create real value and which ones need improvement. | Without analytics, decisions depend mostly on assumptions, interviews, or informal feedback. | The App collects searches, profile views, opt-ins, event interactions, attendance, and feature usage. |
 
-**Contributors:** Daniel Vergara, Camilo Castilla, Nicolas Salazar, Jose Manuel Fonseca, Daniel Vargas, Luciana Bacci
+**Contributors:** Daniel Vergara, Camilo Castilla, Nicolas Salazar, Jose Manuel Fonseca, Daniel Vargas, Luciana Bacci.
