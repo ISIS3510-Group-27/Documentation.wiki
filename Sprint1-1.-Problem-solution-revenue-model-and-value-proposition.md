@@ -1,4 +1,4 @@
-# 1. Problem, Solution, Revenue model and Value proposition
+# Problem, Solution, Revenue model and Value proposition
 
 > **Note:** Some of these answers come from previous Micro-Sprints, since feedback stated that they where correct.
 
