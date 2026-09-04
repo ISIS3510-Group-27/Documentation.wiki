@@ -1,6 +1,6 @@
 # Problems, alternatives and solutions (PAS)
 
-> **Note:** The PAS where reused from MS4, since feedback stated they were correct. 
+> **Note:** The PAS where reused from MS4, since feedback stated that they were correct. 
 
 The PAS hypotheses were built from the evidence collected in MS2 and MS3. In MS2, the team analyzed four initial problem areas: campus navigation, parking, food discovery, and student organizations. After reviewing the evidence, interviews, and journey maps, the team decided to focus on the visibility of student organizations and informal communities at Universidad de los Andes.
 
