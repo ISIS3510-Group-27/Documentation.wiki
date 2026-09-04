@@ -1,80 +1,67 @@
 # Business Questions
 
-### Contributors: Daniel Vergara, Camilo Castilla, Nicolas Salazar, Jose Manuel Fonseca, Daniel Vargas, Luciana Bacci
-
-## Type 1: App Telemetry
+## Type 1
 
 ### BQ1
 **In which SENECApp features or screens do crashes and errors happen most often?**
 
-### BQ11
-**Which SENECApp screens and features are used the most, and how much time do users spend on them?**
+
+### BQ15
+**Which screens have the highest average load time, broken down by device model and OS version?**
 
 ---
 
-## Type 2: Direct User Experience Improvement
+## Type 2
+
+### BQ2
+**Which recommended groups is a student most likely to join after viewing them, given their interests, schedule, and campus location?**  
 
 ### BQ3
-**At what free times and campus locations do students interact the most with nearby event recommendations?**
-
-### BQ4
-**Which information on a group profile is most related to students joining or saving the group?**
-
-For example: activity, frequency, level, location, or expected commitment.
+**For a student with a free block on campus, at what times and locations do nearby event recommendations get the most interaction?**
 
 ### BQ12
 **Which search filters do students use the most before opening or joining a student group?**
 
 ### BQ13
-**Which group categories or interests get the most views and saves in the Explore screen?**
+**Which group categories get the most views and saves in the Explore screen?**
 
 ---
 
-## Type 3: New, Updated, or Deprecated Features
+## Type 3
 
-### BQ2
-**Which recommended student groups get the most joins after students open their profiles?**
+### BQ4
+**Which fields of a group profile are most correlated with students saving or joining the group?**
 
 ### BQ6
-**Do students join more groups using personalized recommendations or using search and filters?**
+**Which entry point produces more joins: personalized recommendations, or search and filters?**
 
 ### BQ7
 **How often does having enough interested students result in the creation of an active student group?**
 
 ### BQ8
-**Which notifications get the most and least user interaction?**
-
-For example: nearby events, new interest matches, or alerts when enough students are interested in creating a group.
+**Which notifications get the most and least user interaction from the users: new event from one of your organizations, new group you might like has been created, new chat messages from joined organizations?**
 
 ---
 
-## Type 4: Benefits From Data
+## Type 4
 
 ### BQ5
-**Which student interests have many searches or interactions but few group joins?**
+**Which student interests have the highest search-to-join ratio, and how many students does each of them represent?**  
 
 ### BQ9
-**Which student interests have many interested students but few or no active groups?**
+**Which student interests have the highest ratio of opted-in students to active groups, ranked by number of opted-in students?**  
 
 ---
 
-## Type 5 (Type *): Combination of Two or More Types
+## Type 5 (Type *)
 
 ### BQ10
-**Which active student groups are losing participation, and which SENECApp features help increase participation again?**
+**Which active student groups show a decline in participation, defined as event attendance dropping more than 30% over four consecutive weeks, and which re-engagement feature produces the higher return to attendance rate in those groups: event reminders or group messages?**
 
-For example: event reminders or group messages.
-
-**Combination: Type 3 + Type 4**
-
-The first part uses participation data to find groups that may need support. The second part checks which app features can help increase participation.
 
 ### BQ14
 **How do crash and error rates change after updating recommendation or notification features?**
 
-**Combination: Type 1 + Type 3**
-
-This question combines app telemetry with the evaluation of updated features. It helps check if an update creates more or fewer technical problems.
 
 ---
 
@@ -82,9 +69,12 @@ This question combines app telemetry with the evaluation of updated features. It
 
 | Type | Number of Questions | Questions |
 |---|---:|---|
-| Type 1 | 2 | BQ1, BQ11 |
-| Type 2 | 4 | BQ3, BQ4, BQ12, BQ13 |
-| Type 3 | 4 | BQ2, BQ6, BQ7, BQ8 |
+| Type 1 | 2 | BQ1, BQ15 |
+| Type 2 | 4 | BQ2, BQ3, BQ12, BQ13 |
+| Type 3 | 4 | BQ4, BQ6, BQ7, BQ8 |
 | Type 4 | 2 | BQ5, BQ9 |
-| Type 5 (Type *) | 2 | BQ10, BQ14 |
+| Type 5 (Type \*) | 2 | BQ10, BQ14 |
 | **Total** | **14** | |
+
+
+**Contributors:** Daniel Vergara, Camilo Castilla, Nicolas Salazar, Jose Manuel Fonseca, Daniel Vargas, Luciana Bacci.
