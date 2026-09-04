@@ -1,6 +1,6 @@
 # 1. Problem, Solution, Revenue model and Value proposition
 
-### COPIADO PARCIALMENTE MS4
+### Contributors: Daniel Vergara, Camilo Castilla, Nicolas Salazar, Jose Manuel Fonseca, Daniel Vargas, Luciana Bacci
 
 ### Problem description:
 At Uniandes students do not have an organized way to discover and join student organizations or informal communities. From the information we gathered from the interviews, normally students can find the information across Instagram, WhatsApp or by word of mouth, and this normally only reach students that already are part of a network. This makes discovering new groups harder than it should be, and the problem is not the lack of groups, is the lack of a centralized place where students can find and know about groups before joining them. 
