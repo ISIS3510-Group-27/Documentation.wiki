@@ -10,7 +10,7 @@ According to the PAS framework, each hypothesis connects a Problem, the current 
 
 ## PAS List
 
-| ID | Problem | Alternatives | Solution |
+| PAS-ID | Problem | Alternatives | Solution |
 |---|---|---|---|
 | PAS-1 | Students who want to join a community do not have a centralized place to discover formal and informal groups at Uniandes. | They search on Instagram, look at campus posters, ask friends, or wait for someone to invite them. | The App provides a centralized directory of formal and informal groups with interests, tags, and search filters. |
 | PAS-2 | Students do not always know if a group fits their level, interest, schedule, or expected commitment before joining. | They attend without enough information, ask someone directly, join a WhatsApp group, or avoid joining. | The App provides public group profiles with activity, frequency, expected level, and how to join. |
