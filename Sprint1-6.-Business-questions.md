@@ -1,5 +1,7 @@
 # Business Questions
 
+> **Note:** Business questions are not in numerical order, since we made some changes, accounting from corrections from MS4. 
+
 ## Type 1
 
 ### BQ1
