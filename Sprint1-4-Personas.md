@@ -1,6 +1,6 @@
 # Personas
 
-### COPIADO MS3 Y MS4 REVISAR
+> **Note:** Copied from MS3 & MS4 since feedback said it was correct.  
 
 ## Prospective Personas 
 
