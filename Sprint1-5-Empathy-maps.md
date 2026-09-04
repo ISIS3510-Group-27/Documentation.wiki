@@ -1,7 +1,8 @@
 # Empathy maps
 
-## Empathy Map 1: Juan Camilo
+> Note: Copied from MS3 since feedback said it was correct.
 
+## Empathy Map 1: Juan Camilo
 
 <img width="508" height="649" alt="EM1 - Juan Camil" src="https://github.com/user-attachments/assets/c561d491-b6e0-4bf6-aed6-322c84307da8" />  
 
