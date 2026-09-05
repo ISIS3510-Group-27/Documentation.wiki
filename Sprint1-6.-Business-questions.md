@@ -8,7 +8,7 @@
 **In which SENECApp features or screens do crashes and errors happen most often?**
 
 
-### BQ15
+### BQ11
 **Which screens have the highest average load time, broken down by device model and OS version?**
 
 ---
@@ -71,7 +71,7 @@
 
 | Type | Number of Questions | Questions |
 |---|---:|---|
-| Type 1 | 2 | BQ1, BQ15 |
+| Type 1 | 2 | BQ1, BQ11 |
 | Type 2 | 4 | BQ2, BQ3, BQ12, BQ13 |
 | Type 3 | 4 | BQ4, BQ6, BQ7, BQ8 |
 | Type 4 | 2 | BQ5, BQ9 |
