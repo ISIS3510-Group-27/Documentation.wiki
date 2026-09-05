@@ -1,113 +1,180 @@
-# Functional scenarios
+# Functional Scenarios
 
-FS1. Stating their interests when first entering the platform 
-Persona: Group Seeker 
+> **Note:** The scenarios are written using the feature templates from the context canvas of the book Chapter 3, as suggested by Chapter 4 of the book: *"You can use the same templates we described previously for listing features in the context canvas."* 
 
-Execution context: It's the second week of the semester and the student has installed SENECApp and just created their account. The app does not know the user's interest yet so the recommendation list is empty. 
+> **Note:** The *flows* mentioned across the scenarios, are related to the proposed solution presented on MS3
+---
 
-Persona action: The student completes the inicial form by selecting their interests and what their looking for, what program they have and which semester they at and how many hours they can dedicate per week. 
+## Flow 1: Discover
 
-System reaction: The app stores the interest profile in the students account, runs the recommendations based on their interest using the tags, program and semester data to filter relevant communities and shows a ranking of 8-10 recommended groups. Each group shows the group name, activity, meeting frequency, expected level, member count and join button. The recommendations shows by interests, recency, community size to ensure diverse visibility. 
+### FS1. Declaring interests during onboarding
 
-FS2. Evaluating a recommended group before requesting to join
-Persona: Group seeker
+**Persona:** Group seeker
 
-Execution context: The student has an interest profile and the home screen is showing eight recommended groups. The student has had a negative experience before by joining a "beginner" group that turned out to be really competitive. They are cautious about commitment level.
+**Feature statement:** I want to tell the app what I am interested in, so I can be proposed groups that fit me instead of searching one by one. *(Tapping the interest tags on the screen)*
 
-Persona action: The student opens the profile of a recommended salsa group, reads the declared level ("beginner, no experience required"), the frequency ("Tuesdays and Thursdays, 6–8 p.m."), expected commitment ("3-4 hours per week"), the description ("We teach basic salsa steps in a fun, non-competitive environment. Open to all levels."), views photos from past events, and reads comments from current members ("Great community! Very welcoming."). They compare it against a second recommended group by opening both profiles side-by-side mentally, then tap "Request to join" on the first one.
+**Execution context:** Second week of the semester, 8:40 a.m., on the bus to campus. The student has just installed SENECApp and signed in with their Uniandes account. The app holds no interest profile for them, the recommendation list is empty, and the home screen has never been rendered.
 
-System reaction: The app registers the student as pending member of the group, sends a request notification to the group's leaders for approval, adds the group to the student's "Pending groups" list with status "Request sent," and records the join action together with the recommendation position it came from. If the leaders approve, the student is added as a full member, the group's upcoming events are added to their event feed, they are subscribed to the group's notifications, and the status changes to "Member."
+**Persona path:** The student completes onboarding: taps the tags *salsa*, *board games* and *environmental volunteering*, confirms Industrial Engineering and sixth semester, and sets the weekly commitment they can sustain.
 
-FS3. Finding something to do in a free block using context-aware event surfacing
-Persona: Group seeker
+**System reaction:** The app stores the interest profile against the student's account, runs the interest-based recommendation model over the declared tags plus program and semester, and opens the home screen with a first ranked list of groups, each showing its activity, meeting frequency, expected level and how to join.
 
-Execution context: Wednesday, The student is walking out of a class in Bloque ML with a free block until 1:00 p.m. (120 minutes). Their class schedule is already into the app and location permission is granted. Connectivity on campus (WiFi in the buildings) is normal. The student's phone location services show they are near Bloque ML.
+---
 
-Persona action: The student opens SENECApp and looks at the "Today" view to see what they can do during their break. They see a filtered list of events that fit into their free time.
+### FS2. Evaluating a recommended group before joining
 
-System reaction: Using the free block detected in the imported schedule (11:05 a.m. to 1:00 p.m.) and the student's current position on campus (near Bloque ML), the app surfaces only events starting within the next two hours and within walking distance, ordered by interest match score. The app hides everything that overlaps with the student's scheduled classes. Each event card displays: group name, location with distance, start time, description, and a "Save" or "I'm going" action button. The location is determined by sampling the device's location on-demand (not continuous tracking) to save battery. If the student is offline, cached event data from the last sync is shown with a note "Last updated 30 min ago."
+**Persona:** Group seeker
 
-FS4. Searching with explicit filters to find the right group
-Persona: Group seeker
+**Feature statement:** Given that I already declared my interests during onboarding, I want to see what a group actually expects from me before joining, so I can avoid ending up in a competitive academy again. *(Swiping through the recommendation list and tapping a group card)*
 
-Execution context: The student already knows what they want: a beginner-level group that meets no more than once a week. The recommendation list on the home screen has not shown anything matching these criteria. The student has been a member of SENECApp for 2 weeks and has joined two groups already.
+**Execution context:** Thursday, 4:15 p.m., in the library between classes. The interest profile from FS1 exists and the home screen is showing eight recommended groups. The student is not a member of any group yet.
 
-Persona action: The student opens the search screen, types "fotografía" in the search bar, applies two filters: level filter (select "beginner"), and commitment filter (select "once a week or less"). The search returns 4 results. The student opens two results to compare, reads the descriptions and member comments, and decides to save one of them to their "Saved groups" list to review later instead of joining immediately. They don't join because they want to think about it over the week.
+**Persona path:** The student swipes through the recommendations, opens a salsa group, reads the declared level ("beginner, no experience required"), the frequency ("Tuesdays and Thursdays, 6–8 p.m.") and the expected commitment, goes back, compares it with a second recommendation, and taps *Join* on the first one.
 
-System reaction: The app returns groups matching the text "fotografía" and both filters (beginner level AND once a week or less frequency). Each result shows whether it's an official university group or a student-created group. The saved group is added to the student's "Saved groups" list and can be accessed from the profile menu. The app records the search query, the filters applied, the number of results, and which results the student opened. This data is used to improve future recommendations for the student.
+**System reaction:** The app registers the student as a member, adds the group's upcoming events to their event feed, subscribes them to the group's notifications, and records the join together with the position the group occupied in the recommendation list.
 
-FS5. Acting on an event reminder and confirming attendance
-Persona: Group seeker
+---
 
-Execution context: The student joined the salsa group after leader approval and the group has an event starting at 6:00 p.m. in the Centro Deportivo. The app is in the background and the phone is locked. The event reminder was set to send 30 minutes before the event starts. The student is at home with WiFi connectivity.
+### FS3. Finding something to do in a free block
 
-Persona action: The student receives a push notification on their lock screen: "Salsa group: Session tonight at 6:00 p.m., Centro Deportivo. I'm going?" The student opens the notification, which opens the app directly to the event detail. They see the full event info: location (Centro Deportivo, address, map), time (6:00 p.m.–8:00 p.m.), description ("Beginner salsa lesson. Learn basic steps and have fun."), and a "I'm going" button. They tap "I'm going" to confirm attendance.
+**Persona:** Group seeker
 
-System reaction: The app opens the event detail directly from the notification, marks the student as attending (RSVP status: "Going"), adds them to the attendance list the group leader will access at the door, sends the group leader a notification showing updated attendance count ("20 confirmed, 3 maybe"), and adds the event to the student's calendar for easy reference. If the student confirms attendance at 5:30 p.m. and the event is at 6:00 p.m., their RSVP is recorded with a timestamp showing they confirmed just before the event.
+**Feature statement:** Given that my class schedule is already imported and I granted location access, I want to see only what is happening near me while I am actually free, so I can use the gap between classes instead of going home. *(Pulling down to refresh the Today view, which reads GPS and the imported schedule)*
 
-Path 2: Create
-FS6. Publishing an interest instead of formally creating a group
-Persona: Club initiator
+**Execution context:** Wednesday, 11:05 a.m. The student walks out of a class in Bloque ML with a free block until 1:00 p.m. The schedule is imported, location permission is granted, and campus WiFi is available.
 
-Execution context: The student wants to start a casual climbing group, has no interest in institutional registration, and does not want to go through formalization to find out whether anyone else is interested. They have no group created in the app yet.
+**Persona path:** The student opens SENECApp, pulls down to refresh the *Today* view, and scrolls the surfaced events.
 
-Persona action: The student opens the "Create" section, selects "Publish an interest" (instead of "Create a group"), and fills in: interest name ("Casual Climbing on Weekends"), short description ("We want to find climbing spots around Bogotá and explore together. No experience needed, mix of all levels."), proposed frequency ("Saturday mornings, 7:00 a.m."), expected level ("no experience required"), and tags ("climbing," "outdoors," "adventure"). They tap "Publish." The app shows an opt-in counter at zero and a "Share" button to send to friends.
+**System reaction:** Using the free block detected in the schedule and the current position on campus, the app surfaces only events starting within the next two hours and within walking distance, orders them by interest match, and hides anything overlapping with the student's classes. Each card shows the group, the place and the start time, with a *Save* action.
 
-System reaction: The app publishes the interest as a first-class entity in the directory (visible to all users, not just group members). The interest becomes discoverable to students whose interest profile includes the tags "climbing" or "outdoors." The system opens an opt-in counter starting at zero and displays it prominently on the interest card. The initiator can see the number of students the interest has reached so far in their profile's "My interests" section. The interest is marked as "Pending" (not yet a group) and shows the viability threshold required for promotion (e.g., "10 opt-ins needed to become a group"). The initiator can share the interest link with friends via messaging or social media.
+---
 
-FS7. Opting in to somebody else's interest
-Persona: Group seeker
+### FS4. Searching with explicit filters
 
-Execution context: The climbing interest from FS6 was published three days ago. The student's profile carries the "outdoors" tag, so the interest appears among their recommendations in the home feed. The interest is not a group yet (still pending), so there is no "Join" button—instead, there is an "I'm interested" button.
+**Persona:** Group seeker
 
-Persona action: The student sees the climbing interest in their recommendations, opens it to read the description and frequency, considers whether the Saturday morning time works for them, and taps "I'm interested" to express interest without formally joining yet.
+**Feature statement:** I want to filter groups by level and by how often they meet, so I can find something I can sustain with my current workload. *(Typing in the search field and tapping the filter chips)*
 
-System reaction: The app registers the opt-in, adds the student to the interest's subscriber list, notifies them: "You will be notified if this interest becomes a group," and increments the opt-in counter by one (now showing "2 interested"). The system checks if the opt-in count has reached the viability threshold (e.g., 10). If not, the counter continues to display. If the threshold is reached, the system automatically notifies the initiator of critical mass and initiates the promotion flow. The student can view their "Opted-in interests" list from their profile to track interests they're following.
+**Execution context:** Sunday evening, at home, on mobile data. The recommendation list on the home screen is not showing anything that fits what the student has in mind: beginner level, no more than one session per week.
 
-FS8. Reaching critical mass and promoting the interest to a group
-Persona: Club initiator
+**Persona path:** The student opens the search screen, types "fotografía", taps the *beginner* level chip and the *once a week or less* commitment chip, opens two of the results, and taps *Save* on one of them instead of joining right away.
 
-Execution context: Ten days after publishing, the climbing interest has accumulated opt-ins one by one as students discover it through recommendations and search. The opt-in counter has just reached 10 (the viability threshold). The interest still has no group profile yet—it's only an interest. 
+**System reaction:** The app returns the groups matching the text and both filters, marks which are official university groups and which are student-created, adds the saved group to the student's saved list, and records which filters were applied before the group was opened.
 
-Persona action: The initiator receives a push notification: "Your 'Casual Climbing' interest has reached 10 opt-ins! Promote it to a group now." They tap the notification and are guided through a promotion flow. The app shows them the list of 10 students who opted in (by first name only) so they know they have a core audience. The initiator then completes the group profile: what the group does ("We explore climbing spots around Bogotá for fun and fitness"), how often it meets ("Every Saturday, 7:00 a.m."), the expected level ("Beginner to intermediate - all welcome"), meeting location ("Meet at Monserrate parking lot, sign-up required"), and how to join ("RSVP in the app by Friday before the event"). They review and confirm. The promotion is instant.
+---
 
-System reaction: The app converts the interest into a group, carries the subscriber list of 10 students over as the group's initial audience (all marked as "Invited"), publishes the group profile in the directory so it can be recommended to other students, and grants the initiator the group leader role with access to the management view (publishing events, viewing attendance, messaging members). The 10 opt-in students automatically receive a notification: "The 'Casual Climbing' interest you followed is now a group! You're invited to join." The group appears on the campus event feed with the initiator's first event (if one is published immediately). The promotion is recorded in the group's history as "Promoted from interest on [date]."
+### FS5. Acting on an event reminder
 
-FS9. Broadcasting an event to a consenting audience
-Persona: Club initiator (now Group leader)
+**Persona:** Group seeker
 
-Execution context: It's the day after the promotion in FS8. The group exists and has the 10 invited members from the interest subscriber list. The leader is at home preparing to post the first climbing session. The group has never held an activity yet.
+**Feature statement:** Given that I joined a group whose sessions I keep forgetting, I want to be reminded shortly before each session with the place, so I can decide on the spot whether I make it. *(Tapping the push notification on the lock screen)*
 
-Persona action: The leader opens the group's management view and publishes the first climbing event: date, time, location, description, and capacity. The leader chooses to send an announcement to the group's subscribers.
+**Execution context:** Tuesday, 5:30 p.m. The student joined the salsa group in FS2 and a session starts at 6:00 p.m. in the Centro Deportivo. The app is in background and the phone is locked.
 
-System reaction: The app creates the event and publishes it in the group's event feed and the campus-wide event calendar. The app sends the announcement only to the 10 students on the subscriber list, not to the entire user base. However, if other students' interest profiles match the group's tags ("climbing," "outdoors"), the event is also surfaced in their "Today" or "Events for you" view based on their free blocks and location. The app shows the leader: "Event created and sent to 10 members. Reached 24 students through recommendations." The event is now visible in all members' calendars. The leader can see RSVPs as they come in.
+**Persona path:** The student receives the push notification, taps it on the lock screen, checks the place on the event card, and taps *I'm going*.
 
-Path 3: Sustain
-FS10. Publishing a recurring event schedule for the semester
-Persona: Group leader
+**System reaction:** The app opens the event detail directly from the notification, marks the student as attending, and adds them to the attendance list the group leader will use for check-in at the door.
 
-Execution context: Start of the month, the leader is preparing the semester's schedule. The group "Casual Climbing" is now established with 25 members. The leader previously coordinated everything through a spreadsheet and posts duplicated on two social networks. They want to streamline this in the app.
+---
 
-Persona action: The leader opens the management view, navigates to "Events," and publishes the group's four climbing sessions for May with place, time, capacity, and difficulty level. The leader marks the first session as "Open to non-members" so new students can try it before committing to the group. The other three sessions remain "Members only."
+## Flow 2: Create
 
-System reaction: The app registers all four events in the calendar and sends notifications to the 25 group members announcing the monthly schedule. The app exposes the open session in the campus event feed and in the recommendations of students whose interests match climbing/outdoors, even if they are not group members. The app shows the leader: "Reached 25 members + 32 non-members through recommendations for the open session." The leader can see the total reach and can update events individually if needed. For each event, the leader can later see how many "Going," "Maybe," and "Not going" RSVPs came in.
+### FS6. Publishing an interest instead of an organization
 
-FS11. Registering attendance in-app at the door
-Persona: Group leader
+**Persona:** Club initiator
 
-Execution context: The first climbing session is starting. 22 students marked "I'm going" for this event. The leader is standing at the entrance with the phone in one hand, checking students in as they arrive. A few students are running 5-10 minutes late.
+**Feature statement:** I want to publish the idea of a climbing group and see who reacts, so I can measure real demand before going through formal registration. *(Filling the interest form and tapping Publish)*
 
-Persona action: The leader opens the SENECApp event in the management view and manually checks in students as they arrive. They see a list of confirmed attendees and can mark them as checked in by tapping their name. For students who arrive late, the leader notes the time. After the session, they save the attendance record.
+**Execution context:** Friday afternoon, between classes. The student has no group created in the app, no institutional registration, and no way of knowing whether anyone else on campus wants the same thing.
 
-System reaction: The app records attendance per student and per event, noting the check-in time. The app keeps a count of who confirmed ("I'm going") but did not show up, creating a "no-show" record for future reference. The system updates the group's attendance history with metrics: "22 out of 25 members attended (88%)," "12 non-members attended," "3 members did not show up." The leader can use this data to understand engagement and follow up with no-shows. The attendance data is stored server-side and synced when the leader has connectivity; if offline, the check-in list is stored locally and synced when the app reconnects.
+**Persona path:** The student opens *Create*, writes a short description, sets the proposed frequency ("Saturdays in the morning") and the expected level ("no experience required"), taps the tags *climbing* and *outdoors*, and publishes.
 
-FS12. Detecting drop-off in participation and re-engaging members
-Persona: Group leader
+**System reaction:** The app publishes the interest as a first-class entity in the directory, makes it discoverable to students whose profile matches its tags, opens an opt-in counter at zero, and shows the initiator how many students the interest has reached so far.
 
-Execution context: The group has held 8 climbing sessions and attendance has been captured in-app since FS11. The leader suspects participation is falling but has no concrete evidence beyond the impression that fewer people are showing up. They want to act on this data.
+---
 
-Persona action: The leader opens the group's management view and navigates to "Analytics" or "Membership metrics." They view an attendance trend chart showing attendance for the last 4 sessions: Session 1: 22 attendees, Session 2: 19 attendees, Session 3: 15 attendees, Session 4: 12 attendees. The trend is clearly downward. The leader also sees a list of "Inactive members" showing 5 members who were active initially but have not attended in the last 3 weeks. The leader selects these 5 members and sends them a targeted message: "We've missed you on the last three climbs! Next Saturday we're going to Chicaque. It's a great route for all levels. Hope to see you there!"
+### FS7. Opting in to somebody else's interest
 
-System reaction: The app displays the attendance trend as a line graph or bar chart showing the last 4+ weeks of data. The system identifies members whose attendance has dropped and marks them as "At risk." The leader can filter the membership list by "At risk" or "Inactive" to see who to re-engage. When the leader sends a targeted message, the app delivers it only to the 5 selected members, allowing the leader to personalize outreach. The app records whether these members return to a session in the following weeks, giving the leader feedback on the effectiveness of their re-engagement effort. If a member returns, the app updates their "active" status and removes the "at risk" flag.
+**Persona:** Group seeker
+
+**Feature statement:** Given that the group does not exist yet, I want to signal that I would join if it happened, so I can be told when it becomes real without giving my contact to anyone. *(Tapping "I'm interested" on the interest card)*
+
+**Execution context:** Monday, 12:20 p.m. The climbing interest from FS6 was published three days ago. The student's profile carries the *outdoors* tag, so the interest appears among their recommendations. There is nothing to join yet, only an interest.
+
+**Persona path:** The student opens the interest, reads the proposed frequency and level, and taps *I'm interested*.
+
+**System reaction:** The app registers the opt-in, adds the student to the interest's subscriber list, confirms that they will be notified if the interest becomes a group, and increments the initiator's opt-in counter.
+
+---
+
+### FS8. Reaching critical mass and promoting the interest
+
+**Persona:** Club initiator
+
+**Feature statement:** Given that my interest has been gathering opt-ins for ten days, I want to be told when there are enough people to make the group viable, so I can formalize it at the right moment instead of guessing. *(Tapping the critical mass notification and then Promote to group)*
+
+**Execution context:** Ten days after FS6, 7:45 p.m., the initiator is at home. The opt-in counter has just crossed the viability threshold monitored by the system. The interest still has no group profile and no events.
+
+**Persona path:** The initiator taps the critical mass notification, reviews the list of students who opted in, taps *Promote to group*, and completes the group profile: what the group does, how often it meets, the expected level and how to join.
+
+**System reaction:** The app converts the interest into a group, carries the subscriber list over as the group's initial audience, publishes the group profile in the directory so it can be recommended to other students, and grants the initiator the group leader role with access to the management view.
+
+---
+
+### FS9. Broadcasting to a consenting audience
+
+**Persona:** Club initiator, now Group leader
+
+**Feature statement:** Given that everyone on my list explicitly asked to hear from me, I want to announce the first meeting to exactly those students, so I can convene people without resorting to mass institutional email. *(Tapping Send announcement)*
+
+**Execution context:** The day after FS8. The group exists but has never held an activity, and its audience consists only of the students who opted in to the interest.
+
+**Persona path:** The leader publishes the first meeting as an event with place, date and time, and taps *Send announcement* to the group's subscribers.
+
+**System reaction:** The app creates the event, delivers the announcement only to the students on the subscriber list, adds the event to the campus feed of students whose free blocks and interests match it, and does not allow the message to reach anyone outside the list.
+
+---
+
+## Flow 3: Sustain
+
+### FS10. Publishing the sessions of the month
+
+**Persona:** Group leader
+
+**Feature statement:** Given that I currently coordinate everything in a spreadsheet and repost it on two social networks, I want to publish all my sessions once in a single place, so I can stop duplicating posts and still reach students outside the group. *(Tapping Add event and swiping through the calendar)*
+
+**Execution context:** Start of the month. The group is established, has 40 members, and the leader is preparing the semester's schedule.
+
+**Persona path:** The leader opens the management view, publishes the four sessions of the month with place, time and capacity, and marks two of them as open to non-members.
+
+**System reaction:** The app registers the four events, notifies the group's members, exposes the two open sessions in the campus feed of non-member students whose interests match the group, and shows the leader how many students each event reached.
+
+---
+
+### FS11. Registering attendance at the door
+
+**Persona:** Group leader
+
+**Feature statement:** Given that twenty-two students confirmed they were coming, I want to mark who actually arrives as they walk in, so I can know later who confirms and never shows up. *(Tapping each name on the check-in list)*
+
+**Execution context:** Tuesday, 6:00 p.m., at the entrance of the Centro Deportivo, right before the session starts. The leader is standing at the door holding the phone in one hand. The confirmed list includes the student from FS5.
+
+**Persona path:** The leader opens the event in the management view and taps each student on the check-in list as they arrive.
+
+**System reaction:** The app records attendance per student for that event, keeps the count of those who confirmed but did not show up, and updates the group's attendance history.
+
+---
+
+### FS12. Detecting drop-off and reacting to it
+
+**Persona:** Group leader
+
+**Feature statement:** Given that attendance has been captured in the app for two months, I want to see which members stopped coming, so I can invite them back before they leave the group for good. *(Swiping between the metrics tabs and tapping Message these members)*
+
+**Execution context:** Week 10 of the semester, Sunday night. The group has held its sessions since FS11 and the leader suspects participation is falling, with no evidence beyond the impression.
+
+**Persona path:** The leader opens the reach and membership metrics, swipes to the attendance trend of the last four weeks, reviews the list of members who have not attended in that period, and sends them a message with the next session.
+
+**System reaction:** The app shows the attendance trend and the reach of the last events, identifies the members whose attendance dropped, delivers the message only to those members, and records whether they return to a session afterwards.
 
 **Contributors:** Daniel Vergara, Camilo Castilla, Nicolas Salazar, Jose Manuel Fonseca, Daniel Vargas, Luciana Bacci.
