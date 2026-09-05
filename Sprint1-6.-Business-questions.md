@@ -38,7 +38,7 @@
 **Which entry point produces more joins: personalized recommendations, or search and filters?**
 
 ### BQ7
-**How often does having enough interested students result in the creation of an active student group?**
+**At which step of the join flow do students most often abandon the process: opening the group profile, opening the join form, or submitting it?**  
 
 ### BQ8
 **Which notifications get the most and least user interaction from the users: new event from one of your organizations, new group you might like has been created, new chat messages from joined organizations?**
