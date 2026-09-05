@@ -1,5 +1,5 @@
 # Functional scenarios
-Contributor: All
+**Contributors:** Daniel Vergara, Camilo Castilla, Nicolas Salazar, Jose Manuel Fonseca, Daniel Vargas, Luciana Bacci.
 
 FS1. Stating their interests when first entering the platform 
 Persona: Group Seeker 
