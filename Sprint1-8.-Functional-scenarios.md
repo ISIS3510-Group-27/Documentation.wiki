@@ -1,5 +1,4 @@
 # Functional scenarios
-**Contributors:** Daniel Vergara, Camilo Castilla, Nicolas Salazar, Jose Manuel Fonseca, Daniel Vargas, Luciana Bacci.
 
 FS1. Stating their interests when first entering the platform 
 Persona: Group Seeker 
@@ -110,3 +109,5 @@ Execution context: The group has held 8 climbing sessions and attendance has bee
 Persona action: The leader opens the group's management view and navigates to "Analytics" or "Membership metrics." They view an attendance trend chart showing attendance for the last 4 sessions: Session 1: 22 attendees, Session 2: 19 attendees, Session 3: 15 attendees, Session 4: 12 attendees. The trend is clearly downward. The leader also sees a list of "Inactive members" showing 5 members who were active initially but have not attended in the last 3 weeks. The leader selects these 5 members and sends them a targeted message: "We've missed you on the last three climbs! Next Saturday we're going to Chicaque. It's a great route for all levels. Hope to see you there!"
 
 System reaction: The app displays the attendance trend as a line graph or bar chart showing the last 4+ weeks of data. The system identifies members whose attendance has dropped and marks them as "At risk." The leader can filter the membership list by "At risk" or "Inactive" to see who to re-engage. When the leader sends a targeted message, the app delivers it only to the 5 selected members, allowing the leader to personalize outreach. The app records whether these members return to a session in the following weeks, giving the leader feedback on the effectiveness of their re-engagement effort. If a member returns, the app updates their "active" status and removes the "at risk" flag.
+
+**Contributors:** Daniel Vergara, Camilo Castilla, Nicolas Salazar, Jose Manuel Fonseca, Daniel Vargas, Luciana Bacci.
