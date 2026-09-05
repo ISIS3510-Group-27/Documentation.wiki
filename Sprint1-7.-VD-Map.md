@@ -2,6 +2,7 @@
 
 Contributors: Camilo Castilla, Daniel Vergara, Jose Fonseca and Nicolas Salazar
 
-<img width="1200" height="625" alt="VD_final_SPRINT1 drawio" src="https://github.com/user-attachments/assets/c15dc140-3f1d-4962-83f8-1560a7bb3992" />
+<img width="2233" height="2022" alt="FINAL_VD_CORRECTIONS" src="https://github.com/user-attachments/assets/628025ea-24ad-46c4-9352-31efa79d7f20" />
 
-Download: https://uniandes-my.sharepoint.com/:i:/g/personal/c_castilla_uniandes_edu_co/IQDB6C4zTSavQpsyeqK_2R4LAfW_RYmm775sjQFPmA8sYr4?e=1FRFEQ
+
+Download (for a more detailed view if necesarry): 
