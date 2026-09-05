@@ -177,4 +177,6 @@
 
 **System reaction:** The app shows the attendance trend and the reach of the last events, identifies the members whose attendance dropped, delivers the message only to those members, and records whether they return to a session afterwards.
 
+--
+
 **Contributors:** Daniel Vergara, Camilo Castilla, Nicolas Salazar, Jose Manuel Fonseca, Daniel Vargas, Luciana Bacci.
