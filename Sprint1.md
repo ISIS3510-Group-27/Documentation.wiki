@@ -12,6 +12,6 @@
   <li value="7"><a href="Sprint1-7.-VD-Map">VD Map</a></li>
   <li value="8"><a href="Sprint1-8.-Functional-scenarios">Functional scenarios</a></li>
   <li value="9"><a href="Sprint1-9.-Quality-scenarios">Quality scenarios</a></li>
-  <li value="14"><a href="Sprint1-14-Ethics-video">Ethics video</a></li>
-  <li value="17"><a href="Sprint1-17-Repository-tools-and-process">Use of repository tools</a></li>
+  <li value="14"><a href="Sprint1-14.-Ethics-video">Ethics video</a></li>
+  <li value="17"><a href="Sprint1-17.-Repository-tools-and-process">Use of repository tools</a></li>
 </ol>
