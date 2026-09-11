@@ -2,11 +2,20 @@
 
 ## 1. Colour palette and its rationale
 
+In the following image, you can see the color palette we intend to use for our application. We used *coolors* to generate us some ideas, keeping in mind we wanted at least something related to Uniandes. 
+
 <img width="980" height="484" alt="image" src="https://github.com/user-attachments/assets/bff4e4bb-1341-4032-ba59-4d881b954592" />
 
-Approved version by professor. 
+> Approved version by professor. 
 
+In particular, the colors we intend using are:
+- A50104
+- F0E2E7
+- FFBA08
+- 171A21
+- 1D3557
 
+Now, regarding why we chose these colors. First of all, we wanted 
 
 ## 2. Fonts
 
