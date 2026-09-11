@@ -1,6 +1,6 @@
 # Value proposition
 
-> Note: Taken from Sprint 1. TODO: wait for Sprint 1 feedback to check if its okay.
+> Note: Taken from Sprint 1.
 
 SENECApp helps university students discover, create, and grow student communities in one place.
 
