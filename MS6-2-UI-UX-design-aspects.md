@@ -2,13 +2,9 @@
 
 ## 1. Colour palette and its rationale
 
-<img width="1916" height="1041" alt="image" src="https://github.com/user-attachments/assets/a835c7f0-bbdd-4ccb-bf26-0efa9942b85f" />
+<img width="980" height="484" alt="image" src="https://github.com/user-attachments/assets/bff4e4bb-1341-4032-ba59-4d881b954592" />
 
-First version
-
-<img width="1919" height="948" alt="image" src="https://github.com/user-attachments/assets/bff4e4bb-1341-4032-ba59-4d881b954592" />
-
-Second version
+Approved version by professor. 
 
 ## 2. Fonts
 
