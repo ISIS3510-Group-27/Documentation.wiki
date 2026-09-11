@@ -12,6 +12,8 @@ Contributors: Jose Manuel Fonseca & Daniel Vargas.
 ## 2. UI/UX Design Aspects
 
 ### 1. Colour palette and its rationale
+<img width="1916" height="1041" alt="image" src="https://github.com/user-attachments/assets/a835c7f0-bbdd-4ccb-bf26-0efa9942b85f" />
+First version
 ### 2. Fonts
 ### 3. Icons and images
 ### 4. UI prototype;
