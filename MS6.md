@@ -15,6 +15,7 @@ Unlike alternatives such as WhatsApp groups, Instagram pages, or informal messag
 First version
 <img width="1919" height="948" alt="image" src="https://github.com/user-attachments/assets/bff4e4bb-1341-4032-ba59-4d881b954592" />
 Second version  
+
 ### 2. Fonts
 ### 3. Icons and images
 ### 4. UI prototype;
