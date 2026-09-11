@@ -11,8 +11,8 @@ Contributors: Jose Manuel Fonseca & Daniel Vargas.
 
 ## 2. UI/UX Design Aspects
 
-### 1. colour palette and its rationale
-### 2. fonts
-### 3. icons and images
+### 1. Colour palette and its rationale
+### 2. Fonts
+### 3. Icons and images
 ### 4. UI prototype;
-### 5. navigational patterns
+### 5. Navigational patterns
