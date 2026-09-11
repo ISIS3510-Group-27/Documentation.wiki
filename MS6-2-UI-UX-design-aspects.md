@@ -13,6 +13,7 @@ Second version
 ## 2. Fonts
 
 ## 3. Icons and images
+For the logo of the application we had several ideas. Given that the name we decided for the app was SENECApp we thought that it would make sense to have the goat mascot of the university present in the logo. Then we discussed several ideas and decided that an attractive logo would have our mascot participating in potential groups of our application such as chess, ping pong, board games. 
 
 ## 4. UI prototype
 
