@@ -26,7 +26,7 @@ We decided to use sans-serif fonts (as suggested in class by Prof. Camilo Escoba
 
 ## 3. Icons and images
 For the logo of the application we had several ideas. Given that the name we decided for the app was SENECApp we thought that it would make sense to have the goat mascot of the university present in the logo. Then we discussed several ideas and decided that an attractive logo would have our mascot participating in potential groups of our application such as chess, ping pong, board games.  
-Here are some examples we made withe the help of AI models. 
+Here are some examples we made with the help of AI models. 
 
 <img width="400" height="400" alt="senecapp_new_logo" src="https://github.com/user-attachments/assets/2361bc92-af39-485c-b627-26579ea439a9" />  
 
