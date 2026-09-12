@@ -20,9 +20,9 @@ Now, regarding why we chose these colors. First of all, we wanted
 ## 2. Fonts
 We decided to use sans-serif fonts (as suggested in class by Prof. Camilo Escobar), since they work better on mobile screens being generally easier to read. Specifically we chose: 
 
-* Bricolage Grotesque (headings): its a variable width grotesque with an irregular optical rhythm. It has personality without being decorative, which matches SENECApp's bold mascot brand. Also, the wide optical range means it commands attention at display sizes without needing a decorative serif.
+* **Bricolage Grotesque (headings):** its a variable width grotesque with an irregular optical rhythm. It has personality without being decorative, which matches SENECApp's bold mascot brand. Also, the wide optical range means it commands attention at display sizes without needing a decorative serif.
 
-* Nunito (body/UI): its a rounded humanist sans. The rounded terminals echo the friendly, cartoonish quality of the goat mascot and stay crisp at 10–14px on a dark canvas (as the one from our palette), where serif hairlines would thin out and flicker.
+* **Nunito (body/UI):** its a rounded humanist sans. The rounded terminals echo the friendly, cartoonish quality of the goat mascot and stay crisp at 10–14px on a dark canvas (as the one from our palette), where serif hairlines would thin out and flicker.
 
 ## 3. Icons and images
 For the logo of the application we had several ideas. Given that the name we decided for the app was SENECApp we thought that it would make sense to have the goat mascot of the university present in the logo. Then we discussed several ideas and decided that an attractive logo would have our mascot participating in potential groups of our application such as chess, ping pong, board games. 
