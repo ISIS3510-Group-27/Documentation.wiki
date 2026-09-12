@@ -29,9 +29,11 @@ For the logo of the application we had several ideas. Given that the name we dec
 Here are some examples we made withe the help of AI models. 
 
 <img width="600" height="600" alt="senecapp_new_logo" src="https://github.com/user-attachments/assets/2361bc92-af39-485c-b627-26579ea439a9" />  
+
 **SENECApp new logo**  
 
 <img width="600" height="600" alt="senecap_67" src="https://github.com/user-attachments/assets/10cdc0a3-a9b4-4b9e-877b-bccb12def37f" />  
+
 **SENECApp 67 image**
 
 ## 4. UI prototype
