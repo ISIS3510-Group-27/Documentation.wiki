@@ -24,4 +24,7 @@ For the logo of the application we had several ideas. Given that the name we dec
 
 ## 4. UI prototype
 
+Here you can access our prototype made with Figma. It has our proposed color palette, fonts, and icons and images. Feel free to check it out!
+> https://www.figma.com/make/0HCz8qUyU71wrOXEXVdboM/Student-Organization-Discovery-App?t=k4QvsRTctXzGeN4E-20&fullscreen=1
+
 ## 5. Navigational patterns
