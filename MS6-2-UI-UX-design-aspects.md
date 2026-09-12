@@ -79,3 +79,6 @@ name and category.
 (detail and create). Back is *contextual*: the app records the originating tab, so
 opening an organization from Events returns to Events, not to Discover. Chronological
 reverse is delegated to the Android system back gesture, per platform guidance.
+
+**Contributors:** Daniel Vergara, Camilo Castilla, Nicolas Salazar, Jose Manuel Fonseca, Daniel Vargas, Luciana Bacci.
+
