@@ -2,5 +2,5 @@
 
 ## Index
 
-1. [CAS and smart features](MS6-1-Value-proposition)
-2. [Native prototypes](MS6-2-UI-UX-design-aspects)
+1. [CAS and smart features](MS7-1-CAS-smart-features)
+2. [Native prototypes](MS7-2-native-protoypes)
