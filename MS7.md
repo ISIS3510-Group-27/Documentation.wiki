@@ -1,4 +1,4 @@
-# MS7
+# Micro Sprint 7
 
 ## Index
 
