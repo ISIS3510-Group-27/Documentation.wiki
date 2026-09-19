@@ -49,7 +49,7 @@ Feel free to check the repo to see the source code:
 - **View 6: Prototype.**
 <img width="379" height="833" alt="image" src="https://github.com/user-attachments/assets/4d719f07-e9b7-42ca-9892-1ece656816ee" />  
 
-> Here, you can see the whole view of the prototype 'My RSOs' screen. 
+> Here, you can see the whole view of the prototype 'My RSOs' screen.  
 
 **Contributors: Nicolas Salazar, Jose Manuel Fonseca, Daniel Vargas**  
 ---  
