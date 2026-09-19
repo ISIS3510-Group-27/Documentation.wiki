@@ -1,4 +1,4 @@
-# Protoypes
+# Prototypes  
 
 ## Flutter
 Feel free to check the repo to see the source code: 
