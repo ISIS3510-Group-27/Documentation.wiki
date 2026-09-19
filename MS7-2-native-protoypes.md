@@ -9,7 +9,7 @@ Feel free to check the repo to see the source code:
 
 > Sorry for the bad quality, it's due to the emulator resolution. The logo itself can be seen in MS6. 
 - View 2: Color palette.
-<img width="366" height="793" alt="image" src="https://github.com/user-attachments/assets/b606ccb1-9c60-4570-b8f4-3b22226d7e8c" />
+<img width="366" height="793" alt="image" src="https://github.com/user-attachments/assets/b606ccb1-9c60-4570-b8f4-3b22226d7e8c" />  
 > Here, you can see the color palette, in particular, the colors:  
 
 | Color | Use |
