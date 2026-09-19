@@ -57,7 +57,10 @@ Feel free to check the repo to see the source code:
 > https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin
 
 - View 7
+<img width="1187" height="671" alt="logo view" src="https://github.com/user-attachments/assets/0f71bcdd-5d03-4a6d-9282-82451afc6d13" />
+
 - View 8
+
 - View 9
 - View 10
 - View 11
