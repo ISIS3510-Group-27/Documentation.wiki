@@ -50,8 +50,7 @@ Feel free to check the repo to see the source code:
 
 > Here, you can see the whole view of the prototype 'My RSOs' screen.  
 
-**Contributors: Nicolas Salazar, Jose Manuel Fonseca, Daniel Vargas.**
----  
+**Contributors: Nicolas Salazar, Jose Manuel Fonseca, Daniel Vargas.**  
 
 ## Kotlin
 Feel free to check the repo to see the source code: 
