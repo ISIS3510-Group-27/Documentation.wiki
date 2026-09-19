@@ -6,8 +6,7 @@ Feel free to check the repo to see the source code:
 ---  
 
 - **View 1: SENECApp logo** on the native prototype.
-<img width="85" height="98" alt="image" src="https://github.com/user-attachments/assets/3ef14d9d-5746-4736-99b9-d583aea2e9d8" />  
----  
+<img width="85" height="98" alt="image" src="https://github.com/user-attachments/assets/3ef14d9d-5746-4736-99b9-d583aea2e9d8" />   
 
 > Sorry for the bad quality, it's due to the emulator resolution. The logo itself can be seen in MS6. 
 ---  
@@ -51,7 +50,7 @@ Feel free to check the repo to see the source code:
 
 > Here, you can see the whole view of the prototype 'My RSOs' screen.  
 
-**Contributors: Nicolas Salazar, Jose Manuel Fonseca, Daniel Vargas**  
+**Contributors: Nicolas Salazar, Jose Manuel Fonseca, Daniel Vargas.**
 ---  
 
 ## Kotlin
