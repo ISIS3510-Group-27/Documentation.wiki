@@ -77,8 +77,8 @@ You can see the different icons we are implementing in the app like the notifica
 - **View 9: Fonts Bricolage Grotesque and Nunito.**
 
 <img width="379" height="833" alt="profile view" src="https://github.com/user-attachments/assets/0c896885-f2ee-407c-9117-f92f3edc0050" />
-This view shows the different fonts that we are planning to use: Bricolage Grostesque and Nunito. 
 
+This view shows the different fonts that we are planning to use: Bricolage Grostesque and Nunito. 
 
 - **View 10: Navigational pattern.**
 <img width="379" height="833" alt="create rso view" src="https://github.com/user-attachments/assets/7d95291e-c4d6-4911-8bb7-0a40a548454e" />
@@ -95,5 +95,5 @@ We are using a gradient banner to highlight the amount of events available, and 
 
 In this image we can see the combination of every aspect since we use the color palette, the different fonts, the icons and graphic elements while the user can see more detailed information about the organization. 
 
-**Contributors: Daniel Vergara, Camilo Castilla, Luciana Bacci. **
+**Contributors: Daniel Vergara, Camilo Castilla, Luciana Bacci.**
 
