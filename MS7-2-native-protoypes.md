@@ -95,5 +95,5 @@ We are using a gradient banner to highlight the amount of events available, and 
 
 In this image we can see the combination of every aspect since we use the color palette, the different fonts, the icons and graphic elements while the user can see more detailed information about the organization. 
 
-**Contributors: **
+**Contributors: Daniel Vergara, Camilo Castilla, Luciana Bacci. **
 
