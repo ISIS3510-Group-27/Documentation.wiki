@@ -79,11 +79,21 @@ You can see the different icons we are implementing in the app like the notifica
 <img width="379" height="833" alt="profile view" src="https://github.com/user-attachments/assets/0c896885-f2ee-407c-9117-f92f3edc0050" />
 This view shows the different fonts that we are planning to use: Bricolage Grostesque and Nunito. 
 
-- View 10
+
+- **View 10: Navigational pattern.**
 <img width="379" height="833" alt="create rso view" src="https://github.com/user-attachments/assets/7d95291e-c4d6-4911-8bb7-0a40a548454e" />
 
-- View 11
+There is a navigational pattern within the app since the bottom navigation bar lets users move through the app more easily. 
+
+-  **View 11: Illustrations and graphic elements.**
 <img width="379" height="833" alt="event view" src="https://github.com/user-attachments/assets/caddcd94-729c-437d-b381-51ad353d1595" />
 
-- View 12
+We are using a gradient banner to highlight the amount of events available, and we also have the calendar which is color coded by the category of the event.
+
+- **View 12: Prototype.**
 <img width="379" height="833" alt="organization detail" src="https://github.com/user-attachments/assets/ecbd002a-5852-43c3-8f89-fac7d870bce2" />
+
+In this image we can see the combination of every aspect since we use the color palette, the different fonts, the icons and graphic elements while the user can see more detailed information about the organization. 
+
+**Contributors: **
+
