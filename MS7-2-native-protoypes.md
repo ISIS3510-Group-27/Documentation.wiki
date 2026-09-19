@@ -56,12 +56,34 @@ Feel free to check the repo to see the source code:
 Feel free to check the repo to see the source code: 
 > https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin
 
-- View 7
-<img width="1187" height="671" alt="logo view" src="https://github.com/user-attachments/assets/0f71bcdd-5d03-4a6d-9282-82451afc6d13" />
+- **View 7: SENECApp logo & color palette.**
+<img width="379" height="833" alt="discover view" src="https://github.com/user-attachments/assets/c1c7c50c-90b5-4af9-b6f7-66973cbd7d19" />
 
-- View 8
+From this view, we can see the SENECApp logo and the color palette we are planning to use, which are the same as in the Flutter prototype, so that there is consistency between both apps. 
 
-- View 9
+| Color   | Use                                                           |
+| ------- | -------------------------------------------------------------- |
+| #171A21 | We are using this color for the app's background  |
+| #F0E2E7 | This color we are planning on using it for texts when we have a darker background |
+| #A50104 |We are using this color for buttons, like "All" or the menu in the lower part of the screenshot           |
+| #FFBA08 |This color is used by buttons or icons throughout the app |
+| #1D3557 | We use this color for unused buttons and the search bar in the app  |
+
+- **View 8: Icons.**
+<img width="379" height="833" alt="notifications view" src="https://github.com/user-attachments/assets/1b426020-1fcf-4c9d-98ee-2763eef3465c" />
+
+You can see the different icons we are implementing in the app like the notification bell, the arrow, organized by colors, and the icons in the lower menu
+
+- **View 9: Fonts Bricolage Grotesque and Nunito.**
+
+<img width="379" height="833" alt="profile view" src="https://github.com/user-attachments/assets/0c896885-f2ee-407c-9117-f92f3edc0050" />
+This view shows the different fonts that we are planning to use: Bricolage Grostesque and Nunito. 
+
 - View 10
+<img width="379" height="833" alt="create rso view" src="https://github.com/user-attachments/assets/7d95291e-c4d6-4911-8bb7-0a40a548454e" />
+
 - View 11
+<img width="379" height="833" alt="event view" src="https://github.com/user-attachments/assets/caddcd94-729c-437d-b381-51ad353d1595" />
+
 - View 12
+<img width="379" height="833" alt="organization detail" src="https://github.com/user-attachments/assets/ecbd002a-5852-43c3-8f89-fac7d870bce2" />
