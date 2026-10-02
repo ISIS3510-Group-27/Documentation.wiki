@@ -15,3 +15,9 @@
 | BQ10 | [Pregunta] | [Nombre] | Type [1/2/3/4/5] | [Rationale] |
 | BQ11 | [Pregunta] | [Nombre] | Type [1/2/3/4/5] | [Rationale] |
 | BQ12 | [Pregunta] | [Nombre] | Type [1/2/3/4/5] | [Rationale] |
+
+### Changes after feedback
+
+| BQ | Original version (Sprint 1) | What changed | Why |
+|----|-----------------------------|--------------|-----|
+| BQx | [Versión original] | [Cambio realizado] | [Feedback recibido y razón] |
