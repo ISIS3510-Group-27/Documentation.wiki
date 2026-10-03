@@ -1,4 +1,78 @@
-## Implemented Features
+# 4. Implemented features
+
+
+## Flutter frontend (`SENECApp-Frontend-Flutter`)
+
+### Required features for sprint
+
+| Requirement | Feature | Responsible |
+|---|---|---|
+| (a) Uses phone sensors | **QR check-in:** the camera scans the venue's QR code; GPS (with consent) confirms the student is within 500 m. Organizers show the QR from the event page; codes can also be typed. | Nicolas Salazar |
+| (b) Answers type 2 BQs | **Personalized recommendations** (BQ2), **Explore search and filters** (BQ12, BQ13), **"Free right now"** suggestions (BQ3) | Nicolas Salazar |
+| (c) Context-aware | **"Free right now":** events that fit the student's current or next free block, from their class schedule, the time of day and their location | Nicolas Salazar |
+| (d) Smart feature | **Learning recommender:** the backend ranks groups with a logistic-regression model retrained nightly on its own results; the app shows why each group was picked | Nicolas Salazar |
+| (e) Authentication | **Firebase email/password sign-in** for verified `@uniandes.edu.co` accounts (account creation, email verification, session restore, sign-out), plus a dev sign-in for local work | Nicolas Salazar |
+| (f) External services | **Firebase Authentication** and **Firebase Cloud Messaging** (push); the app's groups, events, recommendations, notifications, check-in, schedule and analytics use the SENECApp backend | Nicolas Salazar |
+
+### All features
+
+| Feature | Description | Responsible |
+|---|---|---|
+| Project setup, theme and brand assets | Flutter project, colour palette, typography, app icons and images | Nicolas Salazar |
+| Shared widgets | Cards, chips, badges, list tiles used across screens | Daniel Vargas |
+| Navigation shell | Bottom navigation with a navigator per tab, system back handling | Jose Fonseca |
+| App bootstrap | App state provider, theme and phone frame wiring, asset catalog loading, first widget tests | Jose Fonseca |
+| Discover screen (UI) | Search field, category chips, featured carousel | Jose Fonseca |
+| My RSOs screen (UI) | Memberships and semester summary | Jose Fonseca |
+| Group detail screen (UI) | Cover, stats, about, events, members, join button | Daniel Vargas |
+| Profile screen (UI) | Identity card, interests, account settings | Daniel Vargas |
+| Notifications screen (UI) | Inbox with "Mark all read" | Daniel Vargas |
+| Create RSO form (UI) | Proposal form with category picker and confirmation | Nicolas Salazar |
+| Events screen (UI) | Upcoming events with "My RSOs" filter | Nicolas Salazar |
+| Sign-in and session | Firebase sign-in, account creation, email verification, session restore, sign-out, profile from the backend | Nicolas Salazar |
+| Backend connection | API client with tokens, device and session headers, token refresh and readable errors | Nicolas Salazar |
+| Groups, events and notifications from the backend | Real data on every screen, with loading, error and pull-to-refresh states | Nicolas Salazar |
+| Explore search and filters | Server-side search (debounced), sort, official only, upcoming events, interests, building | Nicolas Salazar |
+| Save and join | Saves and joins sent with where the student came from; join form with optional note | Nicolas Salazar |
+| Personalized recommendations | "Recommended for you" carousel with reasons, "See all" list, popular groups as fallback | Nicolas Salazar |
+| "Free right now" | Location consent, GPS with fallbacks, free-block banner, suggestions with walking time | Nicolas Salazar |
+| Class schedule | Add, edit and remove weekly classes | Nicolas Salazar |
+| Event detail | Event page with host, time, place and check-in status | Nicolas Salazar |
+| QR check-in | Camera scanner, GPS distance check, typed-code fallback, organizer QR | Nicolas Salazar |
+| Analytics | Screen views with load times, errors, join form; offline queue sent in batches | Nicolas Salazar |
+| Push notifications | Device registration, tapping a push opens its event or group, in-app banner, swipe to dismiss | Nicolas Salazar |
+| Create RSO proposals | Real submission with optional interests; "Pending review" and "Not approved" statuses | Nicolas Salazar |
+| Location consent setting | Turn location use on or off from Profile | Nicolas Salazar |
+
+## Backend (`SENECApp-Backend`)
+
+Shared by both apps.
+
+| Feature | Description |
+|---|---|
+| API and infrastructure | FastAPI app, PostgreSQL with SQLAlchemy and Alembic, Docker Compose, health checks |
+| Authentication | Firebase ID-token verification restricted to verified `@uniandes.edu.co` accounts; dev tokens for local work; student profiles |
+| Catalog and seed data | Categories, interests, campus buildings and 24 groups; ~12 weeks of simulated usage for the business questions |
+| Groups and Explore | Search with filters, group profiles, saves, joins, group proposals with admin review |
+| Events and check-in | Event listing and creation, QR codes for organizers, check-in with window and distance checks |
+| Recommendations | Learning group recommender (nightly retraining) and "Free right now" event suggestions |
+| Notifications | In-app inbox, open and dismiss, push through Firebase Cloud Messaging |
+| Analytics | Client event ingestion, server-side tracking, the 14 business-question queries and the dashboard |
+| Re-engagement experiment | Detection of declining groups and the randomized reminders-vs-messages experiment (BQ10) |
+| Background jobs | Scheduled jobs for re-engagement and recommender training |
+
+**Contributors:** Daniel Vergara, Camilo Castilla, Nicolas Salazar, Jose Manuel Fonseca, Daniel Vargas, Luciana Bacci.
+
+## Kotlin backend (`SENECApp-Frontend-Kotlin`)
+
+| Feature | Responsible |
+|---|---|
+| Android project with Jetpack Compose | Camilo Castilla |
+| Discover view | Camilo Castilla |
+| Organization detail view | Camilo Castilla |
+
+
+## 
 
 | Feature | Description | Category | Responsible |
 |---------|-------------|----------|-------------|
