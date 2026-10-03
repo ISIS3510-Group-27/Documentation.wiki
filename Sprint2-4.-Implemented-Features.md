@@ -78,9 +78,7 @@ Shared by both apps.
 
 **Contributors:** Daniel Vergara, Camilo Castilla, Nicolas Salazar, Jose Manuel Fonseca, Daniel Vargas, Luciana Bacci.
 
-## Kotlin backend (`SENECApp-Frontend-Kotlin`)
-
-**Implemented Features: Camilo Castilla**
+## Kotlin Frontend (`SENECApp-Frontend-Kotlin`)
 
 ## Implemented Features: Camilo Castilla
 
