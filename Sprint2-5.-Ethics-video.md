@@ -1,1 +1,1 @@
-In the following YouTube link, the ethics video for the second sprint can be seen:
+In the following YouTube link, the ethics video for the second sprint can be seen: https://youtu.be/9ypH40TXEk0?si=-dIV-kyzYVMTdOGc
