@@ -481,3 +481,7 @@ The remaining patterns (P3 Strategy, P5 Dependency injection, P6 State machine, 
 
 
 <img width="1382" height="869" alt="SENECApp-final-architecture-SENECApp Kotlin architecture drawio" src="https://github.com/user-attachments/assets/47b94ecb-0356-4371-ad97-8d24da4bf4a5" />
+
+We use the client server style, where Android handles the interface and FastAPI manages shared rules and data. We use MVVM to separate screen state from the interface. Camilo used it in Discover, Free Now, recommendations and session management, and Daniel used it in events and registration. We also implemented the Repository pattern. Camilo used it in OrganizationsRepository, FreeNowRepository and GroupRecommendationsRepository, and Daniel used it in CampusEventsRepository. This keeps data access separate from screen logic and makes the code easier to maintain.
+
+**Contributors:** Camilo Castilla, Daniel Vergara
