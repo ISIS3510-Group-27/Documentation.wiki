@@ -26,19 +26,3 @@ All 14 business questions from the Sprint 1 deliverable are implemented. Each on
 | BQ10 | 5 | Which active student groups show a decline in participation, defined as event attendance dropping more than 30% over four consecutive weeks, and which re-engagement feature produces the higher return to attendance rate in those groups: event reminders or group messages? | Nicolas Salazar | It finds struggling groups early and tests what brings members back instead of guessing. Attendance comes from QR check-ins; declining groups are randomly assigned reminders or group messages, and return rates are compared after 28 days. |
 | BQ14 | 5 | How do crash and error rates change after updating recommendation or notification features? | Nicolas Salazar | It catches releases that made the app less stable. Each release is registered with the feature area it changed, and errors and crashes per 100 sessions are compared before and after it. |
 
-## Kotlin frontend
-
-| # | Question | Who made it | Type | Rationale |
-|---|----------|-------------|------|-----------|
-| BQ1 | [Pregunta] | [Nombre] | Type [1/2/3/4/5] | [Rationale] |
-| BQ2 | [Pregunta] | [Nombre] | Type [1/2/3/4/5] | [Rationale] |
-| BQ3 | [Pregunta] | [Nombre] | Type [1/2/3/4/5] | [Rationale] |
-| BQ4 | [Pregunta] | [Nombre] | Type [1/2/3/4/5] | [Rationale] |
-| BQ5 | [Pregunta] | [Nombre] | Type [1/2/3/4/5] | [Rationale] |
-| BQ6 | [Pregunta] | [Nombre] | Type [1/2/3/4/5] | [Rationale] |
-| BQ7 | [Pregunta] | [Nombre] | Type [1/2/3/4/5] | [Rationale] |
-| BQ8 | [Pregunta] | [Nombre] | Type [1/2/3/4/5] | [Rationale] |
-| BQ9 | [Pregunta] | [Nombre] | Type [1/2/3/4/5] | [Rationale] |
-| BQ10 | [Pregunta] | [Nombre] | Type [1/2/3/4/5] | [Rationale] |
-| BQ11 | [Pregunta] | [Nombre] | Type [1/2/3/4/5] | [Rationale] |
-| BQ12 | [Pregunta] | [Nombre] | Type [1/2/3/4/5] | [Rationale] |
