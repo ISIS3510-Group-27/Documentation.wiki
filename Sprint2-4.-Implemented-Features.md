@@ -59,6 +59,25 @@ Implementation: [PR #11 - features jose](https://github.com/ISIS3510-Group-27/SE
 
 Verification before submission: `flutter analyze` passed, `flutter test` passed (118 tests), and `git diff --check` passed. These features use existing services and required no backend changes.
 
+### Leader tools and additional features (Daniel Vargas)
+
+| Requirement | Feature | Description | Responsible |
+|---|---|---|---|
+| (a) Uses phone sensors | **Outdoor mode** | The ambient light sensor (read through `MainActivity` with an EventChannel) turns on stronger contrast, bold and slightly larger text in direct sunlight (QS8). It switches on after 3 s above 10,000 lux and off after 3 s below 3,000 lux, so shadows don't make it flicker. The sensor is only read while the app is open. Profile lets the student choose Auto, On or Off. | Daniel Vargas |
+| (b) Answers type 2 BQs | **BQ3 when creating an event** | The Create event screen shows group leaders the hours and campus buildings where free-block event suggestions get the most interaction (BQ3). Tapping one fills the start time and building of the form. Served by `GET /groups/{id}/insights/audience`, which reuses the BQ3 query for group admins. | Daniel Vargas |
+| (c) Context-aware | **Leave-time reminder** | On an event page, the student turns on a local notification that tells them when to leave. It counts the walk from their GPS position (if the event is within 3 hours and location is allowed) or from the building of their previous class, and waits for a class to end. No reminder if they are in class when the event starts. Planned again every time the app comes back to the foreground. Tapping it opens the event. | Daniel Vargas |
+| (d) Smart feature | **Suggested event times** | "Your members can make it" proposes the 3 weekly times when most members are out of class, weighted by the attendance of the group's past events at that weekday and hour. Leaders only see how many members are free, never anyone's schedule. Served by `GET /groups/{id}/insights/best-times`. | Daniel Vargas |
+| (e) Authentication | **Sign in with Microsoft** | "Continue with Microsoft" signs in with the student's Uniandes Microsoft account through Firebase (`MicrosoftAuthProvider`, Uniandes tenant). Non-Uniandes accounts are rejected, and unverified ones go through the usual verification email. | Daniel Vargas |
+| (f) External services | **Group cover photos (Firebase Storage)** | Group admins change the cover photo from the camera or gallery. The photo is resized, uploaded to Firebase Storage and its URL saved with `PATCH /groups/{id}`. Uploaded photos take priority over the bundled art. | Daniel Vargas |
+
+Group admins see a new **"You lead this group"** section on the group page with *Create event* and *Change cover photo*.
+
+**Backend:** `app/services/insights.py`, `app/schemas/insights.py` and `app/api/routes/insights.py`, with tests in `tests/test_insights.py`.
+
+**Verification:** `flutter analyze` passed with no issues, `flutter test` passed (132 tests, including new ones for reminders, outdoor mode and leader tools), and the backend `pytest` passed (106 tests).
+
+Implementation: [PR #12 - feat(leader): leader tools, leave reminders, outdoor mode, Microsoft sign-in and group photos](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Flutter/pull/12), branch `feature/Daniel`.
+
 ## Backend (`SENECApp-Backend`)
 
 Shared by both apps.
