@@ -484,4 +484,8 @@ The remaining patterns (P3 Strategy, P5 Dependency injection, P6 State machine, 
 
 We use the client server style, where Android handles the interface and FastAPI manages shared rules and data. We use MVVM to separate screen state from the interface. Camilo used it in Discover, Free Now, recommendations and session management, and Daniel used it in events and registration. We also implemented the Repository pattern. Camilo used it in OrganizationsRepository, FreeNowRepository and GroupRecommendationsRepository, and Daniel used it in CampusEventsRepository. This keeps data access separate from screen logic and makes the code easier to maintain.
 
+<img width="1954" height="918" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/6a4e2e24-9a88-4737-933d-bcfda235bc31" />
+
+When a screen needs data, it asks the ViewModel, which calls the corresponding Repository. The Repository sends an authenticated request to FastAPI and converts the response into app data. The ViewModel then updates the screen with the results or an error. Camilo used this flow for organizations, Free Now and recommendations, and Daniel used it for upcoming events. This gives both implementations a clear separation of responsibilities.
+
 **Contributors:** Camilo Castilla, Daniel Vergara
