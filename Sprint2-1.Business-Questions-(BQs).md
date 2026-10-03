@@ -26,3 +26,14 @@ All 14 business questions from the Sprint 1 deliverable are implemented. Each on
 | BQ10 | 5 | Which active student groups show a decline in participation, defined as event attendance dropping more than 30% over four consecutive weeks, and which re-engagement feature produces the higher return to attendance rate in those groups: event reminders or group messages? | Nicolas Salazar | It finds struggling groups early and tests what brings members back instead of guessing. Attendance comes from QR check-ins; declining groups are randomly assigned reminders or group messages, and return rates are compared after 28 days. |
 | BQ14 | 5 | How do crash and error rates change after updating recommendation or notification features? | Nicolas Salazar | It catches releases that made the app less stable. Each release is registered with the feature area it changed, and errors and crashes per 100 sessions are compared before and after it. |
 
+
+
+## Kotli frontend
+BQ | Business Question | Type | Responsible | Rationale
+-- | -- | -- | -- | --
+BQ3 | How does interaction with Free Now suggestions vary by hour and campus building? | Type 2 | Camilo Castilla | Helps identify when and where event suggestions are most useful. The Kotlin app links event opens to recommendation requests, and the backend calculates interaction rates.
+BQ12 | Which search filters lead students to open or join a student group? | Type 2 | Daniel Vergara | Helps evaluate which filters support group discovery. The Kotlin app sends search filters and group opens, and the backend measures subsequent interactions.
+
+
+
+
