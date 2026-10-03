@@ -65,25 +65,6 @@ Shared by both apps.
 
 ## Kotlin backend (`SENECApp-Frontend-Kotlin`)
 
-| Feature | Responsible |
-|---|---|
-| Android project with Jetpack Compose | Camilo Castilla |
-| Discover view | Camilo Castilla |
-| Organization detail view | Camilo Castilla |
-
-
-## 
-
-| Feature | Description | Category | Responsible |
-|---------|-------------|----------|-------------|
-| [Nombre] | [Qué hace] | Sensor | [Nombres] |
-| [Nombre] | [Qué hace] | BQ Type 2 | [Nombres] |
-| [Nombre] | [Qué hace] | Context-aware | [Nombres] |
-| [Nombre] | [Qué hace] | Smart feature | [Nombres] |
-| [Nombre] | [Qué hace] | Authentication | [Nombres] |
-| [Nombre] | [Qué hace] | External service | [Nombres] |
-
-
 **Implemented Features: Camilo Castilla**
 Feature | Description | Category | Responsible
 -- | -- | -- | --
