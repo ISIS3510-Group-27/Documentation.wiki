@@ -101,3 +101,13 @@ Shared by both apps.
 | On-demand profile group recommendation | Requests a personalized group recommendation from the backend through the Profile screen. | Smart feature | Daniel Vergara |
 | Firebase registration and email verification | Creates university accounts and supports verification emails, resend and verification checks. | Authentication | Daniel Vergara |
 | Live upcoming events and membership filter | Loads upcoming events from the backend and filters events by the student’s group memberships. | External service | Daniel Vergara |
+
+### Implemented Features: Luciana Bacci
+
+| Feature | Description | Category | Responsible |
+|---|---|---|---|
+| My RSOs from the backend | Shows the groups the student joined and the ones saved from Explore, loaded from the backend. Proposed groups appear with a "Pending review" badge until an administrator approves them. | External service | Luciana Bacci |
+| Offline cache for My RSOs | Detects the connection state and, when the request fails, shows the last saved list with a notice that there is no connection. | Context-aware | Luciana Bacci |
+| Save groups from Explore (BQ13) | Save and unsave button on the organization detail. It records the save with source=explore, next to the explore views already recorded, so groups can be compared by category. | BQ Type 2 | Luciana Bacci |
+| QR and GPS event check-in | Scans the organizer's QR code with the camera and reads one GPS fix. The backend accepts it from 30 minutes before to 15 minutes after the event, within 500 m of the venue. | Sensor | Luciana Bacci |
+| Group proposal with inferred interests | While the student types the name and description, the app suggests up to three interests as editable chips. If none are sent, the backend infers them. The proposal stays pending until approved. | Smart feature | Luciana Bacci |
