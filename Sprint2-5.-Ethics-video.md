@@ -1,0 +1,1 @@
+In the following YouTube link, the ethics video for the second sprint can be seen:
