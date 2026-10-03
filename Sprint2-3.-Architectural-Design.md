@@ -474,3 +474,10 @@ Each member is in charge of one design pattern and one architectural tactic, mat
 The remaining patterns (P3 Strategy, P5 Dependency injection, P6 State machine, P7 Layered architecture, P8 Data mapper) and tactics (T2–T14), as well as the backend, were implemented by Nicolas Salazar.
 
 **Contributors:** Nicolas Salazar, Jose Fonseca, Daniel Vargas.
+
+
+
+## For the Kotlin frontend 
+
+
+<img width="1382" height="869" alt="SENECApp-final-architecture-SENECApp Kotlin architecture drawio" src="https://github.com/user-attachments/assets/47b94ecb-0356-4371-ad97-8d24da4bf4a5" />
