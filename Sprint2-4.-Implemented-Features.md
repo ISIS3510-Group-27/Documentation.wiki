@@ -82,11 +82,24 @@ Shared by both apps.
 
 **Implemented Features: Camilo Castilla**
 
-Feature | Description | Category | Responsible
--- | -- | -- | --
-Ambient light adaptive contrast | Changes the Discover palette based on the phone’s light sensor. | Sensor | Camilo Castilla
-BQ3 interaction tracking | Records when students open suggested events so interactions can be analyzed by hour and building. | BQ Type 2 | Camilo Castilla
-Free-now event suggestions | Suggests events that fit the student’s current free time and class schedule. | Context-aware | Camilo Castilla
-Personalized group recommendations | Shows ranked groups and explains why each was suggested. | Smart feature | Camilo Castilla
-— | Not implemented. | Authentication | —
-Backend organization search | Searches and filters student groups through the backend API. | External service | Camilo Castilla
+## Implemented Features: Camilo Castilla
+
+| Feature | Description | Category | Responsible |
+|---------|-------------|----------|-------------|
+| Ambient light adaptive contrast | Changes the Discover palette based on the phone’s light sensor. | Sensor | Camilo Castilla |
+| BQ3 interaction tracking | Links suggested event opens to recommendation requests so interactions can be analyzed by hour and building. | BQ Type 2 | Camilo Castilla |
+| Free-now event suggestions | Suggests events that fit the student’s current free time and class schedule. | Context-aware | Camilo Castilla |
+| Personalized group recommendations | Shows ranked groups and explains why each was suggested. | Smart feature | Camilo Castilla |
+| Firebase login, session and password recovery | Supports verified university login, session restoration, password recovery and logout. | Authentication | Camilo Castilla |
+| Backend organization search | Searches and filters student groups through the backend API. | External service | Camilo Castilla |
+
+## Implemented Features: Daniel Vergara
+
+| Feature | Description | Category | Responsible |
+|---------|-------------|----------|-------------|
+| Shake to refresh event suggestions | Uses the accelerometer to refresh event suggestions when the phone is shaken. | Sensor | Daniel Vergara |
+| Search filter and organization-open tracking for BQ12 | Records search filters and organization opens to analyze which filters lead to interactions. | BQ Type 2 | Daniel Vergara |
+| Location aware nearby event suggestions | Uses location with consent to suggest nearby events, with a schedule fallback when location is unavailable. | Context-aware | Daniel Vergara |
+| On-demand profile group recommendation | Requests a personalized group recommendation from the backend through the Profile screen. | Smart feature | Daniel Vergara |
+| Firebase registration and email verification | Creates university accounts and supports verification emails, resend and verification checks. | Authentication | Daniel Vergara |
+| Live upcoming events and membership filter | Loads upcoming events from the backend and filters events by the student’s group memberships. | External service | Daniel Vergara |
