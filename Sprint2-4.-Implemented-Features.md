@@ -1,6 +1,5 @@
 # 4. Implemented features
 
-
 ## Flutter frontend (`SENECApp-Frontend-Flutter`)
 
 ### Required features for sprint
@@ -44,6 +43,22 @@
 | Create RSO proposals | Real submission with optional interests; "Pending review" and "Not approved" statuses | Nicolas Salazar |
 | Location consent setting | Turn location use on or off from Profile | Nicolas Salazar |
 
+
+### Additional event features (Jose Fonseca)
+
+| Feature | Description | Responsible |
+|---|---|---|
+| Event search | Case-insensitive local search by title, organization and place, combining search words and sorting by start time. | Jose Fonseca |
+| Event date filters | Any date, Today and Next 7 days (today plus six days), using local-day boundaries; date filters exclude cancelled events. | Jose Fonseca |
+| Saved events | Save and unsave events persistently on the device, separated by student, with a Saved view in Events. | Jose Fonseca |
+| Class conflict warning | Warns in event details when the event overlaps recurring classes from the existing schedule, interpreted in Bogota time; consecutive intervals do not conflict. | Jose Fonseca |
+| Copy event details | Copies title, organization, date, time, place, cancellation status and description to the clipboard, with confirmation. | Jose Fonseca |
+| Saved-event itinerary | Maximizes the number of complete non-overlapping saved events using earliest-finish selection. Excludes cancelled, already-started and invalid-duration events; does not account for travel time or classes. | Jose Fonseca |
+
+Implementation: [PR #11 - features jose](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Flutter/pull/11), branch `feature/Jose`, commit `c2795f2`.
+
+Verification before submission: `flutter analyze` passed, `flutter test` passed (118 tests), and `git diff --check` passed. These features use existing services and required no backend changes.
+
 ## Backend (`SENECApp-Backend`)
 
 Shared by both apps.
@@ -66,6 +81,7 @@ Shared by both apps.
 ## Kotlin backend (`SENECApp-Frontend-Kotlin`)
 
 **Implemented Features: Camilo Castilla**
+
 Feature | Description | Category | Responsible
 -- | -- | -- | --
 Ambient light adaptive contrast | Changes the Discover palette based on the phone’s light sensor. | Sensor | Camilo Castilla
@@ -74,4 +90,3 @@ Free-now event suggestions | Suggests events that fit the student’s current fr
 Personalized group recommendations | Shows ranked groups and explains why each was suggested. | Smart feature | Camilo Castilla
 — | Not implemented. | Authentication | —
 Backend organization search | Searches and filters student groups through the backend API. | External service | Camilo Castilla
-
