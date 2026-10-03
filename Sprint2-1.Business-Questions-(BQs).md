@@ -33,7 +33,6 @@ BQ | Business Question | Type | Responsible | Rationale
 -- | -- | -- | -- | --
 BQ3 | How does interaction with Free Now suggestions vary by hour and campus building? | Type 2 | Camilo Castilla | Helps identify when and where event suggestions are most useful. The Kotlin app links event opens to recommendation requests, and the backend calculates interaction rates.
 BQ12 | Which search filters lead students to open or join a student group? | Type 2 | Daniel Vergara | Helps evaluate which filters support group discovery. The Kotlin app sends search filters and group opens, and the backend measures subsequent interactions.
-
-
+BQ13 | Which group categories get the most views and saves in the Explore screen? | Type 2 | Luciana Bacci  | When you are looking for organizations in the discovery screen, you can also see groups that you may be interested in (explore).
 
 
