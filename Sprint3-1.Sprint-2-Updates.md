@@ -21,8 +21,5 @@
 
 **Explicación:**
 
-### Changes from Sprint 2
-
-
 
 **Contributors:** 
