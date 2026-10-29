@@ -29,15 +29,17 @@
 
 ### Verified evidence
 
+<img width="956" height="564" alt="Captura de pantalla 2026-10-28 210654" src="https://github.com/user-attachments/assets/6073e79a-086f-4313-970a-494f4982f6bf" />
+
+<img width="956" height="564" alt="Captura de pantalla 2026-10-29 112136" src="https://github.com/user-attachments/assets/c1468882-f51e-47b8-a4ef-b03718d67b2d" />
+
+<img width="959" height="640" alt="Captura de pantalla 2026-10-29 152240" src="https://github.com/user-attachments/assets/e68e7021-bcf3-4397-a5d6-33180ae04b6c" />
+
+
+
+
 The Android phone recorded `QUEUED`, `RECOVERED fatal records=1` and backend acknowledgments (`ACK accepted=1`). This confirms accepted event ingestion, **not yet** that the admin dashboard query was successfully displayed.
 
-![BQ1 event delivery](images/sprint3/bq1-logcat.png)
-
-![Fatal crash recovered and accepted after restart](images/sprint3/fatal-crash-recovery.png)
-
-![Previously completed Android instrumented tests](images/sprint3/android-tests.png)
-
-**Pending final evidence:** Open the real admin dashboard, filter BQ1 and `kotlin`, confirm data and add a screenshot. Profile errors are not currently attributed as nonfatal BQ1 events. Do not claim complete coverage of every screen.
 
 ## Flutter frontend
 
