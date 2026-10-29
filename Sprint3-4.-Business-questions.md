@@ -1,35 +1,44 @@
-# 4. Business questions (BQs)
+# 4. Business questions
+
+## Kotlin frontend — BQ1
+
+| Item | Description | Responsible |
+|---|---|---|
+| **Question** | In which SENECApp features or screens do crashes and errors occur most frequently? | Daniel Vergara |
+| **Type** | Type 1 — App Telemetry | Daniel Vergara |
+| **Sprint** | Sprint 3 (BQ12 was the Sprint 2 BQ) | Daniel Vergara |
+| **Why** | Compare errors and crashes by screen to prioritize reliability improvements. | Daniel Vergara |
+
+### Analytics pipeline and data
+
+`Kotlin app → SharedPreferences outbox → POST /api/v1/analytics/events → PostgreSQL analytics_events → bq1_errors_by_screen() → dashboard`
+
+| Part | Responsible |
+|---|---|
+| Kotlin screen/error events, outbox, crash recovery and retries | Daniel Vergara |
+| Backend ingestion, PostgreSQL queries and shared dashboard | Backend team |
+
+- `screen_view`: Events, Event Details, Profile, Registration and Email Verification.
+- `app_error` with `fatal=false`: nonfatal failures captured in Events, Event Details and Registration/Email Verification.
+- `app_error` with `fatal=true`: uncaught JVM exceptions; original UUID and timestamp survive a restart. The screen is `unknown` if it cannot be determined reliably.
+- Every event includes a UUID for server-side deduplication. No passwords, emails, messages or stack traces are sent.
+- The query returns views, errors, crashes and errors per 1,000 views, grouped by screen.
 
 **Dashboard:** https://35-170-175-16.sslip.io/dashboard  
-**Backend endpoint:** `GET /api/v1/analytics/bq/1?days=1&app=kotlin` (admin access required).
+**API:** `GET /api/v1/analytics/bq/1?days=7&app=kotlin` (admin Firebase token required).
 
-## Kotlin frontend
+### Verified evidence
 
-| BQ | Type | Question | Made by |
-|---|---|---|---|
-| BQ1 | Type 1 — App Telemetry | In which SENECApp features or screens do crashes and errors occur most frequently? | Daniel Vergara |
+The Android phone recorded `QUEUED`, `RECOVERED fatal records=1` and backend acknowledgments (`ACK accepted=1`). This confirms accepted event ingestion, **not yet** that the admin dashboard query was successfully displayed.
 
-**Rationale:** Screen views and error counts help identify which parts of the app need reliability improvements. BQ12 belonged to Sprint 2; BQ1 is the new Sprint 3 question.
+![BQ1 event delivery](images/sprint3/bq1-logcat.png)
+
+![Fatal crash recovered and accepted after restart](images/sprint3/fatal-crash-recovery.png)
+
+![Previously completed Android instrumented tests](images/sprint3/android-tests.png)
+
+**Pending final evidence:** Open the real admin dashboard, filter BQ1 and `kotlin`, confirm data and add a screenshot. Profile errors are not currently attributed as nonfatal BQ1 events. Do not claim complete coverage of every screen.
 
 ## Flutter frontend
 
-_To be completed by the Flutter team._
-
-## Data collected per BQ
-
-| BQ | Event / data sent by the app | Screen that sends it |
-|---|---|---|
-| BQ1 | `screen_view`: screen name and technical metadata. | Events, Event Details, Profile, Registration, Email Verification |
-| BQ1 | `app_error`: feature, exception type, `fatal=false`. | Events, Event Details, Registration, Email Verification |
-
-**Pipeline:** Android app → persistent outbox → `POST /analytics/events` → backend database → `bq1_errors_by_screen()` → dashboard. Every event has a UUID to avoid duplicates; no personal data is sent.
-
-**Evidence:** The phone showed `QUEUED` and `ACK accepted=1/5`; the Android instrumented tests passed.
-
-![BQ1 delivery in Logcat](images/sprint3/bq1-logcat.png)
-
-![Android instrumented tests](images/sprint3/android-tests.png)
-
-**Pending:** Confirm new records in `analytics_events` and capture the BQ1 dashboard chart. Fatal crash tracking and Profile error attribution are not implemented yet; the current BQ1 data covers nonfatal errors only.
-
-**Contributors:** Daniel Vergara (Kotlin); backend integration by the backend team.
+_Responsible: Flutter team. To be completed with its own new BQ and dashboard evidence._

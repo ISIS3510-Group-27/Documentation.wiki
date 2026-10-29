@@ -2,22 +2,20 @@
 
 ## Kotlin frontend
 
-| Strategy | Feature / view | Implementation (file / class) | Why here | Responsible |
+| Strategy | Cache | Parameters | Why / when to invalidate | Responsible |
 |---|---|---|---|---|
-| `android.util.LruCache` | Event Details opened from Events | `EventDetailsMemoryCache`, `CampusEventsViewModel` | Reuse recently fetched details and reduce repeated backend requests. | Daniel Vergara |
+| `android.util.LruCache` | Event details (`EventDetailsMemoryCache`) | 20 entries; 60-second TTL; LRU eviction | Faster repeated access; invalidate after confirmed check-in and on session end | Daniel Vergara |
+| `android.util.LruCache` | Organization details (`GroupDetailsMemoryCache`) | 20 entries; 60-second TTL; LRU eviction | Show recent details immediately while refreshing from backend; invalidate after modifications and on session end | Camilo Castilla |
+| Coil image caching | Organization and group images (`OrganizationImage`) | Coil 3 image loading | Reuse loaded remote images through the image library's caching | Daniel Vergara (shared UI component) |
 
-### Cache parameters
+**Events behavior:** A first detail open is `MISS` and loads the backend; reopening within 60 seconds is `HIT`; expired data triggers `EXPIRED`. The LRU policy removes the least recently used entry if capacity is exceeded. This cache applies to event details opened from Events.
 
-| Cache | Max size | Eviction policy | Invalidation | Why these values |
-|---|---|---|---|---|
-| Event details | 20 events | Least Recently Used (LRU) | 60-second TTL, confirmed check-in, or session end | Limit RAM usage while avoiding stale event information. |
+**Organization behavior:** A cached detail can appear immediately, but the app still requests a fresh server response to keep analytics and server state up to date.
 
-**Behavior:** First access = `MISS` and network request; reopen within 60 seconds = `HIT`; older entry = `EXPIRED` and network request; full cache = `EVICTION` of the least recently used entry. Other entry points still use the backend.
+**Evidence:** [Event LRU PR #27](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/pull/27), [Organization LRU PR #32](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/pull/32). Additional recommended screenshot: Logcat filtered by `tag:EventDetailsCache`, showing `MISS`, `HIT` and `EXPIRED`.
 
-**Evidence:** Debug logs use `tag:EventDetailsCache` (`HIT`, `MISS`, `EXPIRED`, `EVICTION`). _Add a Logcat screenshot showing these statuses._
+**Note:** LruCache entries are RAM-only and are not a substitute for SharedPreferences offline storage.
 
 ## Flutter frontend
 
-_To be completed by the Flutter team._
-
-**Contributors:** Daniel Vergara (Kotlin).
+_Responsible: Flutter team. To be completed by the Flutter team._

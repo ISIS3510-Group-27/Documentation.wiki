@@ -1,42 +1,37 @@
 # 3. Implemented features
 
-## Kotlin frontend (SENECApp-Frontend-Kotlin)
+## Kotlin frontend — Sprint 2 and Sprint 3
 
-### Views
+### Sprint 2
 
-| View | Description | Responsible |
+| Responsible | View / feature | Purpose |
 |---|---|---|
-| Events / Event Details | Browse events, filter, save, view details, and use check-in when online. | Daniel Vergara |
-| Profile | Student profile, settings, and recommendations. | Daniel Vergara |
-| Registration / Email Verification | Create a university account and verify the email through Firebase. | Daniel Vergara |
+| Daniel Vergara | Events and Event Details; live backend events | Browse events, filters and details |
+| Daniel Vergara | Profile, group recommendations | View profile and get suggested student groups |
+| Daniel Vergara | Registration and email verification | Create Firebase account and verify university email |
+| Daniel Vergara | Shake-to-refresh | Use the accelerometer to refresh suggestions |
+| Daniel Vergara | Location-aware nearby events | Suggest events based on location context |
+| Daniel Vergara | BQ12 search and organization-open tracking | Record search/filter interactions |
+| Camilo Castilla | Discover and Organization Detail | Explore organizations and their profiles |
+| Camilo Castilla | Adaptive contrast, free-now suggestions, personalized groups | Sensor, context-aware and smart functionality |
+| Camilo Castilla | Login / Firebase authentication | User sign-in and password recovery |
 
-### Features
+### Sprint 3
 
-| Feature | Description | Category | Sprint | Responsible |
-|---|---|---|---|---|
-| Shake refresh | Refresh event suggestions using the device sensor. | Sensor | 2 | Daniel Vergara |
-| Search tracking | Track search-filter use and organization opens (BQ12). | Type 2 BQ | 2 | Daniel Vergara |
-| Nearby events | Suggest events using location context. | Context-aware | 2 | Daniel Vergara |
-| Profile recommendations | Load personalized group recommendations. | Smart feature | 2 | Daniel Vergara |
-| Account registration | Firebase registration and email verification. | Authentication | 2 | Daniel Vergara |
-| Live Events | Fetch events from the backend and filter by membership. | External services | 2 | Daniel Vergara |
-| Offline Events | Network-first loading with persistent offline fallback. | EC / Local storage | 3 | Daniel Vergara |
-| Event detail cache | In-memory LruCache: 20 entries, 60-second TTL. | Caching | 3 | Daniel Vergara |
-| BQ1 telemetry | Track views and nonfatal errors; queue and send analytics in the background. | BQ / EC / Threading | 3 | Daniel Vergara |
+| Responsible | Feature | Implementation | Evidence |
+|---|---|---|---|
+| Daniel Vergara | Offline Events | User-scoped event snapshots using SharedPreferences | [PR #26](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/pull/26) |
+| Daniel Vergara | Event Detail LRU cache | 20 entries, 60-second TTL | [PR #27](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/pull/27) |
+| Daniel Vergara | BQ1 Analytics | Visits and nonfatal errors, persistent outbox and asynchronous delivery | [PR #28](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/pull/28) |
+| Camilo Castilla | Offline Discover | Saved organizations and categories by account and filters | [PR #29](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/pull/29) |
+| Daniel Vergara | Fatal Crash Tracking | Durable fatal error markers recovered and sent after restart | [PR #30](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/pull/30) |
+| Daniel Vergara | Profile Main Safety | Profile network and JSON parsing use IO dispatcher | [PR #31](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/pull/31) |
+| Camilo Castilla | Organization Details LRU | 20 entries, 60-second TTL; preview and refresh | [PR #32](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/pull/32) |
+| Kotlin team (`lbaccit`) | My RSOs offline storage | Previously loaded saved and joined groups are available offline | `MyRsosRepository` / `MyRsosCache` |
 
-**Code evidence:** [Offline Events PR #26](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/pull/26), [LruCache PR #27](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/pull/27), [BQ1 PR #28](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/pull/28) (review pending).
+All PRs listed above are merged into `main` as of October 29, 2026.
 
-## Flutter frontend (SENECApp-Frontend-Flutter)
 
-_To be completed by the Flutter team._
+## Flutter frontend
 
-## Backend (SENECApp-Backend)
-
-| Feature / endpoint | Description | Responsible |
-|---|---|---|
-| `GET /events` and `GET /events/{id}` | Provide live event lists and details used by the Kotlin client. | Backend team |
-| `POST /analytics/events` | Accept client analytics batches and deduplicate by UUID. | Backend team |
-| `GET /analytics/bq/1` | Calculate screen views, errors, crashes, and error rates. | Backend team |
-| `/dashboard` | Display BQ charts and tables (admin access required for data). | Backend team |
-
-**Contributors:** Daniel Vergara (Kotlin); other entries pending.
+_Responsible: Flutter team. Retain its existing contributions when merging this page._

@@ -2,50 +2,31 @@
 
 ## Kotlin frontend
 
-### EC1 — Browse Events without internet
+| Scenario | Offline event | Application behavior | When connection returns | Strategy | Responsible |
+|---|---|---|---|---|---|
+| **EC1 – Events** | Student loses internet after loading events | Display saved events, cached timestamp and Retry; allow browsing the existing list | Refresh events and replace the stored snapshot | Network-first + SharedPreferences | Daniel Vergara |
+| **EC2 – Discover** | Student loses internet after opening Discover | Show saved organization results and categories for the same user and filters; show offline information | Refresh from backend and update the snapshot | Network-first + SharedPreferences | Camilo Castilla |
+| **EC3 – My RSOs** | Student loses internet after loading joined/saved groups | Show the last saved groups and a connection warning | Refresh group lists | Persistent local group snapshots | `lbaccit` |
+| **EC4 – BQ1 analytics** | Screen visits/errors are recorded offline or the app crashes | Store pending events or a fatal crash marker without blocking the UI | Retry events in batches; recover crash markers on restart | Persistent outbox + retry | Daniel Vergara |
 
-| Field | Description |
-|---|---|
-| **Responsible** | Daniel Vergara |
-| **Feature / view** | Events |
-| **Event description** | The student loads events online, then loses connectivity. |
-| **System response** | Keep showing saved events, show a cache warning and last update time, and offer Retry. |
-| **Possible antipatterns** | Blank screen, lost content, or presenting old data as current. |
-| **Caching and retrieving strategy** | Network falling back to cache. |
-| **Storage type** | SharedPreferences, separated by Firebase UID and query. |
-| **Stored data type** | Complete event list, total, and update time. |
-| **Behavior when connection returns** | Refresh from the backend and replace the saved snapshot. |
+### Why these scenarios?
 
-**Evidence:**
+Without an offline strategy, a connectivity failure could produce blank lists, lose telemetry or prevent users from seeing recently loaded information. The app keeps read-only snapshots where appropriate and clearly indicates when content is not fresh. Online mutations such as check-in, joining groups and account creation are not falsely marked as successful.
 
-![Events offline](images/sprint3/events-offline.png)
+### Evidence from a physical Android phone
 
-![Event detail preview offline](images/sprint3/event-detail-offline.png)
+**EC1 — Events offline:**
 
-**Limit:** A full app restart without internet can be blocked by the existing session validation. Event detail updates and check-ins still need the backend.
+![Cached Events shown offline](images/sprint3/events-offline.png)
 
-### EC2 — Send analytics after reconnecting
+![Previously loaded Event Detail](images/sprint3/event-detail-offline.png)
 
-| Field | Description |
-|---|---|
-| **Responsible** | Daniel Vergara |
-| **Feature / view** | BQ1 telemetry in Events, Event Details, Profile, Registration |
-| **Event description** | The app records a screen visit or an error while the device is offline. |
-| **System response** | Save the analytics event locally without interrupting the screen. |
-| **Possible antipatterns** | Lost analytics data, blocked UI, or duplicate events on retry. |
-| **Caching and retrieving strategy** | Persistent queue and retry. |
-| **Storage type** | Separate SharedPreferences analytics outbox. |
-| **Stored data type** | Event UUID, timestamp, screen, technical metadata, and error category (no personal data). |
-| **Behavior when connection returns** | Send batches to `/analytics/events`; delete acknowledged UUIDs. |
+**EC4 — queued events delivered after reconnecting:**
 
-**Evidence:**
+![Analytics delivery after reconnecting](images/sprint3/bq1-logcat.png)
 
-![Offline queued events and successful ACK](images/sprint3/bq1-logcat.png)
-
-**Other views:** Profile can keep an already loaded profile during a failed refresh, but has no persistent profile cache. Registration and email verification require Firebase connectivity and show an error instead of pretending the operation succeeded. These are not full offline workflows.
+**Important limits:** An offline cold start can stop at Firebase session validation. Event Detail previews depend on recent in-memory data, not persistent detail storage. Profile has no persistent offline snapshot. Registration and email verification require Firebase connectivity and show errors/retry rather than offline completion. These limits should also be shown during testing.
 
 ## Flutter frontend
 
-_To be completed by the Flutter team._
-
-**Contributors:** Daniel Vergara (Kotlin).
+_Responsible: Flutter team. To be completed with its own scenarios and evidence._
