@@ -40,6 +40,16 @@
 
 The Android phone recorded `QUEUED`, `RECOVERED fatal records=1` and backend acknowledgments (`ACK accepted=1`). This confirms accepted event ingestion, **not yet** that the admin dashboard query was successfully displayed.
 
+Luciana Bacci T: 
+**BQ7 (Type 3):** *In the join flow, at which step do students abandon: after opening a group profile, or after opening the join form?*
+
+- **Decision it supports:** where to improve the join flow (profile content vs. the form itself).
+- **Events:** `group_viewed` (server, `is_member = false`) → `join_form_opened` (app, `group_id`, `join_attempt_id`) → `group_joined` (server, same `join_attempt_id`).
+- **How they are linked:** the app generates a UUID when the "Join RSO" dialog opens and sends it both in the event and in `POST /groups/{id}/join`.
+- **Implementation detail:** the analytics queue sends events without a session, but the BQ7 query matches the steps by user, so `join_form_opened` is first sent with the signed-in API client; the anonymous queue is only the fallback (same `event_id`, so no duplicates).
+- **Dashboard:** `/analytics/bq` → BQ7.
+
+
 
 ## Flutter frontend
 
