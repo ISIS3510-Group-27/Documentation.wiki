@@ -27,7 +27,12 @@
 | Daniel Vergara | Fatal Crash Tracking | Durable fatal error markers recovered and sent after restart | [PR #30](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/pull/30) |
 | Daniel Vergara | Profile Main Safety | Profile network and JSON parsing use IO dispatcher | [PR #31](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/pull/31) |
 | Camilo Castilla | Organization Details LRU | 20 entries, 60-second TTL; preview and refresh | [PR #32](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/pull/32) |
-| Kotlin team (`lbaccit`) | My RSOs offline storage | Previously loaded saved and joined groups are available offline | `MyRsosRepository` / `MyRsosCache` |
+| Luciana Bacci | My RSOs offline storage | Previously loaded saved and joined groups are available offline | MyRsosRepository / MyRsosCache |
+|Luciana Bacci | Pending submissions | New screen (from My RSOs) listing offline proposals and check-ins with Send now / Discard. |
+| Luciana Bacci|Create RSO offline | Saved catalogue, send later, automatic resend, restored draft. |
+| Luciana Bacci |Check-in offline | QR + GPS without internet, queued and resent. |
+| Luciana Bacci|BQ7 | `join_form_opened` + `join_attempt_id` on the join form. |
+| Luciana Bacci |Telemetry | `screen_view` / `app_error` for My RSOs, Create RSO and check-in. |
 
 All PRs listed above are merged into `main` as of October 29, 2026.
 
