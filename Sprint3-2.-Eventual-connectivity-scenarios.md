@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|
 | **EC1 – Events** | Student loses internet after loading events | Display saved events, cached timestamp and Retry; allow browsing the existing list | Refresh events and replace the stored snapshot | Network-first + SharedPreferences | Daniel Vergara |
 | **EC2 – Discover** | Student loses internet after opening Discover | Show saved organization results and categories for the same user and filters; show offline information | Refresh from backend and update the snapshot | Network-first + SharedPreferences | Camilo Castilla |
-| **EC3 – My RSOs** | Student loses internet after loading joined/saved groups | Show the last saved groups and a connection warning | Refresh group lists | Persistent local group snapshots | `lbaccit` |
+| **EC3 – My RSOs** | Student loses internet after loading joined/saved groups | Show the last saved groups and a connection warning | Refresh group lists | Persistent local group snapshots | Luciana Bacci T|
 | **EC4 – BQ1 analytics** | Screen visits/errors are recorded offline or the app crashes | Store pending events or a fatal crash marker without blocking the UI | Retry events in batches; recover crash markers on restart | Persistent outbox + retry | Daniel Vergara |
 
 ### Why these scenarios?
