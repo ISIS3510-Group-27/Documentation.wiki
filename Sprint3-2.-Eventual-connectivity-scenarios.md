@@ -70,3 +70,7 @@ flowchart LR
 | **Leader insights** (best times, audience, profile tips) | Shown from the phone's copy with its age when the backend can't be reached | S3, S4 | Daniel Vargas |
 | **Create RSO, Admin requests** | Sending is stopped with a reason; the form keeps everything typed | S5 | Nicolas Salazar |
 
+### Some examples of the app reacting
+Here you can see scenarios 1 and 3 when opening the app without internet (airplane mode)
+<img width="381" height="827" alt="image" src="https://github.com/user-attachments/assets/3c043ec9-4de6-4597-a60e-428a790055ba" />
+
