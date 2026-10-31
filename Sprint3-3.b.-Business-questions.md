@@ -51,6 +51,25 @@ Luciana Bacci T:
 
 ---
 
+
+## Kotlin frontend — BQ11
+
+| Item | Description |
+|---|---|
+| Question | Which screens have the highest average load time, broken down by device model and OS version? |
+| Type | Type 1 — App telemetry |
+| Responsible | Camilo Castilla |
+| Rationale | Identify slow screens and determine whether the problem is concentrated on particular devices or Android versions. |
+
+The Kotlin app measures loading in Discover and Group Detail. Timing ends after the first meaningful frame containing the requested content. The app sends the duration as `load_time_ms` in a `screen_view` event, together with the screen, device model and OS version.
+
+The existing analytics outbox keeps the event when delivery fails and retries it later. The backend's BQ11 query calculates average and 90th-percentile load time by screen, plus a breakdown by device model and OS version.
+
+API: `GET /api/v1/analytics/bq/11?days=7&app=kotlin`
+Dashboard: `https://35-170-175-16.sslip.io/dashboard`
+
+Implementation evidence: PR #33.
+Result evidence: [Add a screenshot of the BQ11 response with real Kotlin app data.]
 ## Flutter frontend
 
 | BQ | Type | Question | Made by | Rationale |
