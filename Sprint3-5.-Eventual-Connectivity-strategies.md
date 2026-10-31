@@ -15,9 +15,15 @@
 | Network falling back to cache | Create RSO | `CreateGroupRepository.catalogue()`, `CatalogueLocalStore` |Show and save the new group request when offline|Luciana Bacci T |
 | Generic fallback (queue) | Event detail / check-in | `PendingCheckInsStore`, `EventCheckInViewModel.watchPending` |Check-in for events also works without network|Luciana Bacci T |
 
-
-**Limits:** New login and session validation need connectivity; an offline cold start may block protected navigation. Profile has no persistent offline copy. Write operations like joining a group or check-in are not queued for later execution.
-
 ## Flutter frontend
 
-_Responsible: Flutter team. To be completed by the Flutter team._
+| # | Strategy | Where | Why | Responsible |
+|---|---|---|---|---|
+| E1 | **Detect the connection early** | `ConnectivityService` (Adapter over `connectivity_plus`) and `ConnectionStatus` (online, offline since, `reconnected` stream) | Screens can adapt before a request fails, instead of making the student wait 15 s for a timeout. | Nicolas Salazar |
+| E2 | **Network first, the phone's copy as fallback** | `OfflineCache.networkFirst` in every repository read; `DataFreshness` records which data is a saved copy and how old | A live answer always wins; when the backend can't be reached (no network, timeout, 5xx) the last answer is shown with its age. A real refusal (403, 404) is never hidden behind an old copy. | Nicolas Salazar, José Fonseca |
+| E3 | **Cache first, with a freshness window** | `InsightsRepository` (best times, audience, profile tips) | Leader insights change slowly; a copy younger than 15 minutes is shown without asking the backend, an older one is refreshed, and an old copy is still shown if the backend can't be reached. | Daniel Vargas |
+| E4 | **Check before acting** | `ensureOnline` before join, save, request admin, location consent, clearing notifications, Free right now, schedule save, create RSO, admin requests | The student is told *why* an action needs the backend before anything is sent, and nothing typed is lost. | Nicolas Salazar |
+| E5 | **Keep it and send it later (outbox)** | Check-ins (`CheckInViewModel`), cover photos (`CoverOutbox`), analytics events (`Analytics` queue), event drafts (`EventDraftViewModel`) | What the student creates offline is real work: a check-in at the venue, a photo, an event. It is stored on the phone and delivered when the connection returns. | Nicolas Salazar (check-ins, analytics), Daniel Vargas (covers), José Fonseca (drafts) |
+| E6 | **At most once when an answer is lost** | Event publishing marks the draft as uncertain before sending; the backend treats repeated check-ins as one | A request that reached the server but whose answer was lost must not create a second event. The organizer is asked to check the group's events before retrying. | José Fonseca |
+| E7 | **Refresh on reconnection** | Every screen that showed a saved copy, plus the queues, listen to `ConnectionStatus.reconnected` | The saved copy is replaced as soon as possible, with no pull-to-refresh needed. | Nicolas Salazar, Daniel Vargas |
+| E8 | **Features that don't need the backend keep working** | Event search, date filters, saved events and itinerary, class-conflict warning, leave reminders, outdoor mode, distance to the venue | They run on the phone; offline they're not blocked. | José Fonseca, Daniel Vargas, Nicolas Salazar |
