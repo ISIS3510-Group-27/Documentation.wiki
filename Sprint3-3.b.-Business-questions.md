@@ -1,4 +1,4 @@
-# 4. Business questions
+# 3.b. Business questions
 
 ## Kotlin frontend — BQ1
 
