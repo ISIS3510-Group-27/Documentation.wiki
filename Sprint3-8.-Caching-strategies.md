@@ -24,4 +24,12 @@
 
 ## Flutter frontend
 
-_Responsible: Flutter team. To be completed by the Flutter team._
+> Classes are in `SENECApp-Frontend-Flutter/lib/`.
+
+| # | Type | Where | Parameters and decisions | Responsible |
+|---|---|---|---|---|
+| K1 | **LRU cache with expiration** (`LruCache`) | Group and event pages opened in this session (`GroupsRepository.recentDetail`, `EventsRepository.recentDetail`) | Built on a `LinkedHashMap`: a read moves the key to the end, so the first key is always the least recently used and eviction is O(1). Two limits: **size**, `capacity: 30` per kind (a few KB each, well under 1 MB), and **expiration**, `maxAge: 10 minutes`. Each entry remembers when it was stored; a read after 10 minutes drops it (lazily, no background timer) and counts it as `expired`, because a page opened long ago may show a member count, an event or a cover that has changed. Counts hits, misses and expired reads. A write to that group or event (join, save, upload, check-in) removes its entry. Going back to a page shows it at once while the live copy loads. | Nicolas Salazar, José Fonseca |
+| K2 | **LRU cache with expiration** (`TtlCache`) | Leader insights in memory (`InsightsRepository`) | Same `LinkedHashMap` structure plus an expiration policy: `capacity: 20`, `ttl: 60 s`. An entry older than the TTL is dropped on read and counted as `expired`. Insights are recomputed on the backend, so a minute is enough to avoid repeated requests while the leader moves between screens. | Daniel Vargas |
+| K3 | **Image cache library** (`cached_network_image` + `flutter_cache_manager`) | Group cover photos (`CoverCache`, `OrgImage`) | Own cache `senecapp_covers`: `stalePeriod: 30 days`, `maxNrOfCacheObjects: 200` (about 30 MB). Every upload gets a new URL, so a stored photo is never out of date. The covers of the student's own groups are downloaded ahead of time. | Nicolas Salazar |
+| K4 | **Disk cache with freshness windows** | Insight files (`InsightsRepository` over `FileInsightStore`) | Fresh for 15 minutes (shown without asking the backend), kept for 7 days (shown with its age when the backend can't be reached), per account. | Daniel Vargas |
+| K5 | **Offline copy as a cache** | `OfflineCache` over the SQLite store (L1) | Network first; the copy is used when the backend can't be reached. José made each copy belong to one session (`sessionVersion`), so an answer that arrives after sign-out is never stored for the next account, and made a check-in update the attendance in every saved list. | Nicolas Salazar, José Fonseca |
