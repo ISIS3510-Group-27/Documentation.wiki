@@ -17,4 +17,13 @@
 
 ## Flutter frontend
 
-_Responsible: Flutter team. To be completed by the Flutter team._
+> Classes are in `SENECApp-Frontend-Flutter/lib/`.
+
+| # | Type | Where | Why | Responsible |
+|---|---|---|---|---|
+| M1 | **Isolates** (`compute`, `Isolate.run` on phones) | `BackgroundJson`: backend answers over 16 KB, and cached lists read from or written to SQLite | Flutter draws a frame every 16 ms on the main isolate; decoding a long list there makes scrolling stutter. Below 16 KB the work stays inline, because starting an isolate costs about a millisecond. The result comes back with `Isolate.exit`, without copying. | Nicolas Salazar |
+| M2 | **Isolates** (`compute`) | `CoverCompressor` (photo resized to 1,280 px, JPEG quality 80) and `FileInsightStore` (decoding stored insights) | Re-encoding a camera photo takes far longer than a frame. | Daniel Vargas |
+| M3 | **Future with handlers + async/await** | `CoverCache.prefetch` | Each cover download is a Future with `then` (count it) and `catchError` (one missing photo doesn't stop the rest); batches of 3 are awaited one after another, so at most 3 downloads run at once. My RSOs shows immediately while this runs in the background. | Nicolas Salazar |
+| M4 | **Streams** | `ConnectionStatus.reconnected` (Nicolas); `CoverOutbox.results` and its upload on reconnection (Daniel); ambient light sensor for outdoor mode (Daniel); push taps and arrivals (Nicolas) | Events that happen over time and that several listeners react to. | Nicolas Salazar, Daniel Vargas |
+| M5 | **Futures with async/await** | Every repository call; `Future.wait` loads memberships, inbox, attendance and saved events in parallel at start-up; drafts are awaited into SQLite before the screen confirms | Network and disk never block the screen. | Nicolas Salazar, José Fonseca, Daniel Vargas |
+| — | *Pending* | | | José Fonseca |
