@@ -1,4 +1,4 @@
-# 8. Caching strategies
+# 3.f. Caching strategies
 
 ## Kotlin frontend
 
