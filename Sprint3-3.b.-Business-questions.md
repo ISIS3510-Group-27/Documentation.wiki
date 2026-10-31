@@ -69,7 +69,7 @@ API: `GET /api/v1/analytics/bq/11?days=7&app=kotlin`
 Dashboard: `https://35-170-175-16.sslip.io/dashboard`
 
 Implementation evidence: PR #33.
-Result evidence: [Add a screenshot of the BQ11 response with real Kotlin app data.]
+
 ## Flutter frontend
 
 | BQ | Type | Question | Made by | Rationale |
