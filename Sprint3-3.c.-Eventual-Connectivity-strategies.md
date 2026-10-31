@@ -1,4 +1,4 @@
-# 5. Eventual connectivity strategies
+# 3.c. Eventual connectivity strategies
 
 ## Kotlin frontend
 
