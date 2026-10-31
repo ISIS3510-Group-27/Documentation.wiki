@@ -1,4 +1,4 @@
-# 3. Implemented features
+# 3.a. Implemented features
 
 ## Kotlin frontend
 
