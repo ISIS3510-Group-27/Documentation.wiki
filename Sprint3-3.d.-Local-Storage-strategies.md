@@ -1,4 +1,4 @@
-# 6. Local storage strategies
+# 3.d. Local storage strategies
 
 ## Kotlin frontend
 
