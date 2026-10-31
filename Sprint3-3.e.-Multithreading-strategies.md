@@ -10,6 +10,7 @@
 | Application-level background tasks | `AppTelemetry` | `CoroutineScope(SupervisorJob() + Dispatchers.IO)` | Recover crashes, enqueue analytics and retry delivery across screens | Daniel Vergara |
 | Synchronization | `AnalyticsPipeline` | Two coroutine `Mutex` locks, IO | Protect the outbox and prevent concurrent duplicate flushes | Daniel Vergara |
 | Recovery ordering | `AppTelemetry` | `CompletableDeferred<Unit>` barrier | Normal analytics waits until crash records are recovered | Daniel Vergara |
+| Main → IO → Main | `OrganizationsViewModel.search()` / `OrganizationsRepository.load()` | The ViewModel starts a coroutine for the selected search. The repository performs paginated requests, JSON parsing and snapshot storage on its IO dispatcher. The resulting state is then published to Compose on Main. A previous search job is cancelled when the user changes the query. | Keep network and storage work away from the UI thread and avoid displaying an outdated search response. | Camilo Castilla |
 
 **Cancellation and results:** ViewModel jobs are cancelled when no longer needed; Events avoids outdated responses. Repositories return typed results (`CampusEventsResult`, `UserProfile`). `SupervisorJob` isolates failed background analytics tasks. Firebase registration uses suspendable SDK callbacks rather than blocking Main.
 
