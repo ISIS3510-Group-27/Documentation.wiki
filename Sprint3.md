@@ -19,3 +19,5 @@
 3\. (f) [Caching strategies](Sprint3-3.f.-Caching-strategies)
 
 9\. [Ethics video](Sprint3-9.-Ethics-video)
+
+15\. [Repository tools](Sprint3-15.-Repository-tools)
