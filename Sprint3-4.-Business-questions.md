@@ -53,4 +53,17 @@ Luciana Bacci T:
 
 ## Flutter frontend
 
-_Responsible: Flutter team. To be completed with its own new BQ and dashboard evidence._
+| BQ | Type | Question | Made by | Rationale |
+|---|---|---|---|---|
+| BQ4 | 3 | Which fields of a group profile are most correlated with students saving or joining the group? | Daniel Vargas | Until now the answer was only on the admin dashboard. Daniel added a leader-facing endpoint (`/groups/{id}/insights/profile`) and the *Profile tips* screen, so the people who can fill those fields see which ones matter and which their group is missing. |
+| BQ10 | 5 | Which active student groups show a decline in participation (attendance down more than 30% over four consecutive weeks), and which re-engagement feature brings more members back: event reminders or group messages? | Nicolas Salazar | Attendance, the input of BQ10, comes from QR check-ins, which happen at venues with poor signal. A check-in without signal used to fail and only counted if the student remembered to scan again later, under-counting attendance. Check-ins are now kept on the phone and sent when the connection returns, so the decline BQ10 detects is real and not a coverage gap. |
+| *Pending* | | | José Fonseca | *To be completed.* |
+
+### Analytics pipeline and data
+
+Both questions use the same pipeline as every other SENECApp question: the app produces the data, the backend stores it in the one PostgreSQL database, and a SQL query answers it on demand.
+
+| BQ | Data the app produces | Stored as | Answered by |
+|---|---|---|---|
+| BQ4 | Every group page opened records which profile fields were filled at that moment; saves and joins are recorded with the group | `group_viewed` (with `profile`), `group_saved`, `group_joined` in `analytics_events` | `bq4_profile_fields` in `app/analytics/questions.py`. The same query feeds the dashboard and the leader endpoint `GET /groups/{id}/insights/profile` (Daniel), which compares it with the group's own profile |
+| BQ10 | QR check-ins (attendance), event reminders and group messages sent to declining groups | `event_attendance` rows; `reengagement_cases` (one per declining group, randomly assigned to reminders or messages) | `bq10_declining_groups` in `app/analytics/questions.py`, with the nightly re-engagement job |
