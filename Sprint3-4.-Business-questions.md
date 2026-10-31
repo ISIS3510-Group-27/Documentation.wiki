@@ -67,3 +67,7 @@ Both questions use the same pipeline as every other SENECApp question: the app p
 |---|---|---|---|
 | BQ4 | Every group page opened records which profile fields were filled at that moment; saves and joins are recorded with the group | `group_viewed` (with `profile`), `group_saved`, `group_joined` in `analytics_events` | `bq4_profile_fields` in `app/analytics/questions.py`. The same query feeds the dashboard and the leader endpoint `GET /groups/{id}/insights/profile` (Daniel), which compares it with the group's own profile |
 | BQ10 | QR check-ins (attendance), event reminders and group messages sent to declining groups | `event_attendance` rows; `reengagement_cases` (one per declining group, randomly assigned to reminders or messages) | `bq10_declining_groups` in `app/analytics/questions.py`, with the nightly re-engagement job |
+
+### Some dashboard images
+<img width="469" height="627" alt="image" src="https://github.com/user-attachments/assets/7c523d7a-c109-43ac-b84b-e42e314daa1b" />
+
