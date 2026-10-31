@@ -1,4 +1,4 @@
-# 7. Multi-threading strategies
+# 3.e. Multi-threading strategies
 
 ## Kotlin frontend
 
