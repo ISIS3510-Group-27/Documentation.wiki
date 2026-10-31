@@ -15,6 +15,8 @@ Without an offline strategy, a connectivity failure could produce blank lists, l
 
 **Important limits:** An offline cold start can stop at Firebase session validation. Event Detail previews depend on recent in-memory data, not persistent detail storage. Profile has no persistent offline snapshot. Registration and email verification require Firebase connectivity and show errors/retry rather than offline completion. These limits should also be shown during testing.
 
+---
+
 ## Flutter frontend
 
 Students use SENECApp where the connection is worst: ML basement and auditoriums at event venues, campus Wi-Fi that drops between buildings, and mobile data that runs out at the end of the month. The rule we designed around: **the app never shows a blank screen or an endless spinner, nor loses something the student created, and says what works and what doesn't on the screen they're on.** There is no single "no connection" message for the whole app, thus, each view has its own behavior.
