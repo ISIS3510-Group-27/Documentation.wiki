@@ -1,6 +1,6 @@
 # 3. Implemented features
 
-## Kotlin frontend — Sprint 2 and Sprint 3
+## Kotlin frontend
 
 ### Sprint 2
 
