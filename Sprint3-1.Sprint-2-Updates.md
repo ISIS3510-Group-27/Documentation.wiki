@@ -31,7 +31,7 @@ flowchart LR
 
 ## Flutter frontend
 
-All Sprint 2 features are delivered (see [3. Implemented features](Sprint3-3.-Implemented-features)). The Sprint 2 viva feedback led to these changes:
+All Sprint 2 features are delivered (see [3. Implemented features](Sprint3-3.a.-Implemented-features)). The Sprint 2 viva feedback led to these changes:
 
 | Feedback | Change | Responsible |
 |---|---|---|
