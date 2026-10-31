@@ -49,7 +49,7 @@ Luciana Bacci T:
 - **Implementation detail:** the analytics queue sends events without a session, but the BQ7 query matches the steps by user, so `join_form_opened` is first sent with the signed-in API client; the anonymous queue is only the fallback (same `event_id`, so no duplicates).
 - **Dashboard:** `/analytics/bq` → BQ7.
 
-
+---
 
 ## Flutter frontend
 
