@@ -80,7 +80,7 @@ Implementation evidence: PR #33.
 
 ### Analytics pipeline and data
 
-Both questions use the same pipeline as every other SENECApp question: the app produces the data, the backend stores it in the one PostgreSQL database, and a SQL query answers it on demand.
+The three questions use the same pipeline as every other SENECApp question: the app produces the data, the backend stores it in the one PostgreSQL database, and a SQL query answers it on demand.
 
 | BQ | Data the app produces | Stored as | Answered by |
 |---|---|---|---|
