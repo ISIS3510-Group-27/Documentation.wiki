@@ -57,7 +57,7 @@ Luciana Bacci T:
 |---|---|---|---|---|
 | BQ4 | 3 | Which fields of a group profile are most correlated with students saving or joining the group? | Daniel Vargas | Until now the answer was only on the admin dashboard. Daniel added a leader-facing endpoint (`/groups/{id}/insights/profile`) and the *Profile tips* screen, so the people who can fill those fields see which ones matter and which their group is missing. |
 | BQ10 | 5 | Which active student groups show a decline in participation (attendance down more than 30% over four consecutive weeks), and which re-engagement feature brings more members back: event reminders or group messages? | Nicolas Salazar | Attendance, the input of BQ10, comes from QR check-ins, which happen at venues with poor signal. A check-in without signal used to fail and only counted if the student remembered to scan again later, under-counting attendance. Check-ins are now kept on the phone and sent when the connection returns, so the decline BQ10 detects is real and not a coverage gap. |
-| *Pending* | | | José Fonseca | *To be completed.* |
+| BQ1 | 1 | In which SENECApp features or screens do crashes and errors happen most often? | José Fonseca | Publishing an event can now fail in new ways (offline, an answer lost on the way). José's event drafts report every publishing failure to analytics under the Create event screen, so BQ1 shows how often publishing fails, separately from the rest of the Events feature. |
 
 ### Analytics pipeline and data
 
@@ -66,8 +66,11 @@ Both questions use the same pipeline as every other SENECApp question: the app p
 | BQ | Data the app produces | Stored as | Answered by |
 |---|---|---|---|
 | BQ4 | Every group page opened records which profile fields were filled at that moment; saves and joins are recorded with the group | `group_viewed` (with `profile`), `group_saved`, `group_joined` in `analytics_events` | `bq4_profile_fields` in `app/analytics/questions.py`. The same query feeds the dashboard and the leader endpoint `GET /groups/{id}/insights/profile` (Daniel), which compares it with the group's own profile |
+| BQ1 | Every screen view, and every error a student sees, with its screen; event-publishing failures from the drafts are reported under `create_event` (Events feature) | `screen_view` and `app_error` in `analytics_events` | `bq1_errors_by_screen` in `app/analytics/questions.py`: errors per 1,000 screen views, per screen and per feature |
 | BQ10 | QR check-ins (attendance), event reminders and group messages sent to declining groups | `event_attendance` rows; `reengagement_cases` (one per declining group, randomly assigned to reminders or messages) | `bq10_declining_groups` in `app/analytics/questions.py`, with the nightly re-engagement job |
 
 ### Some dashboard images
 <img width="469" height="627" alt="image" src="https://github.com/user-attachments/assets/7c523d7a-c109-43ac-b84b-e42e314daa1b" />
+<img width="462" height="478" alt="image" src="https://github.com/user-attachments/assets/66cd7a6b-b5b7-4d1e-89d5-578a6d1be459" />
+
 
