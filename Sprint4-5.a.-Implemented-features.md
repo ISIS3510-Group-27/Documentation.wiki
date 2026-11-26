@@ -10,4 +10,15 @@
 | Profile tips (BQ4) | BQ | Daniel Vargas | 3 |
 | Offline cover photo queue | Eventual connectivity | Daniel Vargas | 3 |
 | Group health (BQ10) | BQ / new view | Daniel Vargas | 4 |
-| TODO | TODO | TODO | TODO |
+| Events list and Event Details | View / external service | Daniel Vergara (Kotlin) | 2 |
+| Profile and Firebase registration / verification | View / authentication | Daniel Vergara (Kotlin) | 2 |
+| Location-aware events and profile recommendations | Context-aware / smart feature | Daniel Vergara (Kotlin) | 2 |
+| BQ12: search-filter usage | BQ Type 2 | Daniel Vergara (Kotlin) | 2 |
+| Events offline snapshots and Event Details LRU | Storage / connectivity / cache | Daniel Vergara (Kotlin) | 3 |
+| BQ1: screen errors and crashes | BQ Type 1 / telemetry | Daniel Vergara (Kotlin) | 3 |
+| Profile Main Safety using Dispatchers.IO | Concurrency | Daniel Vergara (Kotlin) | 3 |
+| Sprint 3 improvements: event details SQLite, itinerary JSON, profile recommendations ObjectBox and Coil images | Local storage / caching | Daniel Vergara (Kotlin) | 3 updates |
+| Events LazyColumn and performance profiling | Micro-optimization | Daniel Vergara (Kotlin) | 4 |
+| Compare Recommended Groups | **New view + new feature** | Daniel Vergara (Kotlin) | 4 |
+| BQ6: recommendation vs. search joins | **New BQ, Type 3** | Daniel Vergara (Kotlin) | 4 |
+**Note:** The table retains the teammate entries from the original wiki draft. Other team members should add or confirm their own Sprint 4 contributions, including Flutter mirror features.

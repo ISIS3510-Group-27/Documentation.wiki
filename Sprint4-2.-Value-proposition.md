@@ -10,20 +10,29 @@ Unlike alternatives such as WhatsApp groups, Instagram pages, or informal messag
 ## How the implemented features deliver it
 | Value promised | Features that deliver it | Sprint |
 | --- | --- | --- |
-| TODO | TODO | TODO |
+| Discover communities | Discover, search and group details | 2 |
+| Find groups matching personal interests | Personalized recommendations and Compare Recommended Groups | 2, 4 |
+| Join and participate in groups | Join RSO, Events and event check-in | 2, 3 |
+| Create communities | Create RSO | 2, 3 |
+| Use the app with unstable connectivity | Saved Events, offline recommendations and local storage | 3, 4 |
 
 ## How the business questions support it
 | BQ | What it tells us | Who benefits |
 | --- | --- | --- |
-| TODO | TODO | TODO |
+| BQ1 | Finds screens with more errors/crashes so we can fix them | Students and developers |
+| BQ6 | Compares joins from recommendations and search | Students and product team |
+| BQ12 | Shows which search filters students use | Students and product team |
 
 ## Revenue model
-TODO the revenue model and how the app supports it.
+Our proposed model is **institutional subscription**: the university pays for the platform, while students can use its main services without an individual fee. Discovery, student engagement and analytics support the value offered to the institution. **Subscription billing is a proposed business model, not an implemented payment feature.**
 
 ## Collected data
 | Data | How it is collected | Used for |
 | --- | --- | --- |
-| TODO | TODO | TODO |
+| Screen visits, errors and crashes | App telemetry / backend analytics | BQ1 and quality improvements |
+| Group views and confirmed joins | Backend events with `entry_point` | BQ6 |
+| Search and filter interactions | Discover interactions | BQ12 |
+| Local performance traces | Android profiling on a physical Xiaomi | Events optimization |
 
 ## Initial vs final implementation
-TODO what stayed, what changed and why.
+The main goal stayed the same: make student communities easier to discover and join. The final implementation includes group creation, events, recommendations, comparison and offline support. Compared with the first idea, it has more features for **participation and informed decisions**, not only discovery. This is a functional prototype; we have not demonstrated real adoption at university scale or implemented subscription payments. The dashboard includes seeded/simulated data, which should not be presented as real student behavior.
