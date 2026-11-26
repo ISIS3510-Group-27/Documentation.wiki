@@ -14,4 +14,3 @@
 10. [Ethics video](Sprint4-10.-Ethics-video)
 13. [Repository tools](Sprint4-13.-Repository-tools)
 
-**Sprint 4 individual work (Daniel Vergara, Kotlin):** Events performance optimization, Compare Recommended Groups, and BQ6. Other teammates' sections are managed by their respective owners.
