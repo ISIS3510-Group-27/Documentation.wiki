@@ -20,3 +20,13 @@ All four PRs were merged into Kotlin `main` on **November 26, 2026**. This provi
 ## Jose Fonseca — Flutter implementation history
 
 Work is on `feature/Jose`. [Flutter PR #24](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Flutter/pull/24) contains the comparison loading/state block; [PR #25](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Flutter/pull/25) contains the screen/navigation block. The offline snapshot block is commit `20ac47f` on `feature/Jose`; verify its merge status before the final hand-in. No review, issue assignment or physical-device validation is implied by a commit alone.
+
+### Jose — build and remaining delivery checks
+
+The real Flutter `lib/main.dart` release APK was built on November 27 (59,824,744 bytes, package `co.edu.uniandes.senecapp`, version 1.0.0 / code 1), installed on the temporary ARM emulator and opened the university sign-in screen. API uses AWS and Firebase project `senecapp`. This is a **local artifact**, not an uploaded Firebase distribution. It uses the existing debug-signing configuration, which needs team review before distribution. No real sign-in was tested. [Build provenance](https://raw.githubusercontent.com/wiki/ISIS3510-Group-27/Documentation/assets/sprint4/jose/flutter/release-build.json), [actual startup screenshot](https://raw.githubusercontent.com/wiki/ISIS3510-Group-27/Documentation/assets/sprint4/jose/flutter/release-startup.png).
+
+APK SHA-256: `dbc93f10e71a780228682fd5d7970bc0a60848df4f57581a91af09307f7efc4a`.
+
+The temporary emulator/SDK/system image and isolated build/cache were removed after preserving evidence, reclaiming approximately 15.29 GiB of allocated files. [Cleanup report](https://raw.githubusercontent.com/wiki/ISIS3510-Group-27/Documentation/assets/sprint4/jose/flutter/android-cleanup.json).
+
+**Still required:** physical-phone comparison/profiling, authenticated BQ6/dashboard validation, the visible personal ethics recording/final team video link, and authorized Firebase App Distribution upload/tester invitations followed by the course team notification. No distribution invitations or team messages were sent. The Flutter optimization/source changes remain uncommitted and unstaged for the student's review; wiki documentation publication does not commit that code.
