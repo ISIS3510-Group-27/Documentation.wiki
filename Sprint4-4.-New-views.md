@@ -12,9 +12,7 @@ From **Profile → Compare recommended groups**, students can select **two diffe
 
 **Testing:** physical Xiaomi 25078RA3EL, online/offline navigation, two selections, return from detail and reconnection; debug build, 231 unit tests and seven instrumented tests passed at implementation time.
 
-> **Screenshot to add:** Two compared groups on the Xiaomi screen. Upload to GitHub Wiki and paste the generated image link here.
-
-<!-- IMAGE SLOT: Upload a real Xiaomi screenshot showing two groups side by side in Compare Recommended Groups. Use the GitHub Wiki editor and paste the generated image link. -->
+<img width="360" alt="Two recommended groups compared on the Xiaomi" src="https://github.com/user-attachments/assets/378e4c81-36ed-4882-8093-0df0682bb252" />
 
 **Mirror requirement:** The Flutter subgroup must implement the equivalent view and behavior. Do not mark the mirror as complete without checking it.
 
