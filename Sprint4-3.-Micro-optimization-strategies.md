@@ -21,18 +21,12 @@
 
 **Code:** [`EventFeedScreen.kt`](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/blob/main/app/src/main/java/com/senecapp/ui/EventFeedScreen.kt). **Reports:** [BEFORE](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/blob/main/docs/performance/sprint4/baseline/README.md) / [AFTER](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/blob/main/docs/performance/sprint4/after-lazycolumn/README.md). PRs [#41](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/pull/41) and [#42](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/pull/42).
 
-### Profiling evidence — images to add
+### Profiling evidence
 
 > **Screenshot BEFORE to add:** Perfetto/Android Studio frame timeline with the original Events list.
+<img width="1522" height="522" alt="events-before-frametimeline" src="https://github.com/user-attachments/assets/47876a43-c577-48fc-a3c8-f5775175e210" />
 
-<!-- IMAGE SLOT 1: Upload a readable BEFORE profiler screenshot: Perfetto / Android Studio Frame Timeline showing Events opening or filter removal. The trace is in the local BEFORE ZIP. Paste the GitHub-uploaded image URL here. -->
 
 > **Screenshot AFTER to add:** The equivalent profiling view after LazyColumn.
+<img width="1522" height="522" alt="events-after-frametimeline" src="https://github.com/user-attachments/assets/8f76b271-793f-46be-acbf-ff1a8e941074" />
 
-<!-- IMAGE SLOT 2: Upload the corresponding AFTER profiler screenshot, same timeline and workload. Paste the GitHub-uploaded image URL here. -->
-
-<!-- IMAGE SLOT 3 (optional): Upload before-events.png and after-events.png from docs/performance/sprint4/after-lazycolumn/ to illustrate visual parity. These are UI screenshots, NOT proof of measured performance. -->
-
-**Viva Voce:** show the code BEFORE vs. AFTER in PR #42, describe lazy composition, open both profiler captures, and explain the results and the scroll p95 trade-off.
-
-*Other teammates should add their own micro-optimizations, with profiler evidence.*
