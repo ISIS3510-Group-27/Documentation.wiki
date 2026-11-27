@@ -10,7 +10,7 @@ ordered IDs. Each case has nine observations per variant (three rounds per run).
 
 `manifest.json` identifies the base revision and SHA-256 hashes of both exact
 filter implementations. Their archived contents are in `before/event_filters.dart.txt`
-and `after/event_filters.dart.txt`; `optimization.patch` shows the production
+and `after/event_filters.dart.txt`; `optimization.patch.gz` shows the production
 change. `device.json` records the temporary Android ARM emulator configuration.
 Diagnostic-only bundled fonts were present in both profiling builds; the
 benchmark renders only a basic label and exercises filtering directly.
