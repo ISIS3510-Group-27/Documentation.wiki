@@ -30,8 +30,5 @@ Recommendations had **188 more joins** and a **4.23 percentage-point higher** ra
 
 **Testing:** real group-detail navigation on a physical Xiaomi; join attribution verified with dedicated accounts in isolated PostgreSQL. The deployed AWS backend was not modified for this sprint.
 
-> **Screenshot to add:** BQ6 dashboard counts (219 vs. 31), after cropping any admin token. Upload to GitHub Wiki and paste the generated image link here.
+<img width="1406" height="652" alt="bq6-production-results" src="https://github.com/user-attachments/assets/497dd991-879b-4113-98ed-5e26d277ca26" />
 
-<!-- IMAGE SLOT: Upload the BQ6 dashboard screenshot showing counts for 'recommendation' and 'search'. Crop/redact any administrator token, account details or sensitive fields before uploading to GitHub Wiki. -->
-
-*Other team members must add their new Sprint 4 BQs (one different BQ per person) and identify their Sprint 1 BQ where possible.*
