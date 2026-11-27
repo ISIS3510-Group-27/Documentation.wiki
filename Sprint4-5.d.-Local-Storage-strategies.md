@@ -14,3 +14,9 @@
 **Code:** [`ProfileRecommendationsStore.kt`](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/blob/main/app/src/main/java/com/senecapp/data/ProfileRecommendationsStore.kt). Tested online/offline on a physical Xiaomi.
 
 *Other teammates should add their respective storage strategies.*
+
+## Jose Fonseca — Flutter comparison snapshot
+
+Reuses the existing **SQLite (`sqflite`) database per account**, through `LocalStore` document storage; no second database dependency is introduced. [RecommendationSnapshotStore](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Flutter/blob/feature/Jose/lib/data/local/recommendation_snapshot_store.dart) stores schema v1, at most ten recommendations and 128 KiB, valid for less than 24 hours. It persists only comparison fields and reasons, excludes request IDs and strips signed/credential-bearing image references. Invalid, future-dated, expired or incompatible copies are ignored; a failed cache write does not replace a successful live response with an error.
+
+Sign-out wipes the account database. Expiration is a validity check, **not immediate physical erasure or encryption**. The web's `NoLocalStore` does not provide native SQLite persistence. Persistence, account isolation and logout wipe are covered by native-SQLite-FFI tests.

@@ -1,0 +1,17 @@
+Installing build/app/outputs/flutter-apk/app-profile.apk...        137ms
+D/FlutterGeolocator( 1992): Creating service.
+D/FlutterGeolocator( 1992): Binding to location service.
+D/FlutterGeolocator( 1992): Flutter engine connected. Connected engine count 1
+W/iandes.senecap( 1992): Accessing hidden method Landroid/app/ActivityThread;->currentActivityThread()Landroid/app/ActivityThread; (greylist, linking, allowed)
+W/iandes.senecap( 1992): Accessing hidden method Landroid/app/ActivityThread;->getActivity(Landroid/os/IBinder;)Landroid/app/Activity; (greylist, linking, allowed)
+VMServiceFlutterDriver: Connecting to Flutter application at [local VM service]
+VMServiceFlutterDriver: Isolate found with number: 3599956010179811
+VMServiceFlutterDriver: Isolate 3599956010179811 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter ( 1992): 00:00 +0: event filtering CPU profile
+VMServiceFlutterDriver: Connected to Flutter application.
+D/ProfileInstaller( 1992): Installing profile for co.edu.uniandes.senecapp
+I/flutter ( 1992): 00:07 +1: (tearDownAll)
+I/flutter ( 1992): 00:07 +2: All tests passed!
+All tests passed.

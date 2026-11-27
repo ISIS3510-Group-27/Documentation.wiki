@@ -17,3 +17,15 @@ From **Profile → Compare recommended groups**, students can select **two diffe
 **Mirror requirement:** The Flutter subgroup must implement the equivalent view and behavior. Do not mark the mirror as complete without checking it.
 
 *Other team members: add one new view per member, including screenshots and responsible person.*
+
+## Jose Fonseca — Compare Recommended Groups (Flutter)
+
+Flutter mirror of Daniel Vergara's Kotlin comparison: **Profile → Compare recommended groups**. Select two different recommended organizations and compare names, category, members, description, images and recommendation reasons. Returning from detail preserves available selections. The screen follows the existing Flutter theme and components, including narrow-screen layouts.
+
+**Code:** [screen](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Flutter/blob/feature/Jose/lib/features/compare_groups/compare_groups_screen.dart), [view model](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Flutter/blob/feature/Jose/lib/features/compare_groups/compare_groups_view_model.dart). Implementation blocks: `5b4a063`, `1ab0d3f`, `20ac47f`. This is a new Flutter view using existing recommendations and detail/join services, without backend modifications.
+
+**Flutter verification (November 27):** 338 unit/widget tests passed, static analysis clean, plus a successful profile-mode Android emulator session with real SQLite and connectivity toggles. An in-memory controlled backend verified detail/join attribution without production writes. This is **not physical-phone or authenticated AWS validation**. [Verification JSON](https://raw.githubusercontent.com/wiki/ISIS3510-Group-27/Documentation/assets/sprint4/jose/flutter/verification.json).
+
+<img width="300" alt="Flutter comparison online — emulator and controlled data" src="https://raw.githubusercontent.com/wiki/ISIS3510-Group-27/Documentation/assets/sprint4/jose/flutter/online.png" />
+<img width="300" alt="Flutter comparison offline — disabled details" src="https://raw.githubusercontent.com/wiki/ISIS3510-Group-27/Documentation/assets/sprint4/jose/flutter/offline.png" />
+<img width="300" alt="Flutter comparison reconnected — enabled details after live refresh" src="https://raw.githubusercontent.com/wiki/ISIS3510-Group-27/Documentation/assets/sprint4/jose/flutter/reconnected.png" />

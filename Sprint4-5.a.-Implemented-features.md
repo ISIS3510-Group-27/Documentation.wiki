@@ -21,4 +21,7 @@
 | Events LazyColumn and performance profiling | Micro-optimization | Daniel Vergara (Kotlin) | 4 |
 | Compare Recommended Groups | **New view + new feature** | Daniel Vergara (Kotlin) | 4 |
 | BQ6: recommendation vs. search joins | **New BQ, Type 3** | Daniel Vergara (Kotlin) | 4 |
+| Compare Recommended Groups | New Flutter view, account-scoped SQLite snapshot and read-only offline comparison | Jose Fonseca (Flutter) | 4 |
+| BQ6 comparison entry point | Type 3 frontend integration with existing view/join pipeline | Jose Fonseca (Flutter) | 4 |
+
 **Note:** The table retains the teammate entries from the original wiki draft. Other team members should add or confirm their own Sprint 4 contributions, including Flutter mirror features.

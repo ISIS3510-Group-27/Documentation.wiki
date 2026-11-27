@@ -30,3 +30,22 @@
 > **Screenshot AFTER to add:** The equivalent profiling view after LazyColumn.
 <img width="1522" height="522" alt="events-after-frametimeline" src="https://github.com/user-attachments/assets/8f76b271-793f-46be-acbf-ff1a8e941074" />
 
+## Jose Fonseca — Event date filtering (Flutter)
+
+**Problem:** date bounds were rebuilt for each event, even when Any date was selected. **Change:** compute bounds once per filtering call, and return an independent list copy for an empty search with Any date. Preserve cancellations, order, end-exclusive date limits and fresh bounds when the date changes. The existing normalized-text Expando cache and list/image optimizations belong to earlier teammate work, not this contribution.
+
+**Measured November 27:** Android ARM emulator, API 30, two virtual cores, 1,536 MiB RAM, SwiftShader, America/Bogota; Flutter 3.47.4 profile/AOT. Three BEFORE and three AFTER sessions, three rounds and 5,000 calls per case, with fixed synthetic inputs of 50 and 160 events. All six sessions returned identical ordered IDs and checksums.
+
+| Events | Case | Before µs/call | After µs/call | Median reduction |
+|---:|---|---:|---:|---:|
+| 160 | all | 36.42 | 0.40 | 98.90% |
+| 160 | search | 105.17 | 66.29 | 36.97% |
+| 160 | search_week | 66.70 | 20.95 | 68.59% |
+| 160 | today | 48.43 | 5.32 | 89.01% |
+| 160 | week | 104.78 | 62.33 | 40.51% |
+
+These are median **elapsed filtering durations**, with nine batch observations per variant, not full-screen load times, frame times, CPU utilization, battery or carbon savings. Emulator/host scheduling and allocation/GC affect timings. A physical-phone repeat is still required by the course. The raw VM timeline buffer is bounded, so the longer BEFORE captures may omit earliest spans; all timing batches are separately preserved.
+
+The source optimization and harness are currently local working-tree changes on `feature/Jose`, awaiting the student's code review/commit. Do not describe them as merged. Exact BEFORE/AFTER source snapshots, hashes and metrics are archived below to make the result independently reviewable.
+
+**Evidence:** [full results/ranges](https://raw.githubusercontent.com/wiki/ISIS3510-Group-27/Documentation/assets/sprint4/jose/flutter/profiling/RESULTS.md), [manifest](https://raw.githubusercontent.com/wiki/ISIS3510-Group-27/Documentation/assets/sprint4/jose/flutter/profiling/manifest.json), [BEFORE source](https://raw.githubusercontent.com/wiki/ISIS3510-Group-27/Documentation/assets/sprint4/jose/flutter/profiling/before/event_filters.dart.txt), [AFTER source](https://raw.githubusercontent.com/wiki/ISIS3510-Group-27/Documentation/assets/sprint4/jose/flutter/profiling/after/event_filters.dart.txt). Raw VM traces: [BEFORE run 1](https://raw.githubusercontent.com/wiki/ISIS3510-Group-27/Documentation/assets/sprint4/jose/flutter/raw-profiling/before/run-1/timeline.json.gz), [AFTER run 1](https://raw.githubusercontent.com/wiki/ISIS3510-Group-27/Documentation/assets/sprint4/jose/flutter/raw-profiling/after/run-1/timeline.json.gz). All six captures, metrics and harness sources are in the same asset directory.

@@ -16,3 +16,7 @@ All four PRs were merged into Kotlin `main` on **November 26, 2026**. This provi
 **Repo practices:** feature branches, descriptive commits, separate PRs, Issues and reviewer feedback. Use the group's Sprint 4 milestone and Kanban board when available.
 
 *Other teammates should add their Issue and PR links.*
+
+## Jose Fonseca — Flutter implementation history
+
+Work is on `feature/Jose`. [Flutter PR #24](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Flutter/pull/24) contains the comparison loading/state block; [PR #25](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Flutter/pull/25) contains the screen/navigation block. The offline snapshot block is commit `20ac47f` on `feature/Jose`; verify its merge status before the final hand-in. No review, issue assignment or physical-device validation is implied by a commit alone.

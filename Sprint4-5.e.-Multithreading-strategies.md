@@ -16,3 +16,9 @@ This pattern began in the Sprint 3 improvements and is **reused by the new Sprin
 **Viva Voce:** Show the two `async` tasks, explain `await()` and cancellation, and demonstrate an offline result on the Xiaomi.
 
 *Other teammates should add their new-feature concurrency strategies.*
+
+## Jose Fonseca — Flutter asynchronous loading
+
+[CompareGroupsViewModel](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Flutter/blob/feature/Jose/lib/features/compare_groups/compare_groups_view_model.dart) uses Dart Futures and `async`/`await`. `_fetch()` starts the local read alongside the network operation, prefers live results and uses a valid copy only under the supported failure/offline conditions. `load()` shares one in-flight Future, preventing duplicated requests even with synchronous listeners. Session generation and disposal guards discard late results; reconnection waits for a pending restore before refreshing when necessary.
+
+This is concurrent asynchronous I/O, **not new parallel CPU threads or Kotlin coroutines**. It reuses existing asynchronous SQLite infrastructure; this comparison introduces no isolate. The reconnect subscription is cancelled when the view is disposed.

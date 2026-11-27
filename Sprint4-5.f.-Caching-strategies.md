@@ -16,3 +16,11 @@ The new comparison view uses `ComparedGroup()` and `OrganizationImage()` rather 
 <!-- OPTIONAL IMAGE SLOT: Upload a Logcat screenshot of image loading from MEMORY or DISK, if it was actually captured on the Xiaomi. -->
 
 *Other teammates should add their new-feature caching strategies.*
+
+## Jose Fonseca — Flutter comparison caches
+
+- **Data:** network-preferred, persistent fallback snapshot in the account's SQLite database. Validity <24 hours, maximum ten recommendations and 128 KiB. Details stay disabled for a cached response, preventing stale attribution.
+- **Images:** reuse the existing [OrgImage](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Flutter/blob/feature/Jose/lib/core/widgets/org_image.dart), `CachedNetworkImage` and shared `CoverCache`; existing bundled images/fallbacks remain available. This contribution does not claim authorship of the shared image cache or image decode-size optimization. Not every remote image is guaranteed to be available offline.
+- **Requests:** an in-flight Future deduplicates simultaneous loads; this is request coalescing, separate from persistent storage.
+
+Read-only offline comparison was chosen instead of queuing membership changes because joining needs current server confirmation and a live recommendation request ID.
