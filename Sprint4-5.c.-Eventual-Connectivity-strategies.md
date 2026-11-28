@@ -27,3 +27,9 @@
 The saved copy is valid for less than 24 hours. No offline joins are queued. This deliberately separates readable saved information from actions requiring current server attribution. [State machine](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Flutter/blob/feature/Jose/lib/features/compare_groups/compare_groups_view_model.dart).
 
 **Observed on Android emulator:** online load → disable emulator Wi-Fi/mobile data → close/reopen comparison from native SQLite → disabled details → restore network → live refresh → enabled details; subsequent fixture join attribution passed. [Actual offline screen](https://raw.githubusercontent.com/wiki/ISIS3510-Group-27/Documentation/assets/sprint4/jose/flutter/offline.png), [reconnected screen](https://raw.githubusercontent.com/wiki/ISIS3510-Group-27/Documentation/assets/sprint4/jose/flutter/reconnected.png). No physical device or production test account was available.
+
+## Camilo Castilla — Join-source insights offline (Kotlin)
+
+When the phone is offline, the screen opens the most recent saved snapshot for the signed-in account and group and shows its age. Pull-to-refresh displays a snackbar explaining that the saved copy will update when connectivity returns. A first visit with no snapshot shows a Retry action. If an online refresh fails, an existing snapshot stays visible with an update status. When connectivity returns, the ViewModel automatically reloads the data. Repository and ViewModel tests cover offline fallback, an empty offline history and reconnection.
+
+[Kotlin PR #47](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/pull/47)
