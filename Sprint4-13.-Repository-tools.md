@@ -1,4 +1,7 @@
 # 13. Repository tools
+## All issues closed
+<img width="1919" height="1017" alt="image" src="https://github.com/user-attachments/assets/d6b1657f-95fa-4f1b-9a60-c9a69d3308ee" />
+
 
 ## Daniel Vergara — Sprint 4 (Kotlin)
 
