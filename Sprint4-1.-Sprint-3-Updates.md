@@ -25,6 +25,6 @@ The original Events `LruCache` and offline snapshots were also kept. These impro
 | Image caching | The shared Coil loader caches organization images in memory and on disk. | Kotlin PR #46 adds cache instrumentation. |
 
 
-## Nicolas Salazar - Fixed image cache library from previous sprint. 
+## Nicolas Salazar (Flutter) - Fixed image cache library from previous sprint. 
 I reviewed the cache after the oral exam, and fixed the issue where images where not being cached when in airplane mode. 
 
