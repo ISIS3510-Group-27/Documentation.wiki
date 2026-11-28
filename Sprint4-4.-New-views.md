@@ -46,3 +46,38 @@ From **Group details → Leader tools → Where your members come from**, admini
 
 <img width="350" alt="Join-source insights overview on the Pixel 4a emulator" src="https://github.com/user-attachments/assets/38a50ae3-62bc-4780-b1da-bf9010f56978" />
 <img width="350" alt="Join sources by entry point with demo data" src="https://github.com/user-attachments/assets/c246c4da-4cd8-4243-a36c-66b5cdf9e808" />
+
+## Nicolas Salazar - Where your members come from (Flutter)
+
+**What it is.** A new view for group leaders that answers **BQ6** for their own group: which entry points (recommendations, search and filters, Explore, notifications, event pages, direct links) bring the group its joins, and how well each one converts compared with the whole campus.
+
+**How to reach it.** Group page of a group you lead → *You lead this group* → **Where your members come from**.
+
+**What it shows**
+
+- Joins, profile views and the share of views that end in a join, for the last 90 days.
+- The BQ6 answer for the group, and the campus-wide answer under it.
+- One card per entry point: its joins, its share of the group's joins (bar), its views, and its view-to-join rate next to the campus rate for the same entry point.
+- "+N" next to an entry point when it brought new joins since the leader's previous visit, and "Compared with your visit … ago".
+
+**Code.** `lib/features/join_sources/` (screen and view model), `lib/data/repositories/join_sources_repository.dart`, `lib/data/local/join_history_store.dart`, `lib/data/models/join_sources.dart`. Backend: `GET /api/v1/groups/{id}/insights/join-sources` (group admins only), which reuses the dashboard's BQ6 query filtered to the group.
+
+**Strategies in this view**
+
+| Strategy | How |
+|---|---|
+| Caching | Stale-while-revalidate: an `LruCache` in memory (8 groups, 2-minute expiry) answers a quick reopen with no request; otherwise the saved answer shows at once while the backend refreshes it. |
+| Local storage | Relational SQLite (`join_history_v1.db`): `join_snapshots` and `join_snapshot_sources` (foreign key, `ON DELETE CASCADE`), written in one transaction; visits within 6 h merged, last 12 kept, per account. |
+| Multithreading | `JoinSourcesRepository.watch` is an `async*` Stream: the request starts first, the database is read while it's in flight, and the screen gets the saved answer, then the fresh one. |
+| Eventual connectivity | Offline: the saved answer with its age; pull-to-refresh explains instead of failing; the view refreshes by itself when the connection returns; a first visit offline explains why it needs a connection. |
+
+| 1. Entry point | 2. Online | 3. Offline: saved copy |
+|---|---|---|
+| <img width="540" height="1200" alt="nicolas-1-entry-leader-tools" src="https://github.com/user-attachments/assets/f5d760b6-54e7-4dca-be92-06a3c9d3f912" /> | <img width="540" height="1200" alt="nicolas-2-online" src="https://github.com/user-attachments/assets/c48713c5-1589-4716-91b2-24656285c9b8" /> | <img width="540" height="1200" alt="nicolas-3-offline-saved-copy" src="https://github.com/user-attachments/assets/cbeed6dd-775f-4dbc-a7b3-885fd109a0db" />|
+
+| 4. Offline: pull to refresh | 5. Back online: refreshed by itself |
+|---|---|
+| <img width="540" height="1200" alt="nicolas-4-offline-pull-to-refresh" src="https://github.com/user-attachments/assets/cec22fc3-8130-45c8-91d0-2094a459b208" /> | <img width="540" height="1200" alt="nicolas-5-back-online-refreshed" src="https://github.com/user-attachments/assets/663fadfb-f99d-4b6e-b4e1-5f09d1694148" />|
+
+In 3 the app was restarted in airplane mode, so the view opened from SQLite ("Saved … on this phone"). In 5 the network came back while the view was open: it reloaded by itself and the saved-copy notes went away.
+
