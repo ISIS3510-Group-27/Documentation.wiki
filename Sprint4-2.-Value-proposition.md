@@ -36,3 +36,10 @@ Our proposed model is **institutional subscription**: the university pays for th
 
 ## Initial vs final implementation
 The main goal stayed the same: make student communities easier to discover and join. The final implementation includes group creation, events, recommendations, comparison and offline support. Compared with the first idea, it has more features for **participation and informed decisions**, not only discovery. This is a functional prototype; we have not demonstrated real adoption at university scale or implemented subscription payments. The dashboard includes seeded/simulated data, which should not be presented as real student behavior.
+
+
+Luciana Bacci: 
+BQ | Type | Author | Data used | Flow
+-- | -- | -- | -- | --
+BQ4: Which group profile fields are most related to students saving or joining a group? | 3 | Luciana | group_viewed (with the profile snapshot), group_saved, group_joined | Sustain
+
