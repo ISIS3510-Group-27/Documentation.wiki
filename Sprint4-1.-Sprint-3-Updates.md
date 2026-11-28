@@ -19,3 +19,14 @@ The original Events `LruCache` and offline snapshots were also kept. These impro
 <!-- IMAGE SLOT: Add one Android screenshot of offline Event Details or offline Profile Recommendations. Upload it in GitHub Wiki's editor and paste the GitHub-generated image link here. -->
 
 *Other teammates should add their own Sprint 3 fixes, if applicable.*
+
+## Camilo Castilla — Discover and image caching (Kotlin)
+
+| Improvement | Implementation | Verification |
+| --- | --- | --- |
+| Relational storage | Discover saves account-specific snapshots, organizations and categories in SQLite for offline use. | Kotlin PR #45 adds storage instrumentation. |
+| Local files | Discover writes a private JSON copy of the organization list per account using Android AtomicFile. | Kotlin PR #45 covers the file store in storage instrumentation. |
+| Nested coroutines | A coroutineScope starts organization search and category loading in parallel with async. | Kotlin PR #45 adds repository unit tests. |
+| Image caching | The shared Coil loader caches organization images in memory and on disk. | Kotlin PR #46 adds cache instrumentation. |
+
+[Discover corrections, Kotlin PR #45](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/pull/45) · [Image caching, Kotlin PR #46](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/pull/46)
