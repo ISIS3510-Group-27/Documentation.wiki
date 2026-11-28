@@ -38,4 +38,6 @@ From **Group details → Leader tools → Where your members come from**, admini
 
 **Verification.** Unit tests cover snapshot retention and account isolation, saved-to-live results, cache hits, offline behavior and reconnection. The app records screen load times and errors using the existing telemetry.
 
+**Manual test.** Coordinate the demo with Nicolás Salazar, who has group-admin access. Ask him to identify an approved group and confirm access for your own Uniandes account. In the Kotlin app, open **Group details → Leader tools → Where your members come from**. A group with recorded visits and joins will show the breakdown by entry point.
+
 **Code:** [Kotlin PR #47](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/pull/47).
