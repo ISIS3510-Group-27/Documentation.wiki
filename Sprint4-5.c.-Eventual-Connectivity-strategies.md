@@ -33,3 +33,26 @@ The saved copy is valid for less than 24 hours. No offline joins are queued. Thi
 When the phone is offline, the screen opens the most recent saved snapshot for the signed-in account and group and shows its age. Pull-to-refresh displays a snackbar explaining that the saved copy will update when connectivity returns. A first visit with no snapshot shows a Retry action. If an online refresh fails, an existing snapshot stays visible with an update status. When connectivity returns, the ViewModel automatically reloads the data. Repository and ViewModel tests cover offline fallback, an empty offline history and reconnection.
 
 [Kotlin PR #47](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/pull/47)
+
+## Nicolas Salazar: Where your members come from, and reconnection for the whole app (Flutter)
+
+**The new view**
+
+| Scenario | Behavior | Why |
+|---|---|---|
+| Offline, answer saved before | Opens the last answer from SQLite with "Saved … ago on this phone. New joins show up here once you are back online; it refreshes by itself." | The numbers cover 90 days and change slowly, so a few hours old is still useful to a leader. |
+| Pull-to-refresh while offline | A snackbar explains the copy updates when the connection is back; nothing fails. | No dead-end error for an action that can't work yet. |
+| Offline, first visit | Explains that the answer is worked out from what students do in the app, so the first look needs a connection, with Retry. | Says *why*, not a generic error. |
+| Online, request failed | Keeps the saved answer with "Saved … · could not update". | A failure doesn't erase what the leader already had. |
+| Connection returns | Reloads by itself. | The leader doesn't have to remember to refresh. |
+| Backend refuses (401/403, e.g. no longer an admin) | Clears the saved history for that account and stops showing it. | A saved copy must never outlive the permission to see it. |
+
+**Reconnection fix for the whole app** ([PR #30](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Flutter/pull/30)). Testing this view showed that after the app **started offline**, the "Can't reach SENECApp" banner stayed until a restart, even though the data was live again. There were three causes, each now fixed:
+
+1. Reloads fired the instant Android reported a network, a moment before requests got through. `ConnectionStatus` now waits until the backend answers (`GET /health`, retrying after 0.5, 1, 2, 4 and 8 s) before announcing the return.
+2. The profile, class schedule, interests and buildings are loaded at start-up, not by a screen, so nothing refreshed them. The home shell now refreshes them on reconnection and re-registers the phone for push notifications.
+3. The first request right after a return can still fail. If a screen still shows the saved copy 5 s later, the return is announced again (up to twice); each screen reloads only what it needs.
+
+Verified on the emulator: start in airplane mode → open the view (saved copy) → turn the network on → the view and every screen reload, and the banner clears. 4 new tests in `test/eventual_connectivity_test.dart`.
+
+Screenshots of each state: [wiki 4](https://github.com/ISIS3510-Group-27/Documentation/wiki/Sprint4-4.-New-views#nicolas-salazar--where-your-members-come-from-flutter).
