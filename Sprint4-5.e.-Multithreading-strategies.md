@@ -22,3 +22,9 @@ This pattern began in the Sprint 3 improvements and is **reused by the new Sprin
 [CompareGroupsViewModel](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Flutter/blob/feature/Jose/lib/features/compare_groups/compare_groups_view_model.dart) uses Dart Futures and `async`/`await`. `_fetch()` starts the local read alongside the network operation, prefers live results and uses a valid copy only under the supported failure/offline conditions. `load()` shares one in-flight Future, preventing duplicated requests even with synchronous listeners. Session generation and disposal guards discard late results; reconnection waits for a pending restore before refreshing when necessary.
 
 This is concurrent asynchronous I/O, **not new parallel CPU threads or Kotlin coroutines**. It reuses existing asynchronous SQLite infrastructure; this comparison introduces no isolate. The reconnect subscription is cancelled when the view is disposed.
+
+## Camilo Castilla — Concurrent join-source loading (Kotlin)
+
+On an online cache miss or refresh, the repository Flow starts the network call with async and reads local history in a second async task inside the same coroutine scope on Dispatchers.IO. It emits the saved snapshot first when one is available, then emits the network result. The ViewModel cancels the previous collection job when reloading. Tests cover saved-to-fresh delivery and reload on reconnection.
+
+[Kotlin PR #47](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/pull/47)
