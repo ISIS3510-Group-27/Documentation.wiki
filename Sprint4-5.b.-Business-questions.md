@@ -43,3 +43,11 @@ Live comparison opens details with `EntryPoint.recommendation` and the request I
 **Production check (November 27):** AWS `/api/v1/health/db` returned HTTP 200 with database status OK. BQ6 without authentication returned HTTP 401. No verified test account or administrator dashboard session was available, so authenticated production ingestion/dashboard validation remains pending. Controlled requests must not be reported as real memberships or adoption. The Kotlin dashboard totals above are not Flutter test measurements.
 
 **Controlled Android result:** native SQLite/offline/reconnect session passed; both captured detail and join requests used `recommendation` and the current fixture request ID. [Verification](https://raw.githubusercontent.com/wiki/ISIS3510-Group-27/Documentation/assets/sprint4/jose/flutter/verification.json). This proves frontend request construction, not production dashboard increments.
+
+## Camilo Castilla — Group-level BQ6 (Kotlin)
+
+**Where your members come from** lets an administrator of an approved group see which entry points brought students to that group before joining. The screen shows 90-day profile views, joins, share of joins and view-to-join rates by entry point. It also shows the campus rate for the corresponding entry point and increases since the previous eligible visit when both snapshots use the same reporting window.
+
+The group view uses the shared BQ6 data through the group join-sources endpoint. The numbers describe recorded activity in the selected group and period. The comparison with campus is descriptive.
+
+[New view](https://github.com/ISIS3510-Group-27/Documentation/wiki/Sprint4-4.-New-views#camilo-castilla--where-your-members-come-from-kotlin) · [Kotlin PR #47](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/pull/47)
