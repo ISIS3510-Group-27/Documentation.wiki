@@ -38,6 +38,11 @@ From **Group details → Leader tools → Where your members come from**, admini
 
 **Verification.** Unit tests cover snapshot retention and account isolation, saved-to-live results, cache hits, offline behavior and reconnection. The app records screen load times and errors using the existing telemetry.
 
-**Group administrator account to see and test new screen:** (`n.salazars@uniandes.edu.co`), (12345678)
+**Group administrator account to see and test new screen:** (`n.salazars@uniandes.edu.co`).
 
 **Code:** [Kotlin PR #47](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/pull/47).
+
+**Android emulator screenshots (demo data)**
+
+<img width="350" alt="Join-source insights overview on the Pixel 4a emulator" src="https://github.com/user-attachments/assets/38a50ae3-62bc-4780-b1da-bf9010f56978" />
+<img width="350" alt="Join sources by entry point with demo data" src="https://github.com/user-attachments/assets/c246c4da-4cd8-4243-a36c-66b5cdf9e808" />
