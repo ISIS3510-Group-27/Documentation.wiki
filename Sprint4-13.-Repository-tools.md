@@ -1,6 +1,6 @@
 # 13. Repository tools
 ## All issues closed
-<img width="1919" height="1017" alt="image" src="https://github.com/user-attachments/assets/d6b1657f-95fa-4f1b-9a60-c9a69d3308ee" />
+<img width="1000" height="5000" alt="image" src="https://github.com/user-attachments/assets/d6b1657f-95fa-4f1b-9a60-c9a69d3308ee" />
 
 
 ## Daniel Vergara — Sprint 4 (Kotlin)
@@ -20,7 +20,7 @@ All four PRs were merged into Kotlin `main` on **November 26, 2026**. This provi
 
 *Other teammates should add their Issue and PR links.*
 
-## Jose Fonseca — Flutter implementation history
+## Jose Fonseca & Nicolas Salazar — Flutter implementation history
 
 Work is on `feature/Jose`. [Flutter PR #24](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Flutter/pull/24) contains the comparison loading/state block; [PR #25](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Flutter/pull/25) contains the screen/navigation block. The offline snapshot block is commit `20ac47f` on `feature/Jose`; verify its merge status before the final hand-in. No review, issue assignment or physical-device validation is implied by a commit alone.
 
