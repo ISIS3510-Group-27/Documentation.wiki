@@ -45,3 +45,25 @@ ObjectBox stores a snapshot record and its ordered source records as linked enti
 **Why relational, and why keep history?** The history is what lets the view open offline and say "+3 joins since your visit" (comparing with the newest snapshot at least 6 hours old). Storing each entry point as its own row, rather than one JSON blob, makes the comparison a lookup per entry point and lets pruning a snapshot remove its rows in the same statement.
 
 **Code:** [`join_history_store.dart`](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Flutter/blob/main/lib/data/local/join_history_store.dart). Tests run the same checks against an in-memory store and the real SQLite store (through `sqflite_common_ffi`), including that the history survives closing the app.
+
+
+## Daniel Vargas: Group health in Hive, and my earlier storage (Flutter)
+
+| Storage | Used in | Reason |
+|---|---|---|
+| **Hive (key/value)** | **Group health — Sprint 4** | One saved answer per account and group, read and written whole by its key. |
+| SQLite (relational) | Change cover photo queue — Sprint 3 | A queue: rows are listed per account, ordered by date and deleted one by one after upload. |
+| Private JSON files | Profile tips and Create event suggestions — Sprint 3 | Whole API answers kept per account and key in the app's private folder. |
+| SharedPreferences | Outdoor mode and leave reminders — Sprint 2 | A few small settings. |
+
+**Hive for Group health (Sprint 4)**
+
+- **Box:** `group_health`, opened once and reused. If opening fails, it is tried again on the next read.
+- **Key:** `account|groupId`, with the email in lower case, so one leader never reads another account's copy on a shared phone.
+- **Value:** a JSON string with `saved_at` and the full backend answer. `saved_at` decides if the copy is fresh (30 minutes), usable offline (14 days) or deleted.
+- **Corrupt value:** if a stored value cannot be read, it is deleted and treated as no copy, so a bad entry never breaks the screen.
+- **Location:** the app support folder (`getApplicationSupportDirectory`), private to the app and removed on uninstall.
+
+**Why Hive and not SQLite?** The answer is always read and written whole by one key (account and group). There are no joins, filters or ordering, so a relational table adds nothing. A key/value box is simpler and faster for this. It was also the storage type I had not used yet: I already had SQLite, files and Preferences from Sprints 2 and 3.
+
+**Code:** [`health_store.dart`](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Flutter/blob/main/lib/data/local/health_store.dart). Tests use a real Hive box in a temporary folder: one copy per account and group (emails differing only in case share it, other accounts and groups don't), and removal.
