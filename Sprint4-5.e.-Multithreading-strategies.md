@@ -41,3 +41,19 @@ On an online cache miss or refresh, the repository Flow starts the network call 
 This is concurrent asynchronous I/O on Dart's event loop (network and disk wait at the same time), not a new isolate: neither step is CPU-heavy. The app's isolates for decoding large JSON (Sprint 3) still apply to every backend response, including this one.
 
 **Code:** [`join_sources_repository.dart`](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Flutter/blob/main/lib/data/repositories/join_sources_repository.dart), [`join_sources_view_model.dart`](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Flutter/blob/main/lib/features/join_sources/join_sources_view_model.dart). Tests check the order of answers (saved, then fresh), the memory hit with no request, and the offline fallback.
+
+## Daniel Vargas: Isolate and Future handlers for Group health (Flutter)
+
+| Component | Strategy | Why |
+|---|---|---|
+| `runIsolated()` in `lib/core/concurrency/` | **`Isolate.run`** on Android and iOS, chosen with a conditional export. On the web, where there are no isolates, the same function runs inline. | The screen code calls one function and works on every platform. |
+| Trend of the chart (`HealthTrend.of`) | The 3-week average, the peak and the change from last week are computed on a **short-lived background isolate**. I pass a static function and the list of weekly counts, not a closure. | A closure created inside the screen could capture the `State` and its `BuildContext`, which cannot be sent to another isolate. A static function plus its input sends only the numbers. |
+| `GroupHealthScreen._load()` | **Future with handlers**: `load(...).then(...)` runs the isolate and updates the screen. `.catchError(..., test: (e) => e is ApiException)` handles only backend errors. | Backend errors become a message with Retry. Any other error is not hidden, so a real bug still shows up. |
+| `GroupHealthRepository.load()` | `async`/`await` in order: memory, then the Hive copy, then the network. | Each step is only needed when the previous one had no valid answer, so they don't run at the same time on purpose. |
+| `mounted` checks | After every `await`, the screen checks that it is still open before calling `setState`. | A late answer never updates a screen the leader already closed. |
+
+**Honest note on the isolate.** For 8 weeks the computation is tiny, and starting an isolate costs about a millisecond, more than the work itself. I kept it because it keeps any chart calculation off the UI thread as the history grows, and because it shows a different isolate API from the one I used in Sprint 3 (`compute`).
+
+**Sprint 3 (still in place):** `compute` to resize and encode cover photos (`CoverCompressor`) and to decode saved insight files (`FileInsightStore`). The cover queue listens to the app's `reconnected` broadcast stream and publishes upload results on its own broadcast `StreamController`.
+
+**Code:** [`run_isolated_io.dart`](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Flutter/blob/main/lib/core/concurrency/run_isolated_io.dart), [`group_health_screen.dart`](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Flutter/blob/main/lib/features/group_health/group_health_screen.dart). Tests check the trend values (average, peak and last change). The screen tests replace the isolate with an inline function through a test hook (`GroupHealthScreen.computeTrend`).
