@@ -23,17 +23,7 @@
 | BQ6: recommendation vs. search joins | **New BQ, Type 3** | Daniel Vergara (Kotlin) | 4 |
 | Compare Recommended Groups | New Flutter view, account-scoped SQLite snapshot and read-only offline comparison | Jose Fonseca (Flutter) | 4 |
 | BQ6 comparison entry point | Type 3 frontend integration with existing view/join pipeline | Jose Fonseca (Flutter) | 4 |
-| [Where your members come from](Sprint4-4.-New-views#camilo-castilla--where-your-members-come-from-kotlin) | New admin view for BQ6 with offline snapshots, caching and automatic refresh | Camilo Castilla (Kotlin) | 4 |
-| [Event date parsing](Sprint4-3.-Micro-optimization-strategies#camilo-castilla--event-date-parsing-kotlin) | Micro-optimization of event filtering, search and itinerary generation | Camilo Castilla (Kotlin) | 4 |
+| [Where your members come from](https://github.com/ISIS3510-Group-27/Documentation/wiki/Sprint4-4.-New-views#camilo-castilla--where-your-members-come-from-kotlin) | New admin view for BQ6 with offline snapshots, caching and automatic refresh | Camilo Castilla (Kotlin) | 4 |
+| [Event date parsing](https://github.com/ISIS3510-Group-27/Documentation/wiki/Sprint4-3.-Micro-optimization-strategies#camilo-castilla--event-date-parsing-kotlin) | Micro-optimization of event filtering, search and itinerary generation | Camilo Castilla (Kotlin) | 4 |
 
 **Note:** The table retains the teammate entries from the original wiki draft. Other team members should add or confirm their own Sprint 4 contributions, including Flutter mirror features.
-
-## Camilo Castilla — Where your members come from (Kotlin)
-
-From **Group details → Leader tools → Where your members come from**, administrators of approved groups can see how students found their group before joining. The view shows 90-day profile views, joins and conversion, with a breakdown by entry point, campus conversion rates and increases since the previous eligible visit.
-
-**Implemented strategies.** A two-minute, eight-group memory cache serves fresh results without a request. When it expires, the repository starts the network request while reading the saved snapshot and shows the saved results first. ObjectBox stores account-scoped snapshots and their related source rows. Visits within six hours replace the most recent snapshot, and the app keeps up to 12 snapshots per account and group. The screen supports pull-to-refresh, opens offline when a copy exists and refreshes automatically when connectivity returns.
-
-**Verification.** Unit tests cover snapshot retention and account isolation, saved-to-live results, cache hits, offline behavior and reconnection. The app records screen load times and errors using the existing telemetry.
-
-**Code:** [Kotlin PR #47](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/pull/47).
