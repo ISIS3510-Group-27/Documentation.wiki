@@ -8,6 +8,9 @@
 | BQ2 — Recommended groups joined / BQ3 — Free-block suggestions | Type 2 | Nicolas Salazar (Flutter) | 2 | Measure whether recommendations and "Free right now" suggestions lead to joins and interaction |
 | BQ10 — Declining groups and re-engagement | Type 5 | Nicolas Salazar (Flutter) | 3 | Detect groups losing attendance and compare event reminders vs. group messages |
 | **BQ6 — Entry points and joins, per group** | **Type 3** | **Nicolas Salazar (Flutter + backend)** | **4** | Show each group's leaders which entry points bring them their joins |
+| BQ3 — Free-block interactions (leader view) | Type 2 | Daniel Vargas (Flutter + backend) | 2 | Show leaders when and where students with a free block interact with nearby events |
+| BQ4 — Profile fields and joins | Type 3 | Daniel Vargas (Flutter + backend) | 3 | Tell leaders which profile fields are linked to more saves and joins |
+| **BQ10 — Declining attendance, per group** | **Type 5** | **Daniel Vargas (Flutter + backend)** | **4** | Show each group's leaders whether their attendance is dropping and which re-engagement strategy brings members back |
 
 ## Daniel Vergara — BQ6 (new in Sprint 4)
 
@@ -69,3 +72,18 @@ The group view uses the shared BQ6 data through the group join-sources endpoint.
 **Example (local backend, seeded data, group AI & Machine Learning, 90 days):** 19 joins from 430 profile views. Recommendations brought 11 of the 19 joins (58%, view-to-join 7% vs. 8% campus), Explore 4 (2%, campus 2%) and search and filters 4 (5%, campus 3%). The seeded data is simulated, so this demonstrates the pipeline and the view, not real adoption.
 
 **Testing:** backend tests check that one group's counts don't include other groups' traffic, the empty answer, and admin-only access (133 backend tests pass); 12 Flutter tests cover the view, its storage and its offline behavior.
+
+## Daniel Vargas: BQ10 for one group (backend + Flutter)
+
+**Type 5 question:** *Which active student groups show a decline in participation (>30% over four consecutive weeks), and which re-engagement feature produces the higher return to attendance rate: event reminders or group messages?*
+
+**Contribution.** In Sprint 3 the BQ10 pipeline answered this campus-wide on the admin dashboard (decline detection, re-engagement jobs and `bq10_declining_groups()`, by Nicolas Salazar). I made it answerable **for one group**, for the people who can act on it, the group's leaders:
+
+1. **Backend** ([PR #15](https://github.com/ISIS3510-Group-27/SENECApp-Backend/pull/15)): new endpoint **`GET /api/v1/groups/{id}/insights/health`** (group admins only). It reuses `weekly_attendance()`, `is_declining()` and `case_summary()` from the re-engagement service and `bq10_declining_groups()` from the analytics pipeline. It returns the group's last 8 weeks of check-ins, the average before and after, the decline percentage, whether the group is declining, its re-engagement case when there is one, and the campus-wide return rate of each strategy.
+2. **Flutter** ([PR #28](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Flutter/pull/28)): the new view *Group health* ([wiki 4](https://github.com/ISIS3510-Group-27/Documentation/wiki/Sprint4-4.-New-views#daniel-vargas--group-health-flutter)).
+
+**Collection → processing → visualization:** students check in to events with QR and GPS → each check-in is stored as attendance → the backend counts attendance per week for the group and checks the decline rule (each of the last 4 weeks below the average of the 4 before, and more than 30% lower) → the leader sees the weekly chart, the status, the group's re-engagement case and which strategy works better on campus.
+
+**Example (local backend, demo attendance data I created for testing, group Tennis Uniandes):** weekly check-ins 8, 8, 8, 8, 3, 3, 2, 2. The average went from 8 to 2.5 per week, a 69% drop, so the view shows "Attendance is dropping". The data is made up for the test, so this demonstrates the pipeline and the view, not real adoption.
+
+**Testing:** 4 backend tests (decline detected, steady group, open re-engagement case, admin-only access) and 13 Flutter tests for the view, its Hive storage, its cache and its offline behavior. Tested on a physical Samsung Galaxy A51.
