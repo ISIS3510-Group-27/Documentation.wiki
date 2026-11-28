@@ -26,4 +26,3 @@
 | [Where your members come from](https://github.com/ISIS3510-Group-27/Documentation/wiki/Sprint4-4.-New-views#camilo-castilla--where-your-members-come-from-kotlin) | New admin view for BQ6 with offline snapshots, caching and automatic refresh | Camilo Castilla (Kotlin) | 4 |
 | [Event date parsing](https://github.com/ISIS3510-Group-27/Documentation/wiki/Sprint4-3.-Micro-optimization-strategies#camilo-castilla--event-date-parsing-kotlin) | Micro-optimization of event filtering, search and itinerary generation | Camilo Castilla (Kotlin) | 4 |
 
-**Note:** The table retains the teammate entries from the original wiki draft. Other team members should add or confirm their own Sprint 4 contributions, including Flutter mirror features.
