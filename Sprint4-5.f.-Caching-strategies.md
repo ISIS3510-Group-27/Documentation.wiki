@@ -24,3 +24,9 @@ The new comparison view uses `ComparedGroup()` and `OrganizationImage()` rather 
 - **Requests:** an in-flight Future deduplicates simultaneous loads; this is request coalescing, separate from persistent storage.
 
 Read-only offline comparison was chosen instead of queuing membership changes because joining needs current server confirmation and a live recommendation request ID.
+
+## Camilo Castilla — Join-source insights cache (Kotlin)
+
+An Android LruCache holds up to eight account-and-group entries. On an ordinary online open, an entry younger than two minutes is served without a network request. On a miss or expiry, the saved snapshot can appear immediately while the network refresh runs. A forced refresh bypasses the memory cache. A repository unit test verifies that a memory hit makes no second request.
+
+[Kotlin PR #47](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/pull/47)
