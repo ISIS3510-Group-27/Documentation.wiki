@@ -267,3 +267,39 @@ These are median **elapsed filtering durations**, with nine batch observations p
 The source optimization and harness are currently local working-tree changes on `feature/Jose`, awaiting the student's code review/commit. Do not describe them as merged. Exact BEFORE/AFTER source snapshots, hashes and metrics are archived below to make the result independently reviewable.
 
 **Evidence:** [full results/ranges](https://raw.githubusercontent.com/wiki/ISIS3510-Group-27/Documentation/assets/sprint4/jose/flutter/profiling/RESULTS.md), [manifest](https://raw.githubusercontent.com/wiki/ISIS3510-Group-27/Documentation/assets/sprint4/jose/flutter/profiling/manifest.json), [BEFORE source](https://raw.githubusercontent.com/wiki/ISIS3510-Group-27/Documentation/assets/sprint4/jose/flutter/profiling/before/event_filters.dart.txt), [AFTER source](https://raw.githubusercontent.com/wiki/ISIS3510-Group-27/Documentation/assets/sprint4/jose/flutter/profiling/after/event_filters.dart.txt). Raw VM traces: [BEFORE run 1](https://raw.githubusercontent.com/wiki/ISIS3510-Group-27/Documentation/assets/sprint4/jose/flutter/raw-profiling/before/run-1/timeline.json.gz), [AFTER run 1](https://raw.githubusercontent.com/wiki/ISIS3510-Group-27/Documentation/assets/sprint4/jose/flutter/raw-profiling/after/run-1/timeline.json.gz). All six captures, metrics and harness sources are in the same asset directory.
+
+## Daniel Vargas
+
+### How it was measured
+
+| | |
+|---|---|
+| **Tool** | Flutter DevTools, Performance view with *Enhance Tracing → Track widget builds*, and a timeline event around the cover compression (`Timeline.timeSync('CoverCompressor.shrink')`) |
+| **Build** | `flutter run --profile` on a physical Samsung Galaxy A51 |
+| **Data** | Local backend, group *Tennis Uniandes* (I am an admin) |
+| **Status** | Only the BEFORE was measured. The optimizations are written and tested locally, but they did not make it into the delivered repository, so there is no AFTER in this sprint |
+
+### MO1. Leader tools rebuild every time the cover queue changes
+
+**Problem.** `_LeaderTools` in `rso_detail_screen.dart` called `context.watch<CoverOutbox>()` in its build to show the notice "A new cover photo is waiting for a connection." The cover queue notifies when a photo is queued and again when it is uploaded, so every notification rebuilt the whole leader tools block (all buttons), even though only that notice can change.
+
+**Before.** Opening *Tennis Uniandes* and changing the cover 3 times: **14 builds of `_LeaderTools`**. The first four builds took 16.28 ms, 2.03 ms, TODO ms and 3.17 ms on the UI thread. The first one is the slowest because it builds the whole block from scratch, and the rest repeat work for a notice that did not change.
+
+<img width="900" height="469" alt="LeaderTools builds before" src="https://github.com/user-attachments/assets/2f1dde9d-a63b-4f6a-be08-b3374356df2b" />
+
+
+**Planned change (not delivered).** Move the notice into its own small widget that uses `context.select<CoverOutbox, bool>((outbox) => outbox.hasPending(groupId))`, so only the notice rebuilds, and only when this group's pending state changes.
+
+### MO2. Cover compression re-encodes photos that are already small
+
+**Problem.** `CoverCompressor.shrink` always decodes the full image and encodes it again as JPEG, even when it is already a JPEG under the 1280 px limit.
+
+**Before.** Three cover changes with the same phone screenshot: `CoverCompressor.shrink` took **325.86 ms, 328.11 ms and 323.01 ms** (median **325.86 ms**) on a background isolate (DartWorker), so the UI thread stayed free.
+
+<img width="900" height="451" alt="CoverCompressor.shrink before" src="https://github.com/user-attachments/assets/02be05f5-8219-4c53-b6be-9f964dd1a0a9" />
+
+**Planned change (not delivered).** Read only the image header first. If the file is a JPEG of 1280 px or less, return it as it is, with no decode and no encode. PNG files and larger photos keep the current path. This would not change the screenshot case above (PNG, 1080×2400), so the AFTER has to be measured with a small JPEG.
+
+### Conclusion
+
+Measuring first showed me where the real cost was. The compression takes about 326 ms every time, but it already runs on a background isolate, so the user never sees it as a frozen screen. The rebuilds are cheaper one by one, but they happen on the UI thread and add up every time the cover queue changes. I wrote both changes and tested them, but they were ready after the team froze the repository for the delivery, so they are not part of this sprint. With more time, I would measure the AFTER on the same device and with the same steps, and I would start with MO1, because it affects the UI thread directly.
