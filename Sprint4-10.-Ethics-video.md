@@ -4,4 +4,4 @@
 |---|---|---|
 | Ethics video (all team members participate) | Whole team | Add the final team video link |
 
-**Video:**
+**Video:** https://youtu.be/k5Jtm8YynDI?si=ivTqLqjmwHZyAvAm
