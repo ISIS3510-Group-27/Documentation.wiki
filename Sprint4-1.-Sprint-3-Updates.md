@@ -15,7 +15,7 @@ The original Events `LruCache` and offline snapshots were also kept. These impro
 **Testing:** debug build and 229 unit tests passed when these changes were implemented. Instrumented storage tests were compiled then and verified on a physical device in later tests.
 
 
-## Camilo Castilla — Discover and image caching (Kotlin)
+## Camilo Castilla - Discover and image caching (Kotlin)
 
 | Improvement | Implementation | Verification |
 | --- | --- | --- |
@@ -24,4 +24,7 @@ The original Events `LruCache` and offline snapshots were also kept. These impro
 | Nested coroutines | A coroutineScope starts organization search and category loading in parallel with async. | Kotlin PR #45 adds repository unit tests. |
 | Image caching | The shared Coil loader caches organization images in memory and on disk. | Kotlin PR #46 adds cache instrumentation. |
 
-[Discover corrections, Kotlin PR #45](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/pull/45) · [Image caching, Kotlin PR #46](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/pull/46)
+
+## Nicolas Salazar - Fixed image cache library from previous sprint. 
+I reviewed the cache after the oral exam, and fixed the issue where images where not being cached when in airplane mode. 
+
