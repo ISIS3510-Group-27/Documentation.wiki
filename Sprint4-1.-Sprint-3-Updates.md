@@ -14,11 +14,6 @@ The original Events `LruCache` and offline snapshots were also kept. These impro
 
 **Testing:** debug build and 229 unit tests passed when these changes were implemented. Instrumented storage tests were compiled then and verified on a physical device in later tests.
 
-> **Optional screenshot to add:** Offline Events or Profile recommendations on Xiaomi.
-
-<!-- IMAGE SLOT: Add one Android screenshot of offline Event Details or offline Profile Recommendations. Upload it in GitHub Wiki's editor and paste the GitHub-generated image link here. -->
-
-*Other teammates should add their own Sprint 3 fixes, if applicable.*
 
 ## Camilo Castilla — Discover and image caching (Kotlin)
 
