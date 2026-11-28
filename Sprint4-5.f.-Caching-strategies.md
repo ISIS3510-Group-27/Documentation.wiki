@@ -30,3 +30,19 @@ Read-only offline comparison was chosen instead of queuing membership changes be
 An Android LruCache holds up to eight account-and-group entries. On an ordinary online open, an entry younger than two minutes is served without a network request. On a miss or expiry, the saved snapshot can appear immediately while the network refresh runs. A forced refresh bypasses the memory cache. A repository unit test verifies that a memory hit makes no second request.
 
 [Kotlin PR #47](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/pull/47)
+
+## Nicolas Salazar: Stale-while-revalidate for join sources, and covers at drawn size (Flutter)
+
+**1. Join sources: stale-while-revalidate in three layers**
+
+| Layer | What | Rule |
+|---|---|---|
+| Memory | `LruCache<int, JoinSourcesView>` (the LRU written for Sprint 3, on a `LinkedHashMap`) | **8** groups, **2-minute** expiration. A reopen within 2 minutes is answered with **no request**. Cleared when the account changes. |
+| Phone | The SQLite history (5.d) | After the memory entry expires, the saved answer is shown **at once** while the request runs. |
+| Backend | `GET /groups/{id}/insights/join-sources` | The fresh answer replaces the saved one on screen and in both layers above. Pull-to-refresh skips the memory layer. |
+
+*Why these values:* leaders go back and forth between the group page and this view, so 2 minutes avoids repeating the same request within one visit, while the 90-day numbers still update soon enough. Eight entries cover every group a leader runs. Showing the stale answer while revalidating removes the loading spinner without hiding fresh data.
+
+**2. Cover photos decoded at the size they are drawn** (Sprint 4 micro-optimization, [wiki 3](https://github.com/ISIS3510-Group-27/Documentation/wiki/Sprint4-3.-Micro-optimization-strategies#nicolas-salazar--covers-events-rebuilds-and-filtering-flutter)). `OrgImage` passes `memCacheWidth` / `cacheWidth` (the drawn width in physical pixels, rounded up to 64 px) to `CachedNetworkImage` and `Image.asset`. The image cache keeps small bitmaps instead of full 900×600 ones: **32.2 MB → 10.1 MB** after scrolling Discover, with one more image cached. The disk cache (`CoverCache`: 30 days, 200 files, Sprint 3) is unchanged.
+
+**Code:** [`join_sources_repository.dart`](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Flutter/blob/main/lib/data/repositories/join_sources_repository.dart), [`lru_cache.dart`](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Flutter/blob/main/lib/core/cache/lru_cache.dart), [`org_image.dart`](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Flutter/blob/main/lib/core/widgets/org_image.dart). A repository test verifies that a reopen within 2 minutes makes no second request.
