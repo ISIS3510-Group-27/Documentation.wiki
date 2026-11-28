@@ -42,3 +42,13 @@ The temporary emulator/SDK/system image and isolated build/cache were removed af
 | Sprint 3 organization image caching | [Kotlin PR #46](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/pull/46) |
 | Sprint 4 group join-source insights | [Kotlin PR #47](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/pull/47) |
 | Sprint 4 event date parsing optimization | [Commit 926ce88](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/commit/926ce8890334d2542c646d804d9df97068948433) · [Benchmark results](https://github.com/ISIS3510-Group-27/Documentation/wiki/Sprint4-3.-Micro-optimization-strategies#camilo-castilla--event-date-parsing-kotlin) |
+
+
+## Daniel Vargas — Sprint 4 (Flutter + backend)
+
+| Task | PR | Commit |
+|---|---|---|
+| BQ10 group health endpoint | [Backend #15](https://github.com/ISIS3510-Group-27/SENECApp-Backend/pull/15) | `feat: add BQ10 group health endpoint for group leaders` |
+| Group health view (Hive, isolate, cache, offline) | [Flutter #28](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Flutter/pull/28) | `feat: add group health view for leaders with BQ10 trend, Hive copy and isolate` |
+
+Both PRs were opened from my branch `feature/Daniel`, as the course asks, and merged into `main` before the delivery. Before opening the Flutter PR I brought the latest `main` into my branch and resolved the conflicts with Nicolas's join sources and Jose's comparison work, keeping both. **Repo practices:** one branch per member, descriptive conventional commits (`feat:`), separate backend and Flutter PRs, and tests in the same PR as the code (4 backend tests, 13 Flutter tests).
