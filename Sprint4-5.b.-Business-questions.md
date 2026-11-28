@@ -5,6 +5,9 @@
 | BQ12 — Search filters | Type 2 | Daniel Vergara (Kotlin) | 2 | Find which filters students use before opening/joining groups |
 | BQ1 — Errors and crashes | Type 1 | Daniel Vergara (Kotlin) | 3 | Locate app screens with more failures |
 | **BQ6 — Entry points and joins** | **Type 3** | **Daniel Vergara (Kotlin)** | **4** | Compare joins from personalized recommendations vs. search |
+| BQ2 — Recommended groups joined / BQ3 — Free-block suggestions | Type 2 | Nicolas Salazar (Flutter) | 2 | Measure whether recommendations and "Free right now" suggestions lead to joins and interaction |
+| BQ10 — Declining groups and re-engagement | Type 5 | Nicolas Salazar (Flutter) | 3 | Detect groups losing attendance and compare event reminders vs. group messages |
+| **BQ6 — Entry points and joins, per group** | **Type 3** | **Nicolas Salazar (Flutter + backend)** | **4** | Show each group's leaders which entry points bring them their joins |
 
 ## Daniel Vergara — BQ6 (new in Sprint 4)
 
@@ -51,3 +54,18 @@ Live comparison opens details with `EntryPoint.recommendation` and the request I
 The group view uses the shared BQ6 data through the group join-sources endpoint. The numbers describe recorded activity in the selected group and period. The comparison with campus is descriptive.
 
 [New view](https://github.com/ISIS3510-Group-27/Documentation/wiki/Sprint4-4.-New-views#camilo-castilla--where-your-members-come-from-kotlin) · [Kotlin PR #47](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/pull/47)
+
+## Nicolas Salazar: BQ6 for one group (backend + Flutter)
+
+**Type 3 question:** *Which entry point produces more joins: personalized recommendations, or search and filters?*
+
+**Contribution.** Until Sprint 4 the answer existed only campus-wide on the admin dashboard. I made it answerable **for one group**, and put it in front of the people who can act on it, the group's leaders:
+
+1. **Backend** ([PR #14](https://github.com/ISIS3510-Group-27/SENECApp-Backend/pull/14)): `entry_point_counts()` in `app/analytics/questions.py` is the BQ6 SQL extracted into one function with an optional `group_id` filter. The dashboard's `bq6_entry_points()` and the new leader endpoint **`GET /api/v1/groups/{id}/insights/join-sources`** (group admins only, 7–365 days, default 90) both use it, so they always count the same way. The endpoint returns views, joins, view-to-join rate and share of joins per entry point, the campus rate for the same entry point, and a one-sentence answer for the leader. This is the endpoint the Kotlin mirror view also uses.
+2. **Flutter** ([PR #23](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Flutter/pull/23)): the new view *Where your members come from* ([wiki 4](https://github.com/ISIS3510-Group-27/Documentation/wiki/Sprint4-4.-New-views#nicolas-salazar--where-your-members-come-from-flutter)).
+
+**Collection → processing → visualization:** opening a group page sends its `entry_point` (and `rec_request_id` from a recommendation) → the backend records `group_viewed`, and a confirmed join records `group_joined` with the same entry point → `entry_point_counts()` groups them by entry point, filtered to the group → the leader's view shows them next to the campus rate.
+
+**Example (local backend, seeded data, group AI & Machine Learning, 90 days):** 19 joins from 430 profile views. Recommendations brought 11 of the 19 joins (58%, view-to-join 7% vs. 8% campus), Explore 4 (2%, campus 2%) and search and filters 4 (5%, campus 3%). The seeded data is simulated, so this demonstrates the pipeline and the view, not real adoption.
+
+**Testing:** backend tests check that one group's counts don't include other groups' traffic, the empty answer, and admin-only access (133 backend tests pass); 12 Flutter tests cover the view, its storage and its offline behavior.
