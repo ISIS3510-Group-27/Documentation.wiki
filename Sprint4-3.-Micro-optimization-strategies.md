@@ -49,3 +49,45 @@ These are median **elapsed filtering durations**, with nine batch observations p
 The source optimization and harness are currently local working-tree changes on `feature/Jose`, awaiting the student's code review/commit. Do not describe them as merged. Exact BEFORE/AFTER source snapshots, hashes and metrics are archived below to make the result independently reviewable.
 
 **Evidence:** [full results/ranges](https://raw.githubusercontent.com/wiki/ISIS3510-Group-27/Documentation/assets/sprint4/jose/flutter/profiling/RESULTS.md), [manifest](https://raw.githubusercontent.com/wiki/ISIS3510-Group-27/Documentation/assets/sprint4/jose/flutter/profiling/manifest.json), [BEFORE source](https://raw.githubusercontent.com/wiki/ISIS3510-Group-27/Documentation/assets/sprint4/jose/flutter/profiling/before/event_filters.dart.txt), [AFTER source](https://raw.githubusercontent.com/wiki/ISIS3510-Group-27/Documentation/assets/sprint4/jose/flutter/profiling/after/event_filters.dart.txt). Raw VM traces: [BEFORE run 1](https://raw.githubusercontent.com/wiki/ISIS3510-Group-27/Documentation/assets/sprint4/jose/flutter/raw-profiling/before/run-1/timeline.json.gz), [AFTER run 1](https://raw.githubusercontent.com/wiki/ISIS3510-Group-27/Documentation/assets/sprint4/jose/flutter/raw-profiling/after/run-1/timeline.json.gz). All six captures, metrics and harness sources are in the same asset directory.
+
+## Camilo Castilla — Event date parsing (Kotlin)
+
+**Problem.** Event filtering and itinerary generation repeatedly parsed ISO timestamps during sorting. An empty search also built a lowercase search string for every candidate.
+
+**Change.** Parse each candidate’s timestamps once, sort using the computed dates, and reuse them for the itinerary. Build search text only for queries with terms. Event ID still breaks sort ties.
+
+**Profiling.** Both versions used Daniel Vergara’s fixture of 160 fixed events on the same physical Android 16 device (model 25078RA3EL). Each of three paired rounds ran each version in a fresh Android Runtime process, with 50 warm-up calls and 40 timed calls per operation. That yielded 120 samples per operation and version, or 720 total. The harness measured elapsed time and CPU time on the benchmark thread.
+
+| Operation | Median elapsed before → after | Elapsed p95 before → after | Median thread CPU before → after | Median elapsed reduction |
+| --- | ---: | ---: | ---: | ---: |
+| Filter all events | 30.78 → 2.06 ms | 32.74 → 3.97 ms | 27.75 → 2.04 ms | **93.3%** |
+| Search Robotics | 8.42 → 1.19 ms | 8.93 → 3.22 ms | 7.54 → 1.17 ms | **85.9%** |
+| Build itinerary | 37.03 → 4.23 ms | 39.67 → 6.44 ms | 33.87 → 4.07 ms | **88.6%** |
+
+```mermaid
+xychart-beta
+    title "Median elapsed time"
+    x-axis ["All events", "Search Robotics", "Itinerary"]
+    y-axis "Milliseconds" 0 --> 40
+    bar [30.78, 8.42, 37.03]
+    bar [2.06, 1.19, 4.23]
+```
+
+Elapsed time per call. For each operation, the first bar is before the change and the second is after.
+
+```mermaid
+xychart-beta
+    title "Median benchmark-thread CPU time"
+    x-axis ["All events", "Search Robotics", "Itinerary"]
+    y-axis "Milliseconds" 0 --> 40
+    bar [27.75, 7.54, 33.87]
+    bar [2.04, 1.17, 4.07]
+```
+
+CPU time per call. For each operation, the first bar is before the change and the second is after.
+
+**Verification.** Both versions returned the same ordered results: 160 events, 40 Robotics results, and 80 itinerary entries. All nine Event Planning unit tests passed, including the regression test for equivalent timestamps and invalid dates.
+
+**Scope.** These timings cover standalone filtering and itinerary calculations. Daniel Vergara’s separate section above reports frame timing and memory for list rendering.
+
+**Code.** [Baseline feff712](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/blob/feff712/app/src/main/java/com/senecapp/data/EventPlanning.kt) · [Optimization 926ce88](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/commit/926ce8890334d2542c646d804d9df97068948433).
