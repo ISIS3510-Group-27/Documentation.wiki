@@ -24,6 +24,16 @@ The original Events `LruCache` and offline snapshots were also kept. These impro
 | Nested coroutines | A coroutineScope starts organization search and category loading in parallel with async. | Kotlin PR #45 adds repository unit tests. |
 | Image caching | The shared Coil loader caches organization images in memory and on disk. | Kotlin PR #46 adds cache instrumentation. |
 
+## Luciana Bacci 
+
+Feedback | Fix
+-- | --
+Saving a group offline showed the technical exception text | The change is rolled back and the user sees "You are offline. Connect to save this group." (OrganizationsViewModel.toggleSave)
+Group detail opened from My RSOs showed nothing offline | If the detail cannot load, the screen shows a read-only copy of the group from the SQLite rsos table, with a notice and Retry (GroupDetailsScreen)
+Threading was not explained clearly | Profile tips code labels the three patterns: coroutine with explicit dispatcher, nested coroutines on IO, and Main → IO → Main in the ViewModel
+Caching needed deeper explanation and a library | LruCache with sizeOf, entryRemoved and expiration, plus Coil (memory + disk) for the group cover
+
+
 
 ## Nicolas Salazar (Flutter) - Fixed image cache library from previous sprint. 
 I reviewed the cache after the oral exam, and fixed the issue where images where not being cached when in airplane mode. 
