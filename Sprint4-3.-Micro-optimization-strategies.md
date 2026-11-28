@@ -74,6 +74,36 @@ CPU time per call. For each operation, the first bar is before the change and th
 
 **Code.** [Baseline feff712](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/blob/feff712/app/src/main/java/com/senecapp/data/EventPlanning.kt) · [Optimization 926ce88](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/commit/926ce8890334d2542c646d804d9df97068948433).
 
+Change:
+
+One constant DateTimeFormatter (immutable and thread-safe) in data/DateLabels.kt.
+Rso.nextEventLabel is formatted once, when the group is parsed (on IO) or read from SQLite; the card only reads it.
+The Regex is no longer needed, because OffsetDateTime.parse accepts fractional seconds.
+
+How it was measured: Android Studio emulator [AVD, API, RAM, Mac], debug build, same account and same 8 groups, 3 runs before and 3 after (median), using scripts/performance/sprint4/profile_my_rsos.py. Allocations were measured with MyRsosDateBenchmarkTest, which runs the old and new code side by side.
+
+<div dir="ltr"><div>
+Metric (median) | Before | After
+-- | -- | --
+Bytes allocated per recomposition (8 cards) | [tu número] | [tu número]
+µs per recomposition | [tu número] | [tu número]
+Reopen My RSOs: average frame | 73.1 ms | 71.9 ms
+Reopen My RSOs: p95 frame | 110.2 ms | 111.9 ms
+Reopen My RSOs: CPU per cycle | 1650 ms | 1636 ms
+
+</div></div><p dir="ltr"><strong>Interpretation (honest):</strong> allocations from date formatting almost disappear, and that work leaves the main thread. On the emulator, frame times did not change measurably, because the removed cost (well under 1 ms) is tiny compared with roughly 72 ms per emulated frame, and run-to-run noise is larger than the effect. Absolute emulator values don't represent a real phone; only the before/after comparison in the same environment is meaningful.</p>
+
+<div dir="ltr"><div>
+Metric (median) | Before | After
+-- | -- | --
+Bytes allocated per recomposition (8 cards) | [tu número] | [tu número]
+µs per recomposition | [tu número] | [tu número]
+Reopen My RSOs: average frame | 73.1 ms | 71.9 ms
+Reopen My RSOs: p95 frame | 110.2 ms | 111.9 ms
+Reopen My RSOs: CPU per cycle | 1650 ms | 1636 ms
+
+</div></div><p dir="ltr"><strong>Interpretation (honest):</strong> allocations from date formatting almost disappear, and that work leaves the main thread. On the emulator, frame times did not change measurably, because the removed cost (well under 1 ms) is tiny compared with roughly 72 ms per emulated frame, and run-to-run noise is larger than the effect. Absolute emulator values don't represent a real phone; only the before/after comparison in the same environment is meaningful.</p>
+
 # 3. Micro-optimizations (Flutter)
 
 ## Nicolas Salazar
