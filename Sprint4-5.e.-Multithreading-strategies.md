@@ -28,3 +28,16 @@ This is concurrent asynchronous I/O, **not new parallel CPU threads or Kotlin co
 On an online cache miss or refresh, the repository Flow starts the network call with async and reads local history in a second async task inside the same coroutine scope on Dispatchers.IO. It emits the saved snapshot first when one is available, then emits the network result. The ViewModel cancels the previous collection job when reloading. Tests cover saved-to-fresh delivery and reload on reconnection.
 
 [Kotlin PR #47](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/pull/47)
+
+## Nicolas Salazar - Stream with concurrent I/O for join sources (Flutter)
+
+| Component | Strategy | Why |
+|---|---|---|
+| `JoinSourcesRepository.watch()` | An **`async*` generator returning a `Stream`**. It starts the network request **first**, then reads the SQLite history while the request is in flight, and `yield`s up to two answers: the saved one at once, then the fresh one. | The screen never waits for the network to show something, and the database read costs no extra time because it overlaps the request. A Future can answer only once; this needs two answers. |
+| Request error handling | The request's Future gets an error handler attached immediately (`unawaited(fetching.then((_) {}, onError: …))`), and the real error is still caught where it is awaited. | Otherwise a request failing while SQLite is still being read would be reported as an unhandled error. |
+| `JoinSourcesViewModel` | Listens with a `StreamSubscription`; a new load **cancels** the previous subscription, and the screen's `dispose` cancels both it and the reconnection subscription. A superseded load's caller (pull-to-refresh) is released. | No stale answer can overwrite a newer one, and nothing keeps running after the screen closes. |
+| Reconnection | Listens to the app's `ConnectionStatus.reconnected` **broadcast stream**. | Reloads by itself when the connection returns. |
+
+This is concurrent asynchronous I/O on Dart's event loop (network and disk wait at the same time), not a new isolate: neither step is CPU-heavy. The app's isolates for decoding large JSON (Sprint 3) still apply to every backend response, including this one.
+
+**Code:** [`join_sources_repository.dart`](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Flutter/blob/main/lib/data/repositories/join_sources_repository.dart), [`join_sources_view_model.dart`](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Flutter/blob/main/lib/features/join_sources/join_sources_view_model.dart). Tests check the order of answers (saved, then fresh), the memory hit with no request, and the offline fallback.
