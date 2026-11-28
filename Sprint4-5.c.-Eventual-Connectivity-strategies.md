@@ -56,3 +56,28 @@ When the phone is offline, the screen opens the most recent saved snapshot for t
 Verified on the emulator: start in airplane mode → open the view (saved copy) → turn the network on → the view and every screen reload, and the banner clears. 4 new tests in `test/eventual_connectivity_test.dart`.
 
 Screenshots of each state: [wiki 4](https://github.com/ISIS3510-Group-27/Documentation/wiki/Sprint4-4.-New-views#nicolas-salazar--where-your-members-come-from-flutter).
+
+## Daniel Vargas: Group health and leader tools (Flutter)
+
+**The new view (Group health, Sprint 4)**
+
+| Scenario | Behavior | Why |
+|---|---|---|
+| Online, opened in the last 30 minutes | Shows the copy kept in memory (2 min) or in Hive without calling the backend, with "Saved … ago". | Attendance is counted per week, so a copy that is a few minutes old says the same thing and saves a request. |
+| Online, no recent copy | Asks the backend, then keeps the answer in memory and in Hive for this account and group. | The next visit opens instantly, also offline. |
+| Offline, answer saved in the last 14 days | Opens the saved copy with "Saved … ago. Pull down to refresh when you're online." | The leader can still see the trend, and the note makes clear the numbers may be old. |
+| Offline, first visit | Explains that attendance trends come from check-ins on the server, so they need a connection the first time, with Retry. | Says why, not a generic error. |
+| Saved copy older than 14 days | It is deleted and treated as no copy. | A trend from weeks ago could lead to a wrong decision. |
+| Pull to refresh | Always goes to the network. If it fails because there is no connection or the server is down (5xx), the saved copy stays on screen. | The leader decides when to get fresh numbers, and a failure doesn't erase what they had. |
+| Backend refuses (401/403, e.g. no longer an admin) | Shows the error, never the saved copy. | A saved copy must not hide that the leader lost access. |
+| Account change | Memory is cleared and each account has its own Hive copy. A load that started with the previous account is discarded (guard added by Jose Fonseca). | One leader never sees another account's data. |
+| Connection returns | Does not reload by itself. The leader refreshes with pull to refresh. | Known limitation. It could listen to the app's reconnection event like *Where your members come from*. |
+
+**Sprint 3 features (still in place)**
+
+| Feature | Strategy |
+|---|---|
+| Profile tips and Create event suggestions | Cache, falling back to network: memory and JSON files, with "Saved … ago" when the copy is shown. |
+| Change cover photo | Queue in SQLite: offline the photo is saved on the phone with "A new cover photo is waiting for a connection" and it uploads by itself when the connection returns. |
+
+[Repository](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Flutter/blob/main/lib/data/repositories/group_health_repository.dart) · [Flutter PR #28](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Flutter/pull/28)
