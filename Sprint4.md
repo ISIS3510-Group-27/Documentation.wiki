@@ -1,4 +1,4 @@
-# Sprint 4 — Index
+# Sprint 4 Index
 
 1. [Updates from Sprint 3](Sprint4-1.-Sprint-3-Updates)
 2. [Value proposition](Sprint4-2.-Value-proposition)
