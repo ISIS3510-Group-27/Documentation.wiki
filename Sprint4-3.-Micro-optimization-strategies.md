@@ -30,25 +30,7 @@
 > **Screenshot AFTER to add:** The equivalent profiling view after LazyColumn.
 <img width="1522" height="522" alt="events-after-frametimeline" src="https://github.com/user-attachments/assets/8f76b271-793f-46be-acbf-ff1a8e941074" />
 
-## Jose Fonseca — Event date filtering (Flutter)
 
-**Problem:** date bounds were rebuilt for each event, even when Any date was selected. **Change:** compute bounds once per filtering call, and return an independent list copy for an empty search with Any date. Preserve cancellations, order, end-exclusive date limits and fresh bounds when the date changes. The existing normalized-text Expando cache and list/image optimizations belong to earlier teammate work, not this contribution.
-
-**Measured November 27:** Android ARM emulator, API 30, two virtual cores, 1,536 MiB RAM, SwiftShader, America/Bogota; Flutter 3.47.4 profile/AOT. Three BEFORE and three AFTER sessions, three rounds and 5,000 calls per case, with fixed synthetic inputs of 50 and 160 events. All six sessions returned identical ordered IDs and checksums.
-
-| Events | Case | Before µs/call | After µs/call | Median reduction |
-|---:|---|---:|---:|---:|
-| 160 | all | 36.42 | 0.40 | 98.90% |
-| 160 | search | 105.17 | 66.29 | 36.97% |
-| 160 | search_week | 66.70 | 20.95 | 68.59% |
-| 160 | today | 48.43 | 5.32 | 89.01% |
-| 160 | week | 104.78 | 62.33 | 40.51% |
-
-These are median **elapsed filtering durations**, with nine batch observations per variant, not full-screen load times, frame times, CPU utilization, battery or carbon savings. Emulator/host scheduling and allocation/GC affect timings. A physical-phone repeat is still required by the course. The raw VM timeline buffer is bounded, so the longer BEFORE captures may omit earliest spans; all timing batches are separately preserved.
-
-The source optimization and harness are currently local working-tree changes on `feature/Jose`, awaiting the student's code review/commit. Do not describe them as merged. Exact BEFORE/AFTER source snapshots, hashes and metrics are archived below to make the result independently reviewable.
-
-**Evidence:** [full results/ranges](https://raw.githubusercontent.com/wiki/ISIS3510-Group-27/Documentation/assets/sprint4/jose/flutter/profiling/RESULTS.md), [manifest](https://raw.githubusercontent.com/wiki/ISIS3510-Group-27/Documentation/assets/sprint4/jose/flutter/profiling/manifest.json), [BEFORE source](https://raw.githubusercontent.com/wiki/ISIS3510-Group-27/Documentation/assets/sprint4/jose/flutter/profiling/before/event_filters.dart.txt), [AFTER source](https://raw.githubusercontent.com/wiki/ISIS3510-Group-27/Documentation/assets/sprint4/jose/flutter/profiling/after/event_filters.dart.txt). Raw VM traces: [BEFORE run 1](https://raw.githubusercontent.com/wiki/ISIS3510-Group-27/Documentation/assets/sprint4/jose/flutter/raw-profiling/before/run-1/timeline.json.gz), [AFTER run 1](https://raw.githubusercontent.com/wiki/ISIS3510-Group-27/Documentation/assets/sprint4/jose/flutter/raw-profiling/after/run-1/timeline.json.gz). All six captures, metrics and harness sources are in the same asset directory.
 
 ## Camilo Castilla — Event date parsing (Kotlin)
 
@@ -91,3 +73,197 @@ CPU time per call. For each operation, the first bar is before the change and th
 **Scope.** These timings cover standalone filtering and itinerary calculations. Daniel Vergara’s separate section above reports frame timing and memory for list rendering.
 
 **Code.** [Baseline feff712](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/blob/feff712/app/src/main/java/com/senecapp/data/EventPlanning.kt) · [Optimization 926ce88](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/commit/926ce8890334d2542c646d804d9df97068948433).
+
+# 3. Micro-optimizations (Flutter)
+
+## Nicolas Salazar
+
+## How it was measured
+
+| | |
+|---|---|
+| **Tool** | Flutter's timeline (the same data DevTools' Performance view shows), recorded with `integration_test` + `flutter_driver` (`binding.traceAction`), plus the image cache's own counters and `debugProfileBuildsEnabled` (DevTools *Track widget builds*) |
+| **Build** | `flutter drive --profile --no-dds` (profile mode: AOT-compiled like release, with the timeline on). Flutter 3.41.9 |
+| **Device** | Pixel 8 emulator (Android, x86_64) |
+| **Data** | Local backend with the seeded simulation (24 groups, 48 upcoming events), dev sign-in as the demo student |
+| **Before / after** | *Before* = `main` (`45e9834`); *after* = `feature/Nicolas`. **The same script** (`integration_test/perf_test.dart`) runs on both |
+| **Session** | 1) scroll the Discover list down and back up (12 flings each way); 2) save/unsave an event 10 times on Events; 2b) 4 more taps with build tracing on; 3) scroll the Events list (8 flings) |
+| **Runs** | 3 per side, alternating |
+
+Raw results: `profiling/before-{1,2,3}/` and `profiling/after-{1,2,3}/` (`*.timeline_summary.json`, `memory.json`), `profiling/widget-builds.txt`, `profiling/frame-timings.txt`.
+
+**A note on the emulator.** Image memory and widget-build counts are deterministic: the same in every run. Frame *times* are not: the emulator shares the laptop's CPU and GPU with everything else running, and the same build's 90th-percentile build time varied by more than 10× between runs (one "before" run was the fastest of all six). So we use the deterministic numbers as the evidence and give frame times as medians of three runs, with every run shown.
+
+---
+
+## MO1. Decode cover photos at the size they are drawn
+
+**Problem.** `OrgImage` showed group photos with `CachedNetworkImage` / `Image.asset` and no target size, so Flutter decoded every cover at its file size. The bundled covers are 900×600: about **2.1 MB of decoded pixels each** (900 × 600 × 4 bytes), even on the 56-px tile of a list row. The image cache (100 MB by default) filled up with full-size bitmaps, evicted them while scrolling and decoded them again.
+
+**Change.** `lib/core/widgets/org_image.dart`: read the slot size with a `LayoutBuilder`, convert to physical pixels, and pass it as `memCacheWidth` (network covers) / `cacheWidth` (bundled covers). The decoder then produces a bitmap of that width, keeping the aspect ratio.
+
+```dart
+static int? _decodeWidth(BuildContext context, BoxConstraints constraints) {
+  // Covers are 3:2 and drawn with BoxFit.cover, so a slot taller than 3:2
+  // (a square tile) crops the sides and needs 1.5x its height in width.
+  final fromWidth = constraints.hasBoundedWidth ? constraints.maxWidth : 0.0;
+  final fromHeight = constraints.hasBoundedHeight
+      ? constraints.maxHeight * 1.5
+      : 0.0;
+  final width = fromWidth > fromHeight ? fromWidth : fromHeight;
+  if (width == 0) return null;
+  final pixels = width * MediaQuery.devicePixelRatioOf(context);
+  // Rounded up to 64 px so slightly different layouts share one decoded copy.
+  return ((pixels / 64).ceil() * 64).clamp(64, 2048);
+}
+```
+```dart
+CachedNetworkImage(imageUrl: url, cacheManager: CoverCache.shared,
+    fit: BoxFit.cover, memCacheWidth: decodeWidth, /* … */);
+Image.asset(path, fit: BoxFit.cover, cacheWidth: decodeWidth, /* … */);
+```
+
+**Why the `BoxFit.cover` correction.** Decoding at the tile's *width* alone would make square tiles blurry: a 3:2 photo covering a square is scaled by its height. Tested in `test/org_image_test.dart` (56×56 at 3× → 256 px; 360×200 at 3× → 1088 px).
+
+**Result.** Image cache after scrolling the whole Discover list:
+
+| | Before | After |
+|---|---|---|
+| Image cache size | **32.2 MB** | **10.1 MB (−69%)** |
+| Images in the cache | 18 | 19 |
+| Live images | 13 | 15 |
+
+<img width="960" height="630" alt="chart-image-cache" src="https://github.com/user-attachments/assets/6d6861e5-6d2d-4923-a5f0-def733f66c00" />
+
+
+The cache keeps more images (19 vs 18) in less than a third of the memory, the same in all six runs. Less memory to fill also means fewer evictions and re-decodes when the student scrolls back, and less pressure on low-RAM phones.
+
+---
+
+## MO2. Saving an event rebuilds one card, not the whole Events screen
+
+**Problem.** `EventsScreen` called `context.watch<AppState>()` at the top of its build. `AppState` notifies for many things (unread count, memberships, a save starting, a save finishing), and each notification rebuilt the whole screen: header, week banner, filters and **every event card**. Saving one event notified twice (saving → saved), so each tap rebuilt every visible card twice.
+
+**Change.** `lib/features/events/events_screen.dart`: the screen no longer watches `AppState`. It only selects the saved events while the *Saved* view is open (where the list itself depends on them), and each card listens to **its own** saved state through a small `_EventSaveState` widget with `context.select`:
+
+```dart
+// The screen: depends on saved events only in the Saved view.
+context.select<AppState, String?>(
+  (state) => vm.savedOnly ? state.savedEventIds.join(',') : null,
+);
+```
+```dart
+/// One event's saved state, rebuilt alone when that event is saved or
+/// unsaved, instead of rebuilding every card on the screen.
+class _EventSaveState extends StatelessWidget {
+  const _EventSaveState({required this.eventId, required this.builder});
+  final int eventId;
+  final Widget Function(bool saved, bool saving) builder;
+
+  @override
+  Widget build(BuildContext context) {
+    final (saved, saving) = context.select<AppState, (bool, bool)>(
+      (state) => (state.isEventSaved(eventId), state.savingEvent(eventId)),
+    );
+    return builder(saved, saving);
+  }
+}
+```
+
+`select` compares the selected value (a record, compared by value) and rebuilds only when it changes, so the other cards' `(false, false)` never triggers a rebuild.
+
+**Result.** Widgets built during 4 save taps (timeline with build tracing, DevTools *Track widget builds*):
+
+| Widget | Before | After |
+|---|---|---|
+| `_EventCard` | **25** | **4** (one per tap) |
+| Save `IconButton` | 25 | 4 |
+| `_WeekBanner` | 5 | 0 |
+| `AppCard` (all cards on screen) | 92 | 64 |
+
+<img width="1080" height="630" alt="chart-widget-builds" src="https://github.com/user-attachments/assets/b594851e-51c6-4b22-b8df-7bc1d171443e" />
+
+
+---
+
+## MO3. Filter the events list only when an input changes
+
+**Problem.** `EventsViewModel.visibleEvents` ran the search + date filter + sort on **every build**, and every search lower-cased and joined each event's title, group and place again. With MO2 the screen rebuilds less, but it still rebuilds (pull-to-refresh, list changes, the Saved view).
+
+**Change.**
+1. `lib/features/events/events_view_model.dart`: keep the last result with the inputs it came from (`_VisibleKey`: the list *by identity*, query, date filter, saved ids in the Saved view, and the day) and return it while they're unchanged:
+
+```dart
+final key = _VisibleKey(
+  source: source, query: _query, dateFilter: _dateFilter,
+  savedIds: _savedOnly ? _appState.savedEventIds.join(',') : null,
+  day: DateTime(now.year, now.month, now.day),
+);
+if (_visible case (final cachedKey, final cached) when cachedKey == key) {
+  return cached;
+}
+```
+
+2. `lib/features/events/event_filters.dart`: build each event's search text once and attach it to the event with an `Expando` (no model change; it goes away with the event when a new list arrives), and compile the whitespace `RegExp` once instead of per search:
+
+```dart
+final _spaces = RegExp(r'\s+');
+final _searchTexts = Expando<String>('event search text');
+
+String _searchText(CampusEvent event) => _searchTexts[event] ??= [
+  event.title, event.rsoName, event.location,
+].join(' ').toLowerCase();
+```
+
+Tested in `test/view_models_test.dart` (*the visible list is reused until an input changes*: same instance on rebuilds, new one after a search or a save in the Saved view).
+
+**Result.** MO3 removes CPU work from the same rebuilds MO2 targets; its effect is part of the frame times below rather than a separate number. (`_WeekBanner` going from 5 to 0 builds above also means its week computation no longer runs on each save.)
+
+---
+
+## Frame times (supporting evidence)
+
+90th-percentile frame **build** time, median of 3 runs per side (every run shown as a dot):
+
+| Scenario | Before (median) | After (median) | Frames over 16.7 ms, before → after (median) |
+|---|---|---|---|
+| Scroll Discover | 79.9 ms | 25.4 ms | 117 → 27 |
+| Save/unsave events | 146.0 ms | 20.2 ms | 61 → 35 |
+| Scroll Events | 79.0 ms | 21.7 ms | 57 → 34 |
+
+<img width="1080" height="660" alt="chart-frame-build-p90" src="https://github.com/user-attachments/assets/f6e5b733-0a40-49cb-9030-5aff3b52d24d" />
+
+
+Medians improve in every scenario, but the spread between runs on the same build is large (see the note at the top). That's why MO1 and MO2 are justified with the deterministic numbers, not these.
+
+## How to reproduce
+
+```powershell
+# Backend with seeded data and dev sign-in (local only)
+docker compose up -d db api      # with AUTH_PROVIDER=dev
+# Flutter
+flutter drive --profile --no-dds -d <device> --driver=test_driver/perf_driver.dart --target=integration_test/perf_test.dart
+# Results in build/perf/
+```
+
+Open any `*.timeline.json` in DevTools (Performance → Load) or in Perfetto to see the frames, and screenshot the relevant section for this page.
+
+## Jose Fonseca — Event date filtering (Flutter)
+
+**Problem:** date bounds were rebuilt for each event, even when Any date was selected. **Change:** compute bounds once per filtering call, and return an independent list copy for an empty search with Any date. Preserve cancellations, order, end-exclusive date limits and fresh bounds when the date changes. The existing normalized-text Expando cache and list/image optimizations belong to earlier teammate work, not this contribution.
+
+**Measured November 27:** Android ARM emulator, API 30, two virtual cores, 1,536 MiB RAM, SwiftShader, America/Bogota; Flutter 3.47.4 profile/AOT. Three BEFORE and three AFTER sessions, three rounds and 5,000 calls per case, with fixed synthetic inputs of 50 and 160 events. All six sessions returned identical ordered IDs and checksums.
+
+| Events | Case | Before µs/call | After µs/call | Median reduction |
+|---:|---|---:|---:|---:|
+| 160 | all | 36.42 | 0.40 | 98.90% |
+| 160 | search | 105.17 | 66.29 | 36.97% |
+| 160 | search_week | 66.70 | 20.95 | 68.59% |
+| 160 | today | 48.43 | 5.32 | 89.01% |
+| 160 | week | 104.78 | 62.33 | 40.51% |
+
+These are median **elapsed filtering durations**, with nine batch observations per variant, not full-screen load times, frame times, CPU utilization, battery or carbon savings. Emulator/host scheduling and allocation/GC affect timings. A physical-phone repeat is still required by the course. The raw VM timeline buffer is bounded, so the longer BEFORE captures may omit earliest spans; all timing batches are separately preserved.
+
+The source optimization and harness are currently local working-tree changes on `feature/Jose`, awaiting the student's code review/commit. Do not describe them as merged. Exact BEFORE/AFTER source snapshots, hashes and metrics are archived below to make the result independently reviewable.
+
+**Evidence:** [full results/ranges](https://raw.githubusercontent.com/wiki/ISIS3510-Group-27/Documentation/assets/sprint4/jose/flutter/profiling/RESULTS.md), [manifest](https://raw.githubusercontent.com/wiki/ISIS3510-Group-27/Documentation/assets/sprint4/jose/flutter/profiling/manifest.json), [BEFORE source](https://raw.githubusercontent.com/wiki/ISIS3510-Group-27/Documentation/assets/sprint4/jose/flutter/profiling/before/event_filters.dart.txt), [AFTER source](https://raw.githubusercontent.com/wiki/ISIS3510-Group-27/Documentation/assets/sprint4/jose/flutter/profiling/after/event_filters.dart.txt). Raw VM traces: [BEFORE run 1](https://raw.githubusercontent.com/wiki/ISIS3510-Group-27/Documentation/assets/sprint4/jose/flutter/raw-profiling/before/run-1/timeline.json.gz), [AFTER run 1](https://raw.githubusercontent.com/wiki/ISIS3510-Group-27/Documentation/assets/sprint4/jose/flutter/raw-profiling/after/run-1/timeline.json.gz). All six captures, metrics and harness sources are in the same asset directory.
