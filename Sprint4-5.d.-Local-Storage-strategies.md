@@ -20,3 +20,9 @@
 Reuses the existing **SQLite (`sqflite`) database per account**, through `LocalStore` document storage; no second database dependency is introduced. [RecommendationSnapshotStore](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Flutter/blob/feature/Jose/lib/data/local/recommendation_snapshot_store.dart) stores schema v1, at most ten recommendations and 128 KiB, valid for less than 24 hours. It persists only comparison fields and reasons, excludes request IDs and strips signed/credential-bearing image references. Invalid, future-dated, expired or incompatible copies are ignored; a failed cache write does not replace a successful live response with an error.
 
 Sign-out wipes the account database. Expiration is a validity check, **not immediate physical erasure or encryption**. The web's `NoLocalStore` does not provide native SQLite persistence. Persistence, account isolation and logout wipe are covered by native-SQLite-FFI tests.
+
+## Camilo Castilla — Join-source snapshots (Kotlin)
+
+ObjectBox stores a snapshot record and its ordered source records as linked entities. The store writes both in one transaction and removes the source records alongside any deleted snapshot. The history is scoped to the signed-in account and group, replaces the latest snapshot when it is less than six hours old, and keeps up to 12 snapshots. The newest snapshot at least six hours old can serve as the comparison baseline. Store tests cover replacement, retention and account isolation.
+
+[Kotlin PR #47](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/pull/47)
