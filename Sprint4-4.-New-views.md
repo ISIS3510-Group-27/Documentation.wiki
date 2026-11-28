@@ -81,3 +81,23 @@ From **Group details → Leader tools → Where your members come from**, admini
 
 In 3 the app was restarted in airplane mode, so the view opened from SQLite ("Saved … on this phone"). In 5 the network came back while the view was open: it reloaded by itself and the saved-copy notes went away.
 
+
+## Daniel Vargas — Group health (Flutter)
+
+From **Group details → Leader tools → Group health**, administrators can see how attendance at their group changed over the last 8 weeks. The view shows check-ins per week in a chart with a 3-week average, a status card (steady or dropping), the group's re-engagement case when there is one, and which re-engagement strategy (event reminders or group messages) brings members back more often. It answers BQ10.
+
+**Why this view?** Leaders usually notice that members stopped coming when it is already too late. This view shows the drop week by week, so they can react before the group loses its members. It is different from the leader views of Sprints 2 and 3 (best times, audience and profile tips).
+
+**Quality strategies:** `Isolate.run` for the weekly trend; `Future` with `then` and `catchError` to load the screen; Hive key/value box with one copy per account and group; in-memory `TtlCache` (10 entries, 2 minutes) in front of the Hive copy (fresh for 30 minutes, kept 14 days); offline it shows the saved copy with "Saved X ago", and a specific message with `Retry` when there is no copy yet. Pull to refresh goes to the network.
+
+**Backend:** `GET /groups/{id}/insights/health` (group admins only). It reuses the team's BQ10 pipeline (`bq10_declining_groups`) and re-engagement service.
+
+**Code:** [screen](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Flutter/blob/main/lib/features/group_health/group_health_screen.dart), [repository](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Flutter/blob/main/lib/data/repositories/group_health_repository.dart), [Hive store](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Flutter/blob/main/lib/data/local/health_store.dart). **Evidence:** [Flutter PR #28](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Flutter/pull/28) and [backend PR #15](https://github.com/ISIS3510-Group-27/SENECApp-Backend/pull/15).
+
+**Testing:** physical Samsung Galaxy A51 (release build) against the local backend with demo attendance data; online, offline with a saved copy, offline without a copy, and reconnection. 349 unit/widget tests passed and static analysis clean.
+
+<img width="540" height="1200" alt="Group health online on the Samsung A51" src="https://github.com/user-attachments/assets/4e695d61-ed93-40ca-9491-f7f48705ca09" />
+<img width="540" height="1200" alt="Group health offline with saved copy" src="https://github.com/user-attachments/assets/8cddde4c-dec8-439d-aae2-a637d62f010e" />
+
+
+
