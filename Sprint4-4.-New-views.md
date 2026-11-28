@@ -38,6 +38,6 @@ From **Group details → Leader tools → Where your members come from**, admini
 
 **Verification.** Unit tests cover snapshot retention and account isolation, saved-to-live results, cache hits, offline behavior and reconnection. The app records screen load times and errors using the existing telemetry.
 
-**Group administrator account:** Nicolás Salazar (`n.salazars@uniandes.edu.co`).
+**Group administrator account to see and test new screen:** (`n.salazars@uniandes.edu.co`), (12345678)
 
 **Code:** [Kotlin PR #47](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/pull/47).
