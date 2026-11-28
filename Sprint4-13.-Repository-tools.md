@@ -30,3 +30,12 @@ APK SHA-256: `dbc93f10e71a780228682fd5d7970bc0a60848df4f57581a91af09307f7efc4a`.
 The temporary emulator/SDK/system image and isolated build/cache were removed after preserving evidence, reclaiming approximately 15.29 GiB of allocated files. [Cleanup report](https://raw.githubusercontent.com/wiki/ISIS3510-Group-27/Documentation/assets/sprint4/jose/flutter/android-cleanup.json).
 
 **Still required:** physical-phone comparison/profiling, authenticated BQ6/dashboard validation, the visible personal ethics recording/final team video link, and authorized Firebase App Distribution upload/tester invitations followed by the course team notification. No distribution invitations or team messages were sent. The Flutter optimization/source changes remain uncommitted and unstaged for the student's review; wiki documentation publication does not commit that code.
+
+## Camilo Castilla — Kotlin implementation history
+
+| Work | GitHub evidence |
+| --- | --- |
+| Sprint 3 Discover storage and coroutine corrections | [Kotlin PR #45](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/pull/45) |
+| Sprint 3 organization image caching | [Kotlin PR #46](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/pull/46) |
+| Sprint 4 group join-source insights | [Kotlin PR #47](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/pull/47) |
+| Sprint 4 event date parsing optimization | [Commit 926ce88](https://github.com/ISIS3510-Group-27/SENECApp-Frontend-Kotlin/commit/926ce8890334d2542c646d804d9df97068948433) · [Benchmark results](https://github.com/ISIS3510-Group-27/Documentation/wiki/Sprint4-3.-Micro-optimization-strategies#camilo-castilla--event-date-parsing-kotlin) |
